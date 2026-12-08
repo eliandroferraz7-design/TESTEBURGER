@@ -38,6 +38,16 @@
 .shoot{position:fixed;top:12vh;right:-50px;width:36px;height:36px;z-index:90;border:0;background:radial-gradient(circle,#fff 0 3px,transparent 4px);cursor:pointer;animation:shoot 2.6s linear forwards}
 .shoot::after{content:"";position:absolute;left:18px;top:17px;width:100px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);transform:rotate(-27deg);transform-origin:left}
 @keyframes shoot{to{transform:translate(-115vw,58vh)}}
+
+/* ===== hero no PC: tudo cabe na tela (painel de próxima abertura visível) ===== */
+@media (min-width:761px){
+  .hero-logo{width:clamp(90px,min(19vw,15vh),210px)}
+  .hero-title{font-size:clamp(40px,min(11.5vw,17vh),158px)}
+  .hero-title .line{white-space:nowrap}
+  .hero-copy{padding:clamp(64px,11vh,96px) 20px clamp(36px,7vh,104px)}
+  .hero-sub{max-width:720px;margin:clamp(8px,1.6vh,18px) auto clamp(8px,1.6vh,20px)}
+  .hero-copy .launch{margin:clamp(8px,1.6vh,14px) auto clamp(10px,1.8vh,18px)}
+}
 </style></noscript>
 <style>
 :root{
@@ -1944,15 +1954,28 @@ function finishLoader(){
       const n=K.filter(x=>f[x]).length;setTimeout(()=>toast(n>=4?"🛸 Todos os segredos encontrados! Você é da tripulação.":"👽 Segredo "+n+"/4 encontrado"),900);};
     const add=(cls,html,ms,st)=>{const d=document.createElement("div");d.className=cls;if(html)d.innerHTML=html;if(st)d.style.cssText=st;document.body.appendChild(d);setTimeout(()=>d.remove(),ms);return d;};
     new MutationObserver(()=>{if(document.body.classList.contains("alt"))found("neon");}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+    const rainFx=()=>{for(let n=0;n<22;n++){const d=document.createElement("div");d.className="rain";d.textContent="🍔";d.style.cssText="position:fixed;top:-40px;left:"+Math.random()*96+"vw;font-size:28px;z-index:3200;pointer-events:none;animation:none";document.body.appendChild(d);
+        if(d.animate)d.animate([{transform:"translateY(0) rotate(0deg)"},{transform:"translateY(112vh) rotate(360deg)"}],{duration:2200+Math.random()*1200,delay:Math.random()*1200,easing:"linear",fill:"forwards"});setTimeout(()=>d.remove(),5200);}};
+    const flyFx=()=>{const d=add("flyby","",4200,"position:fixed;top:18vh;left:-220px;width:180px;z-index:3200;pointer-events:none;animation:none");d.innerHTML=UFO;const v=d.firstChild;if(v&&v.style)v.style.width="100%";
+        if(d.animate)d.animate([{transform:"translate(0,0)"},{transform:"translate(55vw,-30px) rotate(6deg)",offset:.5},{transform:"translate(calc(100vw + 420px),20px) rotate(-4deg)"}],{duration:3400,easing:"ease-in-out",fill:"forwards"});};
+    console.info("[ET] segredos ativos v3");
     const seq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyB","KeyA"];let i=0;
     const konami=e=>{const c=e.code||"";i=(c===seq[i])?i+1:(c===seq[0]?1:0);
-      if(i===seq.length){i=0;for(let n=0;n<22;n++)add("rain","🍔",3800,"left:"+Math.random()*96+"vw;animation-delay:"+Math.random()*1.2+"s");found("konami");}};
+      if(i===seq.length){i=0;rainFx();found("konami");}};
     document.addEventListener("keydown",konami,true);
+    /* versão celular: deslizar ↑ ↑ ↓ ↓ ← → ← → e tocar 2 vezes (B, A) */
+    const need=["u","u","d","d","l","r","l","r","t","t"];let j=0,gt=0,tx=0,ty=0;
+    document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+    document.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty,ax=Math.abs(dx),ay=Math.abs(dy);
+      const d=(ax<14&&ay<14)?"t":(ax>ay?(ax>50?(dx<0?"l":"r"):null):(ay>50?(dy<0?"u":"d"):null));
+      if(!d)return;const now=Date.now();if(now-gt>5000)j=0;gt=now;
+      j=(d===need[j])?j+1:(d===need[0]?1:0);
+      if(j===need.length){j=0;rainFx();found("konami");}},{passive:true});
     let lp=null,sx=0,sy=0;const stop=()=>clearTimeout(lp);
     $$(".nav-logo img,#heroLogo,footer img").forEach(el=>{
       el.draggable=false;
       ["dragstart","contextmenu","selectstart"].forEach(ev=>el.addEventListener(ev,e=>e.preventDefault()));
-      el.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;stop();lp=setTimeout(()=>{add("flyby",UFO,3600);found("nave");},3000);});
+      el.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;stop();lp=setTimeout(()=>{flyFx();found("nave");},3000);});
       el.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)>14||Math.abs(e.clientY-sy)>14)stop();});
       ["pointerup","pointercancel"].forEach(ev=>el.addEventListener(ev,stop));});
     if(!RM){const star=()=>{if(!document.hidden){const b=document.createElement("button");b.className="shoot";b.setAttribute("aria-label","Estrela cadente");b.style.top=(8+Math.random()*30)+"vh";
