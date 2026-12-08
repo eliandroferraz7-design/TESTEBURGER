@@ -18,8 +18,10 @@
 <link rel="apple-touch-icon" href="./logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap">
-<noscript><style>#loader{display:none!important}</style></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
+<noscript><style>#loader{display:none!important}.skip-hero{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:290;padding:10px 16px;border:2px solid var(--ink);border-radius:30px;background:var(--mustard);color:var(--ink);font:700 13px 'Oswald',sans-serif;letter-spacing:1px;text-decoration:none;box-shadow:3px 3px 0 var(--rust);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}.skip-hero.on{opacity:1;pointer-events:auto;transform:none}
+</style></noscript>
 <style>
 :root{
   --cream:#EDE1C8;--cream-2:#E4D5B0;--paper:#F4EAD3;--ink:#1A1410;
@@ -41,7 +43,7 @@ a{color:inherit}
 .kick{font:600 12px 'Oswald',sans-serif;letter-spacing:4px;color:var(--mustard);text-transform:uppercase}
 
 /* ===== loader ===== */
-#loader{position:fixed;inset:0;z-index:1000;background:var(--space);display:grid;place-items:center;text-align:center;animation:ld-fail 0s 7s forwards}
+#loader{position:fixed;inset:0;z-index:1000;background:var(--space);display:grid;place-items:center;text-align:center;animation:ld-fail 0s 4s forwards}
 @keyframes ld-fail{to{visibility:hidden;opacity:0}}
 .ld-in{width:min(300px,74vw)}
 .ld-ufo{width:120px;margin:0 auto 14px;animation:float 2.4s ease-in-out infinite}
@@ -103,7 +105,7 @@ main{position:relative;z-index:1}
   box-shadow:0 -12px 70px rgba(232,169,58,.55),inset 0 28px 70px rgba(232,169,58,.28)}
 .planet::after{content:"";position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(2px 2px at 30% 3%,#ffe6a0,transparent),radial-gradient(2px 2px at 41% 5%,#ffe6a0,transparent),radial-gradient(3px 3px at 52% 2.5%,#ffd36b,transparent),radial-gradient(2px 2px at 63% 4%,#ffe6a0,transparent),radial-gradient(2px 2px at 70% 6%,#ffd36b,transparent),radial-gradient(2px 2px at 36% 8%,#ffe6a0,transparent),radial-gradient(2px 2px at 58% 9%,#ffe6a0,transparent)}
-.hero-copy{position:relative;z-index:3;text-align:center;padding:96px 20px 70px;max-width:1180px}
+.hero-copy{position:relative;z-index:3;text-align:center;padding:96px 20px 104px;max-width:1180px}
 .badge{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mustard);color:var(--mustard);font:600 11px 'Oswald',sans-serif;letter-spacing:3px;padding:6px 14px;border-radius:20px;margin-bottom:16px}
 .hero-logo{width:clamp(120px,19vw,210px);margin:0 auto 6px;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.35))}
 @media (max-width:760px){.hero-logo{width:clamp(170px,50vw,240px)}}
@@ -131,11 +133,28 @@ html:not(.anim) .hero-final>div{pointer-events:auto}
 .launch{border:2px solid var(--mustard);border-radius:18px;background:rgba(10,20,32,.82);padding:14px 18px;margin:0 auto 22px;max-width:520px;box-shadow:0 0 28px rgba(232,169,58,.18)}
 .launch.soon{border-color:#ff5b38;box-shadow:0 0 30px rgba(255,91,56,.35)}
 .launch.opened{border-color:#8de8a1}
-.l-k{font:700 11px 'Oswald',sans-serif;letter-spacing:3px;color:var(--mustard)}
-.l-t{font:clamp(18px,3.4vw,26px) 'Alfa Slab One',cursive;margin:4px 0}
+.launch.opened.soon{border-color:#ff5b38;box-shadow:0 0 30px rgba(255,91,56,.35)}
+.l-k{display:flex;align-items:center;justify-content:center;gap:8px;font:700 11px 'Oswald',sans-serif;letter-spacing:3px;color:var(--mustard)}
+.launch.opened .l-k{color:#8de8a1}
+.launch.soon .l-k{color:#ff8a6b}
+.l-dot{width:8px;height:8px;border-radius:50%;background:#8a8175;display:inline-block}
+.launch.opened .l-dot{background:#8de8a1;animation:blink 1.4s ease-in-out infinite}
+.launch.soon .l-dot{background:#ff5b38;animation:blink 1.4s ease-in-out infinite}
+.l-t{font:clamp(18px,3.4vw,26px) 'Alfa Slab One',cursive;margin:4px 0;text-transform:uppercase}
+.l-p{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(237,225,200,.2);font:500 14px 'Oswald',sans-serif;letter-spacing:.3px}
+.l-p b{color:var(--mustard);font-weight:700}
 .l-c{font:700 clamp(28px,6vw,42px) 'Oswald',sans-serif;letter-spacing:2px;color:var(--mustard);font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 var(--rust)}
 .launch.opened .l-c{color:#8de8a1;text-shadow:2px 2px 0 var(--teal)}
+.launch.soon .l-c{color:#ff8a6b;text-shadow:2px 2px 0 #6f2407}
 .l-m{font-size:12.5px;line-height:1.6;opacity:.9;margin-top:4px}
+.hero-copy .launch{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 14px;text-align:left;max-width:470px;padding:10px 16px;margin:14px auto 18px}
+.hero-copy .l-k{grid-column:1;justify-content:flex-start;font-size:10.5px;letter-spacing:2.5px}
+.hero-copy .l-t{grid-column:1;margin:0;font-size:clamp(15px,3.8vw,19px);line-height:1.2}
+.hero-copy .l-c{grid-column:2;grid-row:1/3;font-size:clamp(22px,6.4vw,30px);text-shadow:2px 2px 0 var(--rust)}
+.hero-copy .l-m,.hero-copy .l-p{grid-column:1/-1}
+.hero-copy .l-m{margin-top:6px;font-size:12px}
+.hero-copy .l-p{margin-top:8px;padding-top:8px;font-size:13px}
+@media (max-width:760px){.hero-copy{padding-top:88px}.hero-copy .launch{margin:10px auto 14px}.hero-sub{margin:10px auto 0}}
 html:not(.anim) .ufo-rig,html:not(.anim) .flash,html:not(.anim) .scroll-hint{display:none}
 html:not(.anim) .hero-final{position:relative;inset:auto;padding:10px 20px 80px;z-index:5}
 html:not(.anim) .hero-pin{display:block}
@@ -413,11 +432,36 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 @media (prefers-reduced-motion:reduce){
   .cur{display:none!important}
 }
+.gift-cart-item{border:1px dashed var(--mustard);background:rgba(232,169,58,.07)}
+.gift-cart-item .nm b,.gift-free-label{color:var(--mustard);font-weight:800}
+.card-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.add.alt{background:transparent;color:var(--ink);box-shadow:3px 3px 0 var(--mustard)}
+.add.alt:hover{background:var(--mustard)}
+.pz-ov{position:fixed;inset:0;z-index:650;background:rgba(5,10,18,.7);opacity:0;pointer-events:none;transition:opacity .3s}
+.pz-ov.open{opacity:1;pointer-events:auto}
+.pz{position:fixed;left:50%;bottom:0;z-index:660;width:min(480px,100%);max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;background:#0c1826;border:3px solid var(--mustard);border-bottom:0;border-radius:20px 20px 0 0;color:var(--cream);transform:translate(-50%,105%);transition:transform .45s var(--ease)}
+.pz.open{transform:translate(-50%,0)}
+.pz .d-head{border-radius:17px 17px 0 0}
+.pz-body{padding:14px 20px;overflow-y:auto;overscroll-behavior:contain;flex:1}
+.pz-name{font:400 22px 'Alfa Slab One',cursive}
+.pz-base{font:500 13.5px 'Oswald',sans-serif;color:#9aa0b8;margin:2px 0 12px}
+.pz-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(237,225,200,.2)}
+.pz-row .nm{font:600 15px 'Oswald',sans-serif}
+.pz-row .mt{font-size:12.5px;color:#9aa0b8;margin-top:1px}
+.pz-row .pr{font:400 14px 'Alfa Slab One',cursive;color:var(--mustard)}
+.pz-row .qty{margin-top:0;flex:none}
+.pz-foot{padding:10px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:2px solid rgba(237,225,200,.2)}
+.pz-foot .send{margin-top:10px}
+.price{white-space:nowrap;flex:none}
+.card-foot{flex-wrap:wrap}
+.card-btns{flex:1 1 auto}
+@media (max-width:480px){.card-btns{gap:6px}.card-btns .add{padding:9px 13px;font-size:13.5px}}
 </style>
-<script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<link rel="manifest" href="./manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "ET BURGER 2077", "description": "Hambúrgueres com sabor de outro mundo, direto na sua casa. Peça pelo WhatsApp.", "servesCuisine": "Hambúrguer", "telephone": "+5593991848394", "address": {"@type": "PostalAddress", "streetAddress": "Rua 7 de Setembro, 2528, Centro", "addressLocality": "Oriximiná", "addressRegion": "PA", "addressCountry": "BR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "19:30", "closes": "00:00"}]}</script>
 </head>
 <body>
 
@@ -436,7 +480,7 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 <div class="alt-fx" id="altFx" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"></a>
+  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img decoding="async" src="./logo.png" alt="ET BURGER 2077"></a>
   <nav class="nav-links" aria-label="Seções">
     <a href="#anatomy" data-scroll="#anatomy">Como é feito</a>
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
@@ -456,13 +500,19 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
     <div class="planet"></div>
 
     <div class="hero-copy">
-      <img class="hero-logo" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
+      <img decoding="async" class="hero-logo" fetchpriority="high" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
       <h1 class="hero-title">
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
         <span class="line"><span class="w acc">outro</span> <span class="w">mundo</span></span>
       </h1>
       <p class="hero-sub" id="heroSub">Blend de 120g, suculento do primeiro ao último pedaço. Direto na sua porta.</p>
-      <div class="badge">DELIVERY DIRETO &bull; PEÇA PELO WHATSAPP</div>
+      <div class="launch visible" id="launchPanel" aria-live="polite">
+        <div class="l-k"><i class="l-dot"></i><span id="launchKicker">BASE ET</span></div>
+        <div class="l-t" id="launchTitle">Calculando...</div>
+        <div class="l-c" id="launchCount">--:--:--</div>
+        <div class="l-m" id="launchMsg">Os cozinheiros alienígenas estão abastecendo a nave.</div>
+        <div class="l-p" id="launchPromo"></div>
+      </div>
       <div class="hero-ctas">
         <a class="btn btn-p" href="#cardapio" data-scroll="#cardapio">🛸 Ver o cardápio</a>
         <a class="btn btn-s" id="heroWhats" href="#" target="_blank" rel="noopener">📲 Pedir no WhatsApp</a>
@@ -478,15 +528,9 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 
     <div class="hero-final">
       <div>
-        <span class="kick">// transmissão recebida</span>
-        <h2>O sabor já<br>pousou aqui</h2>
-        <div class="launch visible" id="launchPanel" aria-live="polite">
-          <div class="l-k" id="launchKicker">🛸 BASE ET</div>
-          <div class="l-t" id="launchTitle">Calculando...</div>
-          <div class="l-c" id="launchCount">--:--:--</div>
-          <div class="l-m" id="launchMsg">Os cozinheiros alienígenas estão abastecendo a nave.</div>
-        </div>
-        <a class="btn btn-p" href="#cardapio" data-scroll="#cardapio">Descer para o cardápio ↓</a>
+        <span class="kick">// sinal confirmado</span>
+        <h2>Bem-vindo<br>a bordo</h2>
+        <a class="btn btn-p" id="heroCta" href="#cardapio" data-scroll="#cardapio">Ver o cardápio ↓</a>
       </div>
     </div>
 
@@ -495,7 +539,7 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 </section>
 
 <div class="mq-wrap" data-mq>
-  <div class="mq"><span>★ SABOR DE OUTRO MUNDO</span><span>★ BLEND 120G</span><span>★ ENTREGA <i data-fee style="font-style:normal">R$ 4,00</i></span><span>★ TODOS OS DIAS 19H30 À 00H</span><span>★ SABOR DE OUTRO MUNDO</span><span>★ BLEND 120G</span><span>★ ENTREGA <i data-fee style="font-style:normal">R$ 4,00</i></span><span>★ TODOS OS DIAS 19H30 À 00H</span></div>
+  <div class="mq"><span>★ SABOR DE OUTRO MUNDO</span><span>★ BLEND 120G</span><span>★ ENTREGA <i data-fee style="font-style:normal">R$ 4,00</i></span><span data-hrs="m">★ TODOS OS DIAS 19H30 À 00H</span><span>★ SABOR DE OUTRO MUNDO</span><span>★ BLEND 120G</span><span>★ ENTREGA <i data-fee style="font-style:normal">R$ 4,00</i></span><span data-hrs="m">★ TODOS OS DIAS 19H30 À 00H</span></div>
 </div>
 
 <section class="mani" id="manifesto">
@@ -595,7 +639,7 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
   <h2 class="rv">Onde<span>pousar</span></h2>
   <div class="v-grid">
     <div class="v-card rv"><span class="kick">📍 Endereço</span><b>Rua 7 de Setembro, 2528, Centro</b></div>
-    <div class="v-card rv"><span class="kick">⏰ Horário</span><b>Todos os dias<br>das 19h30 às 00h</b></div>
+    <div class="v-card rv"><span class="kick">⏰ Horário</span><b data-hrs="v">Todos os dias<br>das 19h30 às 00h</b></div>
     <div class="v-card rv"><span class="kick">🚀 Delivery</span><b>Entrega <span data-fee>R$ 4,00</span><br>ou retire no local</b></div>
     <div class="v-card rv"><span class="kick">📲 WhatsApp</span><b><a href="https://wa.me/5593991848394" target="_blank" rel="noopener">(93) 99184-8394</a></b></div>
   </div>
@@ -606,9 +650,9 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 </main>
 
 <footer>
-  <img src="./logo.png" alt="ET BURGER 2077">
+  <img decoding="async" src="./logo.png" alt="ET BURGER 2077">
   <p>📍 Rua 7 de Setembro, 2528, Centro</p>
-  <p>📲 (93) 99184-8394 &bull; ⏰ Todos os dias, das 19h30 às 00h</p>
+  <p data-hrs="f">📲 (93) 99184-8394 &bull; ⏰ Todos os dias, das 19h30 às 00h</p>
   <div class="fine">EST. 2026 &bull; SABOR DE OUTRO MUNDO</div>
 </footer>
 
@@ -666,16 +710,27 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
       <div class="cpmsg" id="couponMsg" aria-live="polite"></div>
     </div>
     <div class="tr"><span>Subtotal</span><span id="dSub">R$ 0,00</span></div>
+    <div class="tr cp" id="dBdRow" style="display:none"><span id="dBdLbl">🛍️ Promoção</span><span id="dBdVal">- R$ 0,00</span></div>
     <div class="tr cp" id="dCpRow" style="display:none"><span id="dCpLbl">🎟️ Cupom</span><span id="dCpVal">- R$ 0,00</span></div>
     <div class="tr"><span>Entrega</span><span id="dDel">R$ 4,00</span></div>
+    <div id="dFeeNote" style="display:none;font-size:.78rem;opacity:.8;margin:-2px 0 6px"></div>
     <div class="tr gr"><span>Total</span><b id="dTotal">R$ 0,00</b></div>
     <button class="send" id="dSend" type="button">Enviar para a nave-mãe no WhatsApp →</button>
   </div>
 </aside>
 
+<div class="pz-ov" id="pzOv"></div>
+<section class="pz" id="pz" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="pzTitle">
+  <div class="d-head"><h3 id="pzTitle">PERSONALIZE SEU BURGER</h3><button class="d-close" id="pzClose" type="button" aria-label="Fechar">&times;</button></div>
+  <div class="pz-body"><div class="pz-name" id="pzName"></div><div class="pz-base" id="pzBase"></div><div id="pzList"></div></div>
+  <div class="pz-foot"><div class="tr gr"><span>Total do burger</span><b id="pzTotal">R$ 0,00</b></div><button class="send" id="pzAdd" type="button">Adicionar ao pedido →</button></div>
+</section>
+
+<a class="skip-hero" id="skipHero" href="#cardapio" data-scroll="#cardapio">Pular ↓</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+addEventListener("DOMContentLoaded",function(){
 (function(){
 "use strict";
 
@@ -683,7 +738,12 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 const WHATSAPP="5593991848394",STORE_ADDRESS="Rua 7 de Setembro, 2528, Centro",OPEN_HOUR=19.5,CLOSE_HOUR=24,UTC=-3;
 const SUPABASE_URL="https://axwkxlbsiudvtwdzgizl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_quPbICC0FuYkOKMcLXLXgQ_ZKua9Hms";
-const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const sb=(()=>{const H={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"};
+const call=async(p,o)=>{try{const r=await fetch(SUPABASE_URL+"/rest/v1/"+p,{...o,headers:{...H,...(o&&o.headers)}});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+return r.ok?{data:d,error:null}:{data:null,error:d||{message:t||r.statusText}}}catch(e){return{data:null,error:{message:String(e)}}}};
+return{from(t){const q=new URLSearchParams();let m="GET",body;const b={select(c){q.set("select",c||"*");return b},in(k,v){q.set(k,"in.("+v.join(",")+")");return b},order(c){q.set("order",c);return b},insert(rows){m="POST";body=JSON.stringify(rows);return b},
+then(res,rej){return call(t+"?"+q,{method:m,body,headers:m==="POST"?{Prefer:"return=minimal"}:{}}).then(res,rej)}};return b},
+rpc:(f,a)=>call("rpc/"+f,{method:"POST",body:JSON.stringify(a||{})})}})();
 
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 const A=!!(window.gsap&&window.ScrollTrigger);
@@ -741,18 +801,20 @@ function drinkSVG(id){
 const menu={
   classica:[
     {id:"orbit",name:"ORBIT",price:16,desc:"Pão de brioche, blend 120g, mussarela e cebola caramelizada",tag:"A porta de entrada da galáxia"},
-    {id:"roswell",name:"ROSWELL",price:20,desc:"Pão de brioche, blend 120g, mussarela, presunto, alface, tomate, maionese e cebola caramelizada"},
+    {id:"roswell",name:"ROSWELL",price:22,desc:"Pão de brioche, blend 120g, mussarela, presunto, alface, tomate, maionese e cebola caramelizada"},
     {id:"area51",name:"ÁREA 51",price:24,desc:"Pão de brioche, blend 120g, mussarela, presunto, ovo, alface, tomate, maionese e cebola caramelizada"},
+    {id:"dogzilla",name:"DOGZILLA",price:26,desc:"Pão de brioche, blend 120g, mussarela, presunto, salsicha, ovo, alface, tomate, maionese e cebola caramelizada"},
     {id:"hangar18",name:"HANGAR 18",price:28,desc:"Pão de brioche, blend 120g, mussarela, presunto, calabresa fatiada, ovo, alface, tomate, maionese e cebola caramelizada"},
     {id:"voyager",name:"VOYAGER",price:30,desc:"Pão de brioche, blend 120g, mussarela, presunto, bacon crocante, ovo, alface, tomate, maionese e cebola caramelizada"},
-    {id:"cyberpunk",name:"CYBERPUNK",price:34,desc:"Pão de brioche, blend 120g, mussarela, presunto, calabresa fatiada, bacon crocante, ovo, alface, tomate, maionese e cebola caramelizada",tag:"Acesso total liberado"},
-    {id:"darkside",name:"DARKSIDE",price:32,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
-    {id:"parallax",name:"PARALLAX",price:36,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
-    {id:"mothership",name:"MOTHERSHIP",price:40,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, calabresa fatiada, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
-    {id:"supernova2",name:"SUPERNOVA",price:42,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, bacon crocante, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
-    {id:"cyberpunk2077",name:"CYBERPUNK 2077",price:46,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, calabresa fatiada, bacon crocante, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND",tag:"Acesso total, em dobro"},
-    {id:"sputnik",name:"SPUTNIK",price:42,desc:"Pão de brioche, 3x blend 120g, mussarela em triplo, alface, tomate, maionese e cebola caramelizada",badge:"3X BLEND",premium:true,tag:"O Premium da Casa"},
-    {id:"prometheus",name:"PROMETHEUS",price:48,desc:"Pão de brioche, 3x blend 120g, mussarela em triplo, presunto, calabresa fatiada, ovo, alface, tomate, maionese e cebola caramelizada",badge:"3X BLEND",seal:"🧬 ORIGEM DESCONHECIDA",tag:"O mais completo da galáxia"}
+    {id:"cyberpunk",name:"CYBERPUNK",price:36,desc:"Pão de brioche, blend 120g, mussarela, presunto, calabresa fatiada, salsicha, bacon crocante, ovo, alface, tomate, maionese e cebola caramelizada",tag:"Acesso total liberado"},
+    {id:"darkside",name:"DARKSIDE",price:36,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
+    {id:"parallax",name:"PARALLAX",price:38,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
+    {id:"dogzilla2x",name:"DOGZILLA 2X",price:38,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, salsicha, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
+    {id:"mothership",name:"MOTHERSHIP",price:42,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, calabresa fatiada, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
+    {id:"supernova2",name:"SUPERNOVA",price:44,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, bacon crocante, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND"},
+    {id:"cyberpunk2077",name:"CYBERPUNK 2077",price:46,desc:"Pão de brioche, 2x blend 120g, mussarela em dobro, presunto, calabresa fatiada, salsicha, bacon crocante, ovo, alface, tomate, maionese e cebola caramelizada",badge:"2X BLEND",tag:"Acesso total, em dobro"},
+    {id:"sputnik",name:"SPUTNIK",price:44,desc:"Pão de brioche, 3x blend 120g, mussarela em triplo, alface, tomate, maionese e cebola caramelizada",badge:"3X BLEND",premium:true,tag:"O Premium da Casa"},
+    {id:"prometheus",name:"PROMETHEUS",price:50,desc:"Pão de brioche, 3x blend 120g, mussarela em triplo, presunto, calabresa fatiada, ovo, alface, tomate, maionese e cebola caramelizada",badge:"3X BLEND",seal:"🧬 ORIGEM DESCONHECIDA",tag:"O mais completo da galáxia"}
   ],
   fritas:[
     {id:"fritas_p",name:"BATATA FRITA PEQUENA",price:10,desc:"Porção individual, crocante"},
@@ -790,8 +852,8 @@ const COMBO_DEF={
 const comboSel=clone(COMBO_DEF);
 
 /* ================== ESTADO REMOTO (Supabase) ================== */
-let stock={},catalog={},remoteOpen=null,remoteSched=null,featured="auto",vis={combo:true,promos:true,best:true};
-let deliveryFee=4,promoCampaigns=[],giftPromos=[],customSig="";
+let addonsOn=false,addons=[],stock={},catalog={},remoteOpen=null,remoteSched=null,featured="auto",vis={combo:true,promos:true,best:true};
+let deliveryFee=4,deliveryFeeLate=5,lateFrom="00:00",promoCampaigns=[],giftPromos=[],bundlePromos=[],customSig="";
 const isComboOff=k=>stock[COMBO_STOCK[k]]===false;
 function isSoldOut(id){
   if(stock[id]===false)return true;
@@ -823,8 +885,28 @@ function normPromos(v){
 }
 
 function storeNow(){const d=new Date(Date.now()+UTC*36e5);return{day:d.getUTCDay(),hour:d.getUTCHours()+d.getUTCMinutes()/60};}
-function isOpen(){
-  if(remoteOpen!==null)return remoteOpen;
+const WORKDAY_H=6;
+/* dia de trabalho vira às 06h (promoções por dia da semana) */
+const promoDay=()=>new Date(Date.now()+(UTC-WORKDAY_H)*36e5).getUTCDay();
+/* a abertura/fechamento manual vale até as 06h seguintes ao momento em que foi marcada */
+function overrideExpired(ts){
+  if(!ts)return false;const t=new Date(ts).getTime();if(!Number.isFinite(t))return false;
+  const d=new Date(t+UTC*36e5);d.setUTCHours(WORKDAY_H,0,0,0);
+  let exp=d.getTime()-UTC*36e5;if(exp<=t)exp+=864e5;
+  return Date.now()>=exp;
+}
+const tmin=v=>{const m=String(v||"00:00").match(/^(\d{1,2}):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):0;};
+function isLateNow(){
+  const d=new Date(Date.now()+UTC*36e5),m=d.getUTCHours()*60+d.getUTCMinutes(),f=tmin(lateFrom),end=WORKDAY_H*60;
+  return f>=end?(m>=f||m<end):(m>=f&&m<end);
+}
+const feeNow=()=>isLateNow()?deliveryFeeLate:deliveryFee;
+const hLabel=v=>{const m=tmin(v);return pad2(Math.floor(m/60))+"h"+(m%60?pad2(m%60):"");};
+function feeText(){
+  if(deliveryFeeLate===deliveryFee)return fmt(deliveryFee);
+  return isLateNow()?fmt(deliveryFeeLate)+" · madrugada":fmt(deliveryFee)+" · "+fmt(deliveryFeeLate)+" após "+hLabel(lateFrom);
+}
+function scheduledOpen(){
   const cfg=remoteSched;
   if(cfg&&cfg.enabled===true){
     const now=storeNow();
@@ -835,6 +917,10 @@ function isOpen(){
   }
   const h=storeNow().hour;return h>=OPEN_HOUR&&h<CLOSE_HOUR;
 }
+function isOpen(){return remoteOpen!==null?remoteOpen:scheduledOpen();}
+/* aberta manualmente fora do horário normal = modo madrugada */
+const manualExtra=()=>remoteOpen===true&&!scheduledOpen();
+const afterHours=()=>manualExtra()&&isLateNow();
 function nextOpening(){
   const now=storeNow(),cfg=remoteSched,on=cfg&&cfg.enabled===true;
   const parse=v=>{const m=String(v||"19:30").match(/^(\d{1,2}):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):1170;};
@@ -848,7 +934,7 @@ function nextOpening(){
   return new Date(Date.now()+864e5);
 }
 
-const SETTING_KEYS=["featured_burger","spotlight_visibility","store_override","store_schedule","store_open","promos","custom_menu","promo_campaigns","gift_promos","delivery_fee"];
+const SETTING_KEYS=["featured_burger","spotlight_visibility","store_override","store_schedule","store_open","promos","custom_menu","promo_campaigns","gift_promos","bundle_promos","delivery_fee","delivery_fee_late","delivery_late_from","addons_enabled"];
 function applyCustomMenu(v){
   v=v||{};
   const list=(Array.isArray(v.burgers)?v.burgers:[]).filter(b=>b&&b.id&&b.name&&Number(b.price)>0&&!BUILTIN.has(String(b.id)));
@@ -866,30 +952,36 @@ function applyCustomMenu(v){
 async function loadRemote(){
   if(!sb)return;
   try{
-    const [st,se]=await Promise.all([sb.from("stock").select("*"),sb.from("settings").select("key,value").in("key",SETTING_KEYS)]);
+    const [st,se,ad]=await Promise.all([sb.from("stock").select("*"),sb.from("settings").select("key,value,updated_at").in("key",SETTING_KEYS),sb.from("addons").select("*").order("display_order")]);
+    if(ad.error)console.warn("[adicionais] não foi possível ler a tabela addons:",ad.error.code,ad.error.message);
+    addons=(!ad.error&&Array.isArray(ad.data))?ad.data.map(a=>({...a,selling_price:Number(a.selling_price)||0,cost_price:Number(a.cost_price)||0,portion_quantity:Number(a.portion_quantity)||1,max_quantity:Math.max(1,Number(a.max_quantity)||3)})):[];
     if(!st.error&&st.data){stock={};catalog={};st.data.forEach(r=>{stock[r.item_id]=r.available;if(r.price!==null&&r.price!==undefined&&r.price!=="")catalog[r.item_id]=Number(r.price);});}
     if(!se.error&&se.data){
-      const S={};se.data.forEach(r=>S[r.key]=r.value);
+      const S={},U={};se.data.forEach(r=>{S[r.key]=r.value;U[r.key]=r.updated_at;});
       applyCustomMenu(S.custom_menu);
       if(typeof S.featured_burger==="string"&&S.featured_burger){featured=S.featured_burger.endsWith("_s")?"auto":S.featured_burger;}
       if(S.spotlight_visibility&&typeof S.spotlight_visibility==="object"){const v=S.spotlight_visibility;vis={combo:v.combo!==false,promos:v.promos!==false,best:v.best!==false};}
       remoteSched=S.store_schedule||null;
-      if(typeof S.store_override==="boolean")remoteOpen=S.store_override;
+      if(typeof S.store_override==="boolean")remoteOpen=overrideExpired(U.store_override)?null:S.store_override;
       else if(!remoteSched&&typeof S.store_open==="boolean")remoteOpen=S.store_open;
       else remoteOpen=null;
       if(S.delivery_fee!==undefined&&S.delivery_fee!==null){const n=Number(S.delivery_fee);if(Number.isFinite(n)&&n>=0)deliveryFee=n;}
+      if(S.delivery_fee_late!==undefined&&S.delivery_fee_late!==null){const n=Number(S.delivery_fee_late);if(Number.isFinite(n)&&n>=0)deliveryFeeLate=n;}
+      if(typeof S.delivery_late_from==="string"&&/^\d{1,2}:\d{2}$/.test(S.delivery_late_from))lateFrom=S.delivery_late_from;
+      addonsOn=S.addons_enabled===true;
       if(S.promos)promos=normPromos(S.promos);
       promoCampaigns=Array.isArray(S.promo_campaigns)?S.promo_campaigns:[];
       giftPromos=Array.isArray(S.gift_promos)?S.gift_promos:[];
+      bundlePromos=Array.isArray(S.bundle_promos)?S.bundle_promos:[];
     }
   }catch(e){console.warn("Falha ao carregar dados remotos",e);}
 }
 function applyPrices(){ALL().forEach(it=>{if(Object.prototype.hasOwnProperty.call(catalog,it.id))it.price=catalog[it.id];});}
-const stateSig=()=>JSON.stringify([stock,promos,catalog,remoteOpen,remoteSched,customSig,giftPromos,promoCampaigns,featured,vis,deliveryFee]);
+const stateSig=()=>JSON.stringify([addonsOn,addons,stock,promos,catalog,remoteOpen,remoteSched,customSig,giftPromos,bundlePromos,promoCampaigns,featured,vis,deliveryFee,deliveryFeeLate,lateFrom]);
 
 /* ================== PROMOÇÕES ================== */
 function todaySched(){
-  const c=promos.mode==="manual"?promos.manual.combo:promos.combos[storeNow().day];
+  const c=promos.mode==="manual"?promos.manual.combo:promos.combos[promoDay()];
   const list=Array.isArray(c.combos)?c.combos:(c.combo&&c.combo!=="none"?[c.combo]:[]);
   return{...c,combos:list};
 }
@@ -903,7 +995,7 @@ function campPrice(base,c){
   return{price,pct:base>0?Math.max(0,Math.round((1-price/base)*100)):0};
 }
 const promoTargets=p=>p&&Array.isArray(p.targets)&&p.targets.length?p.targets:(p&&p.target&&p.target!=="none"?[p.target]:[]);
-const curBurgerPromo=()=>promos.mode==="manual"?promos.manual.burger:promos.burgers[storeNow().day];
+const curBurgerPromo=()=>promos.mode==="manual"?promos.manual.burger:promos.burgers[promoDay()];
 function burgerFixed(id){
   const p=curBurgerPromo();if(!p||!p.prices)return 0;
   const ts=promoTargets(p);if(!ts.includes(id)||ts.includes("line:classica"))return 0;
@@ -942,12 +1034,23 @@ function pickAvail(list,cur,pref){
   if(pref&&!isSoldOut(pref))return pref;
   const ok=list.find(i=>!isSoldOut(i.id));return ok?ok.id:null;
 }
+/* refri do combo: o refri definido OU N latas (lata ou mini lata). O preço do combo é sempre o do refri definido. */
+const CAN_IDS=["refri","refri220"];
+const COMBO_CANS={individual:1,casal:2,tripulacao:3,familia:4};
+const canOpts=()=>CAN_IDS.filter(id=>getItem(id)&&!isSoldOut(id));
+const canLabel=(k,id)=>{const n=COMBO_CANS[k]||1,t=id==="refri220"?"lata mini":"lata";return n>1?`${n} refris de ${t}`:`Refri de ${t}`;};
+const comboMainOk=k=>k!=="individual"&&!isSoldOut(COMBO_DEF[k].drink);
+const comboExtra={};
 function normCombos(){
   Object.keys(comboSel).forEach(k=>{
     const s=comboSel[k],d=COMBO_DEF[k];
     s.burgers=s.burgers.map((id,i)=>pickAvail(allBurgers(),id,d.burgers[i]));
     s.fries=pickAvail(menu.fritas,s.fries,d.fries);
-    s.drink=pickAvail(drinks.filter(x=>!x.noCombo),s.drink,d.drink);
+    {const o=canOpts(),n=COMBO_CANS[k]||1,list=(comboMainOk(k)?["main"]:[]).concat(o);
+      const mode=list.includes(s.mode)?s.mode:(list[0]||null);
+      s.mode=mode;
+      s.drinks=mode==="main"?[d.drink]:(mode?Array(n).fill(mode):[]);
+      s.drink=s.drinks[0]||null;}
   });
 }
 const comboActive=k=>!isComboOff(k)&&comboSel[k].burgers.every(Boolean);
@@ -962,19 +1065,19 @@ function friesPhrase(){
 }
 function comboDesc(k){
   const s=comboSel[k],n=COMBOS[k].burgers,parts=[`${n} lanche${n>1?"s":""} à sua escolha`];
-  if(s.fries)parts.push(friesPhrase());if(s.drink)parts.push(DRINK_PHRASE[s.drink]||"refrigerante");
+  if(s.fries)parts.push(friesPhrase());if(s.drink)parts.push(s.mode==="main"?(DRINK_PHRASE[s.drink]||"refrigerante"):canLabel(k,s.mode).toLowerCase());
   return parts.filter(Boolean).join(" + ")+" — monte do seu jeito";
 }
 function comboNote(k){
   const s=comboSel[k],d=COMBO_DEF[k],n=[];
   if(!s.drink)n.push("🥤 Sem refrigerante disponível agora — o combo sai sem refri.");
-  else if(s.drink!==d.drink&&isSoldOut(d.drink))n.push(`🥤 ${DRINK_LABEL[d.drink]||"O refri"} está esgotado hoje — este combo sai com ${DRINK_PHRASE[s.drink]||"outro refrigerante"}.`);
+  else if(k!=="individual"&&isSoldOut(d.drink))n.push(`🥤 ${DRINK_LABEL[d.drink]||"O refri"} está esgotado hoje — escolha ${COMBO_CANS[k]} refris de lata ou ${COMBO_CANS[k]} de lata mini.`);
   if(!s.fries)n.push("🍟 Sem batata disponível agora — o combo sai sem batata.");
   return n.length?`<div class="cnote">${n.join("<br>")}</div>`:"";
 }
 function comboPrice(k){
   const s=comboSel[k];
-  const sub=s.burgers.reduce((a,id)=>a+(id?getItem(id).price:0),0)+(s.fries?getItem(s.fries).price:0)+(s.drink?getItem(s.drink).price:0);
+  const sub=s.burgers.reduce((a,id)=>a+(id?getItem(id).price:0),0)+(s.fries?getItem(s.fries).price:0)+(s.drink?getItem(COMBO_DEF[k].drink).price:0);
   const camp=liveCampaign("combo",k),fd=comboPromoFor(k),feat=fd>0&&comboActive(k);
   const r=camp?campPrice(sub,camp):null;
   const pct=r?r.pct:(feat?fd:0);
@@ -1009,7 +1112,7 @@ const giftLines=()=>giftStatus().filter(s=>s.qty>0).map(s=>({name:giftName(s.g),
 function giftDrawerHtml(){
   let h="";
   giftStatus().forEach(s=>{
-    if(s.qty>0)h+=`<div class="dg on"><span>🎁</span><div><b>Brinde liberado!</b><br>${s.qty}× ${esc(giftName(s.g))} — <b>GRÁTIS</b><small>${esc(s.g.name||giftText(s.g))}</small></div></div>`;
+    if(s.qty>0)h+=`<div class="d-item gift-cart-item"><div><div class="nm">🎁 ${esc(giftName(s.g))} <b>— BRINDE GRÁTIS</b></div><div class="mt">R$ 0,00 cada · ${esc(s.g.name||giftText(s.g))}</div><div class="qty"><span class="qn">Quantidade: ${s.qty}</span><span class="gift-free-label">100% grátis</span></div></div><div class="pr">R$ 0,00</div></div>`;
     if(s.missing>0){const w=giftWhat(s.g,s.missing);h+=`<div class="dg hint"><span>🎯</span><div>${s.units>0?`Falta${s.missing>1?"m":""} <b>${s.missing}</b> ${esc(w)} para ganhar`:`Adicione <b>${s.missing}</b> ${esc(w)} e ganhe`} ${Number(s.g.giftQty)}× ${esc(giftName(s.g))}</div></div>`;}
   });
   return h;
@@ -1017,13 +1120,68 @@ function giftDrawerHtml(){
 const giftSeen={};
 function giftNotify(){giftStatus().forEach(s=>{const p=giftSeen[s.g.id]||0;if(s.qty>p)setTimeout(()=>toast("🎁 Brinde liberado: "+s.qty+"× "+giftName(s.g)),380);giftSeen[s.g.id]=s.qty;});}
 
+/* ================== LEVE 2/3/4 BURGERS (conjuntos) ================== */
+function bundleLive(b){
+  const now=Date.now(),t=b&&b.target;
+  return !!b&&b.active!==false&&Number(b.qty)>=2&&Number(b.value)>0&&(b.mode==="price"||b.mode==="pct")
+    &&(!b.startAt||new Date(b.startAt).getTime()<=now)&&(!b.endAt||new Date(b.endAt).getTime()>=now)
+    &&(!t||t==="any"||/^tier:[012]$/.test(t)||(!!allBurgers().find(x=>x.id===t)&&!isSoldOut(t)));
+}
+function bundleWhat(b){
+  const t=b.target;
+  if(!t||t==="any")return"burgers";
+  if(t==="tier:0")return"burgers clássicos";if(t==="tier:1")return"burgers duplos";if(t==="tier:2")return"burgers triplos";
+  return(allBurgers().find(x=>x.id===t)||{}).name||t;
+}
+function bundleText(b){
+  const n=Math.floor(Number(b.qty));
+  return b.mode==="price"?`Leve ${n} ${bundleWhat(b)} por ${fmt(b.value)}`:`Na compra de ${n} ${bundleWhat(b)}, ${pctN(b.value)}% OFF`;
+}
+function bundleMatches(b,u){const t=b.target;return !t||t==="any"||(/^tier:[012]$/.test(t)?tierOf(u.item)===Number(t.slice(5)):t===u.item.id);}
+/* Só entram burgers avulsos, sem promoção do dia (para não somar descontos). Fixo: os mais baratos formam o conjunto. */
+function bundleStatus(){
+  const live=bundlePromos.filter(bundleLive);if(!live.length)return[];
+  const ids=allBurgers();let pool=[];
+  cartItems().forEach(i=>{
+    if(i.comboKey||!Array.isArray(i.parts)||i.parts.length!==1)return;
+    const item=ids.find(b=>b.id===i.parts[0]);if(!item)return;
+    if(i.addons&&i.addons.length)return;
+    if((i.full||i.price)>i.price)return;
+    for(let k=0;k<i.qty;k++)pool.push({item,price:i.price});
+  });
+  return live.slice().sort((a,b)=>Number(b.qty)-Number(a.qty)).map(b=>{
+    const need=Math.floor(Number(b.qty)),repeat=b.repeat!==false;
+    const m=pool.filter(u=>bundleMatches(b,u)).sort((x,y)=>x.price-y.price);
+    const sets=m.length>=need?(repeat?Math.floor(m.length/need):1):0;
+    const used=m.slice(0,sets*need);let disc=0;
+    for(let k=0;k<sets;k++){
+      const sum=used.slice(k*need,(k+1)*need).reduce((a,u)=>a+u.price,0);
+      disc+=b.mode==="price"?Math.max(0,sum-Number(b.value)):Math.max(0,sum-Math.max(1,Math.round(sum*(1-pctN(b.value)/100))));
+    }
+    disc=Math.round(disc*100)/100;
+    if(disc>0){const set=new Set(used);pool=pool.filter(u=>!set.has(u));}
+    const missing=m.length<need?need-m.length:(repeat&&m.length%need?need-(m.length%need):0);
+    return{b,n:m.length,sets,disc,missing};
+  });
+}
+const bundleTotal=()=>Math.round(bundleStatus().reduce((a,s)=>a+s.disc,0)*100)/100;
+const bundleNames=()=>bundleStatus().filter(s=>s.disc>0).map(s=>(s.sets>1?s.sets+"× ":"")+(s.b.name||bundleText(s.b))).join(" + ");
+function bundleDrawerHtml(){
+  let h="";
+  bundleStatus().forEach(s=>{
+    if(s.disc>0)h+=`<div class="dg on"><span>🛍️</span><div><b>Promoção aplicada!</b><br>${esc(s.b.name||bundleText(s.b))} — você economiza <b>${fmt(s.disc)}</b><small>${esc(bundleText(s.b))}</small></div></div>`;
+    if(s.missing>0&&s.n>0)h+=`<div class="dg hint"><span>🎯</span><div>Falta${s.missing>1?"m":""} <b>${s.missing}</b> ${esc(bundleWhat(s.b))} para: ${esc(bundleText(s.b))}</div></div>`;
+  });
+  return h;
+}
+
 /* ================== CARRINHO / CUPOM ================== */
 let cart={},appliedCoupon=null,upDismiss=false;
 const cartItems=()=>Object.values(cart).filter(i=>i.qty>0);
 const cartQty=()=>cartItems().reduce((s,i)=>s+i.qty,0);
 const subtotal=()=>cartItems().reduce((s,i)=>s+i.qty*i.price,0);
 const fullSubtotal=()=>cartItems().reduce((s,i)=>s+i.qty*(i.full||i.price),0);
-const curFee=()=>$("#deliveryType").value==="delivery"?deliveryFee:0;
+const curFee=()=>$("#deliveryType").value==="delivery"?feeNow():0;
 function couponCalc(sub,del){
   const r={items:0,delivery:0,valid:false,note:""},c=appliedCoupon;
   if(!c||sub<=0)return r;
@@ -1042,9 +1200,9 @@ function couponCalc(sub,del){
   return r;
 }
 function orderTotals(){
-  const sub=subtotal(),del=curFee(),c=couponCalc(sub,del);
+  const sub=subtotal(),del=curFee(),bundle=Math.min(bundleTotal(),sub),c=couponCalc(sub-bundle,del);
   const discount=Math.round((c.items+c.delivery)*100)/100;
-  return{sub,del,discount,itemsDiscount:c.items,deliveryDiscount:c.delivery,total:Math.max(0,Math.round((sub+del-discount)*100)/100),note:c.note,valid:c.valid,promoWins:!!c.promoWins,coupon:c.valid?appliedCoupon:null};
+  return{sub,del,late:isLateNow(),bundle,discount,itemsDiscount:c.items,deliveryDiscount:c.delivery,total:Math.max(0,Math.round((sub-bundle+del-discount)*100)/100),note:c.note,valid:c.valid,promoWins:!!c.promoWins,coupon:c.valid?appliedCoupon:null};
 }
 function setCpMsg(t,k){const el=$("#couponMsg");el.textContent=t||"";el.className="cpmsg"+(k?" "+k:"");}
 async function applyCoupon(){
@@ -1077,12 +1235,53 @@ function addCombo(k,btn){
   normCombos();
   if(!comboActive(k)){toast("Esse combo não está disponível agora");renderAll();return;}
   const s=comboSel[k],{discounted,subtotal:full}=comboPrice(k);
-  const parts=[...s.burgers,s.fries,s.drink].filter(Boolean);
+  const parts=[...s.burgers,s.fries,...(s.drinks&&s.drinks.length?s.drinks:[s.drink])].filter(Boolean);
   const uid="combo_"+k+"_"+Date.now();
   cart[uid]={name:`${COMBOS[k].label}: ${parts.map(id=>getItem(id).name).join(" + ")}`,price:discounted,full,qty:1,parts,comboKey:k};
+  const x=comboExtra[k];
+  if(x&&x.id&&getItem(x.id)&&!isSoldOut(x.id)){const it=getItem(x.id);if(!cart[x.id])cart[x.id]={name:it.name,price:it.price,full:it.price,qty:0,parts:[it.id]};cart[x.id].qty+=x.qty;x.id="";x.qty=1;renderMenu(true);}
   updateCartUI();fly(btn);toast(COMBOS[k].label+" adicionado ao pedido");
 }
-function cartUnavailable(){return cartItems().filter(i=>(i.parts||[]).some(id=>isSoldOut(id))||(i.comboKey&&isComboOff(i.comboKey))).map(i=>i.name);}
+function cartUnavailable(){return cartItems().filter(i=>(i.parts||[]).some(id=>isSoldOut(id))||(i.comboKey&&isComboOff(i.comboKey))||(i.addons||[]).some(a=>!addonOk(a.id))).map(i=>i.name);}
+
+/* ================== ADICIONAIS (PERSONALIZE SEU BURGER) ================== */
+const addonList=()=>addonsOn?addons.filter(a=>a.is_available!==false&&a.selling_price>0):[];
+const addonOk=id=>{const a=addons.find(x=>x.id===id);return addonsOn&&!!a&&a.is_available!==false;};
+const addonLine=i=>i.addons&&i.addons.length?`<div class="mt">+ ${i.addons.map(a=>a.qty+"× "+esc(a.name)).join(", ")}</div>`:"";
+let pzItem=null,pzSel={};
+const pzSum=()=>addonList().reduce((s,a)=>s+(pzSel[a.id]||0)*a.selling_price,0);
+function pzRender(){
+  if(!pzItem)return;
+  const ep=effectivePrice(pzItem);
+  $("#pzName").textContent=pzItem.name;
+  $("#pzBase").textContent=ep.pct?`Burger: ${fmt(ep.price)} (promoção do dia) · adicionais a preço cheio`:`Burger: ${fmt(ep.price)}`;
+  $("#pzList").innerHTML=addonList().map(a=>{const q=pzSel[a.id]||0;return`<div class="pz-row"><div><div class="nm">${esc(a.name)}</div><div class="mt"><span class="pr">+ ${fmt(a.selling_price)}</span></div></div><div class="qty"><button type="button" class="qb" data-pz="dec" data-id="${esc(a.id)}" aria-label="Diminuir ${esc(a.name)}"${q?"":" disabled"}>−</button><span class="qn">${q}</span><button type="button" class="qb" data-pz="inc" data-id="${esc(a.id)}" aria-label="Aumentar ${esc(a.name)}"${q>=a.max_quantity?" disabled":""}>+</button></div></div>`;}).join("");
+  $("#pzTotal").textContent=fmt(ep.price+pzSum());
+}
+function openCustom(id){
+  const it=getItem(id);if(!it||isSoldOut(id)||!addonList().length)return;
+  pzItem=it;pzSel={};pzRender();
+  $("#pz").classList.add("open");$("#pzOv").classList.add("open");if(lenis)lenis.stop();
+}
+function closeCustom(){$("#pz").classList.remove("open");$("#pzOv").classList.remove("open");pzItem=null;if(lenis&&!drawerOpen)lenis.start();}
+function addCustom(btn){
+  const it=pzItem;if(!it)return;
+  const ads=addonList().filter(a=>pzSel[a.id]>0).map(a=>({id:a.id,name:a.name,qty:pzSel[a.id],price:a.selling_price,cost:a.cost_price}));
+  if(!ads.length){const id=it.id;closeCustom();addItem(id,btn);return;}
+  const ep=effectivePrice(it),sum=Math.round(ads.reduce((s,a)=>s+a.qty*a.price,0)*100)/100;
+  const key=`${it.id}@${ep.price}+`+ads.map(a=>a.id+":"+a.qty).join("+");
+  if(!cart[key])cart[key]={name:ep.pct?`${it.name} (PROMO ${ep.pct}% OFF)`:it.name,price:ep.price+sum,full:(ep.old||it.price)+sum,qty:0,parts:[it.id],addons:ads,addonSum:sum};
+  cart[key].qty++;
+  closeCustom();updateCartUI();fly(btn);toast(it.name+" personalizado e abduzido 🛸");
+}
+$("#pzList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-pz]");if(!b||!pzItem)return;
+  const a=addons.find(x=>x.id===b.dataset.id);if(!a)return;
+  const q=pzSel[a.id]||0;pzSel[a.id]=clamp(q+(b.dataset.pz==="inc"?1:-1),0,a.max_quantity);pzRender();
+});
+$("#pzAdd").onclick=e=>addCustom(e.currentTarget);
+$("#pzClose").onclick=closeCustom;$("#pzOv").onclick=closeCustom;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pzItem)closeCustom();});
 
 const bar=$("#cartbar");
 let prevQty=0;
@@ -1112,12 +1311,15 @@ function updateDrawer(){
   const body=$("#dBody"),bad=new Set(cartUnavailable()),es=Object.entries(cart).filter(([,i])=>i.qty>0);
   if(!es.length){upDismiss=false;body.innerHTML=`<div class="d-empty">Compartimento de carga vazio.<br>Volte ao cardápio e escolha o que vai ser abduzido 🛸</div>`;}
   else{
-    body.innerHTML=es.map(([id,i])=>`<div class="d-item"><div><div class="nm">${esc(i.name)}</div><div class="mt">${fmt(i.price)} cada</div>${bad.has(i.name)?`<div class="wn">⚠️ Indisponível no momento. Remova para enviar.</div>`:""}<div class="qty"><button type="button" class="qb" data-act="dec" data-id="${esc(id)}" aria-label="Diminuir">−</button><span class="qn">${i.qty}</span><button type="button" class="qb" data-act="inc" data-id="${esc(id)}" aria-label="Aumentar">+</button><button type="button" class="rm" data-id="${esc(id)}">remover</button></div></div><div class="pr">${fmt(i.price*i.qty)}</div></div>`).join("")+giftDrawerHtml()+upsellHtml();
+    body.innerHTML=es.map(([id,i])=>`<div class="d-item"><div><div class="nm">${esc(i.name)}</div>${addonLine(i)}<div class="mt">${fmt(i.price)} cada</div>${bad.has(i.name)?`<div class="wn">⚠️ Indisponível no momento. Remova para enviar.</div>`:""}<div class="qty"><button type="button" class="qb" data-act="dec" data-id="${esc(id)}" aria-label="Diminuir">−</button><span class="qn">${i.qty}</span><button type="button" class="qb" data-act="inc" data-id="${esc(id)}" aria-label="Aumentar">+</button><button type="button" class="rm" data-id="${esc(id)}">remover</button></div></div><div class="pr">${fmt(i.price*i.qty)}</div></div>`).join("")+giftDrawerHtml()+bundleDrawerHtml()+upsellHtml();
   }
-  $("#deliveryType").options[0].textContent=`🚀 Delivery (${fmt(deliveryFee)})`;
+  $("#deliveryType").options[0].textContent=`🚀 Delivery (${fmt(feeNow())})`;
+  const fn=$("#dFeeNote");if(fn){const lt=isLateNow()&&deliveryFeeLate!==deliveryFee;fn.style.display=lt?"":"none";fn.textContent=lt?"🌙 Taxa de madrugada (após "+hLabel(lateFrom)+")":"";}
   const t=orderTotals(),dp=t.del-t.deliveryDiscount;
   $("#dSub").textContent=fmt(t.sub);
   $("#dDel").textContent=dp>0?fmt(dp):(t.del>0?"Grátis":fmt(0));
+  const brow=$("#dBdRow");brow.style.display=t.bundle>0?"":"none";
+  if(t.bundle>0){$("#dBdLbl").textContent="🛍️ "+bundleNames();$("#dBdVal").textContent="- "+fmt(t.bundle);}
   const row=$("#dCpRow");row.style.display=t.itemsDiscount>0?"":"none";
   if(t.itemsDiscount>0){$("#dCpLbl").textContent="🎟️ Cupom "+appliedCoupon.code;$("#dCpVal").textContent="- "+fmt(t.itemsDiscount);}
   if(appliedCoupon){
@@ -1171,8 +1373,8 @@ function paySummary(){
   if(paySel.value==="dinheiro"){const raw=$("#changeFor").value.trim();t+=raw?` (troco para ${fmt(parseMoney(raw))})`:" (sem troco)";}
   return t;
 }
-const CODES={orbit:"CB",cyberpunk:"XT",cyberpunk2077:"XTD",roswell:"XB",area51:"XS",hangar18:"XC",voyager:"XBA",darkside:"XBD",parallax:"XSD",sputnik:"XBT",mothership:"XCD",supernova2:"XBAD",prometheus:"XCT"};
-const NAMES={orbit:"Orbit",cyberpunk:"Cyberpunk",cyberpunk2077:"Cyberpunk 2077",roswell:"Roswell",area51:"Área 51",hangar18:"Hangar 18",voyager:"Voyager",darkside:"Darkside",parallax:"Parallax",sputnik:"Sputnik",mothership:"Mothership",supernova2:"Supernova",prometheus:"Prometheus"};
+const CODES={orbit:"CB",cyberpunk:"XT",cyberpunk2077:"XTD",roswell:"XB",area51:"XS",dogzilla:"XSA",dogzilla2x:"XSAD",hangar18:"XC",voyager:"XBA",darkside:"XBD",parallax:"XSD",sputnik:"XBT",mothership:"XCD",supernova2:"XBAD",prometheus:"XCT"};
+const NAMES={orbit:"Orbit",cyberpunk:"Cyberpunk",cyberpunk2077:"Cyberpunk 2077",roswell:"Roswell",area51:"Área 51",dogzilla:"Dogzilla",dogzilla2x:"Dogzilla 2X",hangar18:"Hangar 18",voyager:"Voyager",darkside:"Darkside",parallax:"Parallax",sputnik:"Sputnik",mothership:"Mothership",supernova2:"Supernova",prometheus:"Prometheus"};
 function itemLabel(item){
   const id=item.id||(Array.isArray(item.parts)&&item.parts.length===1?item.parts[0]:"");
   const code=CODES[id],name=NAMES[id]||item.name,promo=String(item.name||"").match(/\(PROMO\s+\d+%\s+OFF\)/i);
@@ -1183,12 +1385,14 @@ function buildMessage(){
   const L=["*PEDIDO — ETBURGER2K77 🇧🇷* 🍔",""];
   items.forEach(i=>{
     L.push(`▶ ${i.qty}x ${i.comboKey?i.name.split(":")[0]:itemLabel(i)} — ${fmt(i.price*i.qty)}`);
+    if(i.addons&&i.addons.length)i.addons.forEach(a=>L.push(`   + ${a.qty}x ${a.name} (${fmt(a.price*a.qty)})`));
     if(i.comboKey&&Array.isArray(i.parts))i.parts.forEach(pid=>{const p=getItem(pid);if(p)L.push(`   • ${itemLabel(p)}`);});
   });
   giftLines().forEach(g=>L.push(`🎁 ${g.qty}x ${g.name} — BRINDE (${g.promo})`));
   L.push("",`Subtotal: ${fmt(t.sub)}`);
+  if(t.bundle>0)L.push(`🛍️ Promo ${bundleNames()}: -${fmt(t.bundle)}`);
   if(t.itemsDiscount>0)L.push(`🎟️ Cupom ${t.coupon.code}: -${fmt(t.itemsDiscount)}`);
-  if(type==="delivery")L.push(t.deliveryDiscount>0?`Entrega: Grátis 🎟️ (cupom ${t.coupon.code})`:`Entrega: ${fmt(t.del)}`);
+  if(type==="delivery")L.push(t.deliveryDiscount>0?`Entrega: Grátis 🎟️ (cupom ${t.coupon.code})`:`Entrega: ${fmt(t.del)}${t.late&&deliveryFeeLate!==deliveryFee?" (taxa madrugada 🌙)":""}`);
   L.push(`*Total: ${fmt(t.total)}*`,"");
   L.push(type==="delivery"?"🚀 Tipo: Delivery":"🏠 Tipo: Retirada no local");
   L.push(type==="delivery"?`Endereço: ${address||"(informar endereço)"}`:`Retirar em: ${STORE_ADDRESS}`);
@@ -1198,9 +1402,22 @@ function buildMessage(){
   if(notes)L.push("",`📝 Observações: ${notes}`);
   return L.join("\n");
 }
+/* Conferência no servidor (função place_order, SQL da etapa 2). Deixe false até rodar a etapa 2 e testar:
+   com true, o pedido vai primeiro à função; sem ela no banco, a gravação pode se perder no celular. */
+const SERVER_CHECK=false;
 async function logOrder(order,legacy){
   if(!sb)return;
-  try{let {error}=await sb.from("orders").insert([order]);if(error&&legacy){({error}=await sb.from("orders").insert([legacy]));}if(error)console.error("Erro ao registrar pedido:",error);}
+  try{
+    /* 1ª tentativa: função do servidor (confere e recalcula o total). Se falhar, grava direto: pedido nunca se perde. */
+    let ok=false,skip=!SERVER_CHECK;
+    try{if(sessionStorage.getItem("po_off")==="1")skip=true;}catch(_){}
+    if(!skip){
+      try{const r=await sb.rpc("place_order",{p_order:order});if(!r.error&&r.data&&r.data.ok)ok=true;else{console.warn("[place_order]",r.error||r.data);
+        /* função ainda não criada no banco: não tenta de novo nesta sessão, para não atrasar a gravação do pedido */
+        if(r.error&&(r.error.code==="PGRST202"||r.error.code==="42883"||r.error.status===404)){try{sessionStorage.setItem("po_off","1");}catch(_){}}}}catch(e){console.warn("[place_order]",e);}
+    }
+    if(ok)return;
+    let {error}=await sb.from("orders").insert([order]);if(error&&legacy){({error}=await sb.from("orders").insert([legacy]));}if(error)console.error("Erro ao registrar pedido:",error);}
   catch(e){console.error("Erro ao registrar pedido:",e);}
 }
 function sendOrder(){
@@ -1217,8 +1434,8 @@ function sendOrder(){
   persistCustomer();
   const phoneDigits=($("#customerPhone").value||"").replace(/\D/g,"");
   const base={customer_name:name,customer_address:type==="delivery"?address:null,delivery_type:type,
-    items:cartItems().map(i=>({name:i.name,qty:i.qty,price:i.price})).concat(giftLines().map(g=>({name:"🎁 Brinde: "+g.name+" ("+g.promo+")",qty:g.qty,price:0}))),
-    subtotal:t.sub,delivery_fee:type==="delivery"?t.del:0,total:t.total,notes:("[Pagamento: "+paySummary()+"] "+$("#customerNotes").value.trim()).trim()};
+    items:cartItems().map(i=>Object.assign({name:i.name,qty:i.qty,price:i.price},(!i.comboKey&&i.parts&&i.parts.length===1)?{id:i.parts[0]}:{},i.comboKey?{combo:i.comboKey}:{},i.addons&&i.addons.length?{base_price:Math.round((i.price-i.addonSum)*100)/100,addons:i.addons.map(a=>({id:a.id,name:a.name,qty:a.qty,price:a.price,cost:a.cost}))}:{})).concat(giftLines().map(g=>({name:"🎁 Brinde: "+g.name+" ("+g.promo+")",qty:g.qty,price:0}))),
+    subtotal:t.sub,delivery_fee:type==="delivery"?t.del:0,total:t.total,notes:("[Pagamento: "+paySummary()+"] "+(t.bundle>0?"[Promo: "+bundleNames()+" -"+fmt(t.bundle)+"] ":"")+$("#customerNotes").value.trim()).trim()};
   const full=Object.assign({},base,{coupon_code:t.coupon?t.coupon.code:null,discount:t.discount,customer_phone:phoneDigits||null});
   const legacy=Object.assign({},base,{notes:((t.coupon?"[Cupom "+t.coupon.code+": -"+fmt(t.discount)+"] ":"")+base.notes).trim()});
   logOrder(full,legacy);
@@ -1249,36 +1466,79 @@ function fly(btn){
 }
 
 /* ================== STATUS (aberto/fechado) ================== */
-let lastOpen=null;
-function minsToClose(){
-  const now=storeNow(),cur=now.hour*60,cfg=remoteSched,on=cfg&&cfg.enabled===true;
-  const tm=v=>{const m=String(v||"00:00").match(/^(\d{1,2}):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):0;};
-  const o=on?tm(cfg.open||"19:30"):OPEN_HOUR*60,c=on?tm(cfg.close||"00:00"):CLOSE_HOUR*60;
-  if(c<=o)return cur>=o?c+1440-cur:c-cur;
-  return c-cur;
+let lastOpen=null,lastMad=null,lastLate=null;
+function applyHoursText(mad){
+  const T={m:["★ MODO MADRUGADA: ABERTOS AGORA 🌙","★ TODOS OS DIAS 19H30 À 00H"],v:["Modo madrugada 🌙<br>abertos agora","Todos os dias<br>das 19h30 às 00h"],f:["📲 (93) 99184-8394 &bull; 🌙 Modo madrugada: abertos agora","📲 (93) 99184-8394 &bull; ⏰ Todos os dias, das 19h30 às 00h"]};
+  $$("[data-hrs]").forEach(e=>{const t=T[e.dataset.hrs];if(t)e.innerHTML=t[mad?0:1];});
 }
+function openClose(){
+  const cfg=remoteSched,on=cfg&&cfg.enabled===true;
+  const tm=v=>{const m=String(v||"00:00").match(/^(\d{1,2}):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):0;};
+  return[on?tm(cfg.open||"19:30"):OPEN_HOUR*60,on?tm(cfg.close||"00:00"):CLOSE_HOUR*60];
+}
+function secsToClose(){
+  const d=new Date(Date.now()+UTC*36e5),cur=d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds();
+  const [o,c]=openClose();
+  if(c<=o)return cur>=o*60?c*60+86400-cur:c*60-cur;
+  return c*60-cur;
+}
+function closeLabel(){const c=openClose()[1]%1440,m=c%60;return pad2(Math.floor(c/60))+"h"+(m?pad2(m):"");}
+const hms=s=>pad2(Math.floor(s/3600))+":"+pad2(Math.floor((s%3600)/60))+":"+pad2(s%60);
+function promoLineHtml(){
+  const t=todaySched();
+  if(vis.combo){const k=t.combos.find(k=>COMBOS[k]&&comboActive(k)&&comboPromoFor(k)>0);if(k)return`Hoje: <b>${esc(COMBOS[k].label)}</b> com ${comboPrice(k).pct}% OFF`;}
+  if(vis.promos){const b=promoBurgers()[0];if(b){const ep=effectivePrice(b);return`Hoje: <b>${esc(b.name)}</b> ${burgerFixed(b.id)?"por "+fmt(ep.price):"com "+ep.pct+"% OFF"}`;}}
+  const g=giftPromos.filter(giftLive)[0];
+  return g?`Leve e ganhe: <b>${esc(giftText(g))}</b>`:"";
+}
+let lastPromo=null;
 function updateStatus(){
-  const open=isOpen(),pill=$("#navPill");
-  const left=open?Math.ceil(minsToClose()):0,closing=open&&left>0&&left<=60;
-  pill.classList.toggle("closed",!open);pill.classList.toggle("warn",closing);
-  if(open)$("#navPillT").textContent=closing?"FECHA EM "+left+" MIN":"ABERTO";
+  const open=isOpen(),pill=$("#navPill"),mad=open&&afterHours(),extra=open&&manualExtra()&&!mad;
+  const secs=open?secsToClose():0,known=open&&!mad&&!extra&&secs>0&&secs<=86400,left=Math.ceil(secs/60),closing=known&&left<=60;
+  pill.classList.toggle("closed",!open);pill.classList.toggle("warn",closing&&!extra);
+  if(open)$("#navPillT").textContent=mad?"ABERTO · MADRUGADA":(closing&&!extra?"FECHA EM "+left+" MIN":"ABERTO");
   else{const nt=new Date(nextOpening().getTime()+UTC*36e5),h=nt.getUTCHours(),m=nt.getUTCMinutes();$("#navPillT").textContent="ABRE "+pad2(h)+"H"+(m?pad2(m):"");}
-  const lp=$("#launchPanel");lp.classList.remove("soon","opened");
-  lp.style.display=open?"none":"";
+  const lp=$("#launchPanel"),cnt=$("#launchCount"),msg=$("#launchMsg"),prm=$("#launchPromo");
+  lp.classList.remove("soon","opened");
   if(open){
-    lp.classList.add("opened");
+    lp.classList.add("opened");if(closing)lp.classList.add("soon");
+    if(mad){
+      $("#launchKicker").textContent="MODO MADRUGADA 🌙";
+      $("#launchTitle").textContent="A nave segue em operação";
+      cnt.style.display="none";cnt.textContent="";
+      const lateInfo=deliveryFeeLate!==deliveryFee?" Delivery na madrugada: "+fmt(deliveryFeeLate)+".":"";
+      msg.style.display="";msg.textContent="Estamos atendendo fora do horário normal, pedidos liberados!"+lateInfo;
+    }else if(extra){
+      $("#launchKicker").textContent="PORTAL ABERTO";
+      $("#launchTitle").textContent="Pedidos abertos agora";
+      cnt.style.display="none";cnt.textContent="";msg.style.display="none";
+    }else{
+      $("#launchKicker").textContent=closing?"ÚLTIMA CHAMADA":"PORTAL ABERTO";
+      $("#launchTitle").textContent=closing?"A nave decola às "+closeLabel():"Pedidos até "+closeLabel();
+      cnt.style.display=known?"":"none";cnt.textContent=known?"FECHA EM "+hms(secs):"";
+      msg.style.display="none";
+    }
+    const ph=promoLineHtml();if(ph!==lastPromo){lastPromo=ph;prm.innerHTML=ph;}
+    prm.style.display=ph?"block":"none";
+    $("#heroCta").textContent="Fazer meu pedido →";
   }else{
+    cnt.style.display="";msg.style.display="";prm.style.display="none";
+    $("#heroCta").textContent="Ver o cardápio ↓";
     const next=nextOpening(),rem=Math.max(0,Math.floor((next.getTime()-Date.now())/1000));
-    if(rem<=600){lp.classList.add("soon");$("#launchKicker").textContent="🚨 ALERTA DE DECOLAGEM";$("#launchTitle").textContent="A BASE VAI ABRIR!";$("#launchMsg").textContent="Motores aquecendo! A missão começa em menos de 10 minutos.";}
+    if(rem<=600){lp.classList.add("soon");$("#launchKicker").textContent="ALERTA DE DECOLAGEM";$("#launchTitle").textContent="A BASE VAI ABRIR!";$("#launchMsg").textContent="Motores aquecendo! A missão começa em menos de 10 minutos.";}
     else{
       const nt=new Date(next.getTime()+UTC*36e5);
-      $("#launchKicker").textContent="🛸 BASE ET FECHADA";$("#launchTitle").textContent="PRÓXIMA ABERTURA EM";
+      $("#launchKicker").textContent="BASE ET FECHADA";$("#launchTitle").textContent="PRÓXIMA ABERTURA EM";
       $("#launchMsg").textContent="Os cozinheiros alienígenas estão abastecendo a nave. Voltamos às "+pad2(nt.getUTCHours())+"h"+pad2(nt.getUTCMinutes())+".";
     }
-    $("#launchCount").textContent=pad2(Math.floor(rem/3600))+":"+pad2(Math.floor((rem%3600)/60))+":"+pad2(rem%60);
+    cnt.textContent=hms(rem);
   }
   if(lastOpen===false&&open)toast("🛸 Portal aberto! Pedidos liberados!");
   lastOpen=open;
+  const late=isLateNow();
+  if(lastMad!==mad){lastMad=mad;applyHoursText(mad);}
+  if(lastLate!==null&&lastLate!==late){lastLate=late;$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
+  lastLate=late;
 }
 
 /* ================== RENDER: CARDÁPIO ================== */
@@ -1296,7 +1556,7 @@ function burgerCard(it,n,tier){
       ${ep.pct?`<div class="dsc">🔥 promoção do dia · ${ep.pct}% OFF · economize ${fmt(ep.old-ep.price)}</div>`:""}
       <p>${esc(it.desc)}</p>
       ${it.tag?`<div class="tg2">${esc(it.tag)}</div>`:""}
-      <div class="card-foot">${priceHtml(ep,it)}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div>
+      <div class="card-foot">${priceHtml(ep,it)}<div class="card-btns">${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div></div>
     </div></article>`;
 }
 function simpleCard(it,art,desc){
@@ -1306,11 +1566,24 @@ function simpleCard(it,art,desc){
 function burgerOpts(sel){return allBurgers().filter(b=>!isSoldOut(b.id)).map(b=>`<option value="${b.id}"${b.id===sel?" selected":""}>${esc(b.name)} — ${fmt(b.price)}</option>`).join("");}
 function friesOpts(sel){return menu.fritas.filter(f=>!isSoldOut(f.id)).map(f=>`<option value="${f.id}"${f.id===sel?" selected":""}>${esc(f.name)} — ${fmt(f.price)}</option>`).join("");}
 function drinkOpts(sel){return drinks.filter(d=>!d.noCombo&&!isSoldOut(d.id)).map(d=>`<option value="${d.id}"${d.id===sel?" selected":""}>${esc(d.name)} — ${fmt(d.price)}</option>`).join("");}
+function drinkSelHtml(k,s){
+  if(!s.drink)return"";
+  const modes=[];
+  if(comboMainOk(k))modes.push(["main",getItem(COMBO_DEF[k].drink).name]);
+  canOpts().forEach(id=>modes.push([id,canLabel(k,id)]));
+  return`<div class="cf"><label>Refrigerante</label><select data-cs="dm" data-k="${k}">${modes.map(([v,t])=>`<option value="${v}"${v===s.mode?" selected":""}>${esc(t)}</option>`).join("")}</select></div>`;
+}
+function extraDrinkHtml(k){
+  const x=comboExtra[k]||(comboExtra[k]={id:"",qty:1}),ok=drinks.filter(d=>!isSoldOut(d.id));
+  if(!ok.length)return"";
+  if(x.id&&!ok.some(d=>d.id===x.id))x.id="";
+  return`<div class="cf"><label>Adicionar mais um refri?</label><div style="display:flex;gap:8px"><select data-cs="x" data-k="${k}" style="flex:1 1 auto"><option value="">Nenhum</option>${ok.map(d=>`<option value="${d.id}"${d.id===x.id?" selected":""}>${esc(d.name)} — ${fmt(d.price)}</option>`).join("")}</select>${x.id?`<select data-cs="xq" data-k="${k}" style="flex:0 0 78px">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===x.qty?" selected":""}>${n}x</option>`).join("")}</select>`:""}</div></div>`;
+}
 function comboCard(k){
   const c=COMBOS[k],s=comboSel[k],p=comboPrice(k);
   const sels=s.burgers.map((bid,i)=>`<div class="cf"><label>Lanche ${i+1}</label><select data-cs="b" data-k="${k}" data-slot="${i}">${burgerOpts(bid)}</select></div>`).join("")
     +(s.fries?`<div class="cf"><label>Batata</label><select data-cs="f" data-k="${k}">${friesOpts(s.fries)}</select></div>`:"")
-    +(s.drink?`<div class="cf"><label>Refrigerante</label><select data-cs="d" data-k="${k}">${drinkOpts(s.drink)}</select></div>`:"");
+    +drinkSelHtml(k,s);
   return`<article class="card combo${p.featured?" prem":""}">
     ${p.featured?`<span class="ribbon">★ DO DIA</span>`:""}
     <div class="top"><h3>${c.label}</h3>${p.featured?`<div class="price"><span class="o">${fmt(p.subtotal)}</span><span class="p">${fmt(p.discounted)}</span></div>`:`<div class="price"><span class="p">${fmt(p.subtotal)}</span></div>`}</div>
@@ -1341,7 +1614,7 @@ function renderMenu(quiet){
   }else if(tab==="fritas"){html=fries.map(it=>simpleCard(it,FRIES,it.desc)).join("");}
   else{html=ds.map(it=>simpleCard(it,drinkSVG(it.id),"")).join("");}
   const gifts=giftPromos.filter(giftLive);
-  pills.innerHTML=pl+(tab==="classica"?gifts.map(g=>`<span class="pill">🎁 ${esc(giftText(g))}</span>`).join(""):"");
+  pills.innerHTML=pl+(tab==="classica"?bundlePromos.filter(bundleLive).map(b=>`<span class="pill">🛍️ ${esc(bundleText(b))}</span>`).join("")+gifts.map(g=>`<span class="pill">🎁 ${esc(giftText(g))}</span>`).join(""):"");
   grid.innerHTML=html||`<div class="empty">Nenhum item disponível no momento.</div>`;
   batchT.forEach(t=>t.kill());batchT=[];
   if(A&&!quiet){
@@ -1361,6 +1634,7 @@ function renderDeals(){
   const cards=[],t=todaySched();
   if(vis.combo)t.combos.filter(k=>COMBOS[k]&&comboActive(k)&&comboPromoFor(k)>0).forEach(k=>{const p=comboPrice(k);cards.push({kick:"🔥 COMBO DO DIA",title:COMBOS[k].label,desc:comboDesc(k),old:p.subtotal,now:p.discounted,pct:p.pct,go:"combos"});});
   if(vis.promos)promoBurgers().forEach(it=>{const ep=effectivePrice(it);cards.push({kick:"🍔 PROMOÇÃO DO DIA",title:it.name,desc:it.desc,old:ep.old,now:ep.price,pct:ep.pct,go:"classica"});});
+  bundlePromos.filter(bundleLive).forEach(b=>cards.push({kick:"🛍️ LEVE MAIS, PAGUE MENOS",title:b.name||bundleText(b),desc:bundleText(b),now:b.mode==="price"?Number(b.value):0,go:"classica"}));
   giftPromos.filter(giftLive).forEach(g=>cards.push({kick:"🎁 LEVE E GANHE",title:g.name||"Brinde da casa",desc:giftText(g),go:"classica"}));
   if(vis.best){
     const av=allBurgers().filter(i=>!isSoldOut(i.id)),best=(featured!=="auto"&&av.find(i=>i.id===featured))||av.find(i=>i.id==="roswell")||av[0];
@@ -1371,7 +1645,7 @@ function renderDeals(){
   sec.style.display=cards.length?"":"none";
 }
 function renderAll(quiet){
-  try{renderMenu(quiet);renderDeals();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=fmt(deliveryFee));updateCartUI();}
+  try{renderMenu(quiet);renderDeals();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
   catch(e){console.error("Erro ao renderizar",e);}
 }
 let stT;function refreshST(){if(!A)return;clearTimeout(stT);stT=setTimeout(()=>ScrollTrigger.refresh(),150);}
@@ -1396,15 +1670,30 @@ function goMenu(t,tier){
   if(tier!==undefined){setTimeout(()=>{const h=$(`.tier-h[data-tier="${tier}"]`);if(h)scrollToEl(h,-130);},900);}
 }
 function scrollToEl(el,off){if(!el)return;if(lenis)lenis.scrollTo(el,{offset:off||0,duration:1.5});else el.scrollIntoView({behavior:RM?"auto":"smooth"});}
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setTab(b.dataset.tab);});
+$("#tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab");if(!b)return;
+  setTab(b.dataset.tab);
+  /* aba com menos itens encurta a página e o navegador joga a tela pro rodapé: reposiciona nas abas */
+  if(lenis&&lenis.resize)try{lenis.resize();}catch(_){}
+  requestAnimationFrame(()=>{
+    const w=$(".tabs-wrap"),pl=$("#menuPills");if(!w||!pl)return;
+    const th=w.offsetHeight+12,top=pl.getBoundingClientRect().top;
+    /* as abas são fixas no topo: se o começo da lista ficou fora da tela, leva até ele */
+    if(top<th-6||top>innerHeight*.6){
+      if(lenis)lenis.scrollTo(pl,{offset:-th,immediate:true});
+      else window.scrollTo({top:window.scrollY+top-th,behavior:"auto"});
+    }
+  });
+});
 const grid=$("#menuGrid");
 grid.addEventListener("click",e=>{
+  const cu=e.target.closest("[data-custom]");if(cu){openCustom(cu.dataset.custom);return;}
   const a=e.target.closest("[data-add]");if(a){addItem(a.dataset.add,a);return;}
   const c=e.target.closest("[data-combo-add]");if(c)addCombo(c.dataset.comboAdd,c);
 });
 grid.addEventListener("change",e=>{
   const d=e.target.dataset;if(!d||!d.cs)return;
-  if(d.cs==="b")comboSel[d.k].burgers[parseInt(d.slot,10)]=e.target.value;else if(d.cs==="f")comboSel[d.k].fries=e.target.value;else comboSel[d.k].drink=e.target.value;
+  if(d.cs==="b")comboSel[d.k].burgers[parseInt(d.slot,10)]=e.target.value;else if(d.cs==="f")comboSel[d.k].fries=e.target.value;else if(d.cs==="x"){const x=comboExtra[d.k]||(comboExtra[d.k]={id:"",qty:1});x.id=e.target.value;x.qty=1;}else if(d.cs==="xq")comboExtra[d.k].qty=parseInt(e.target.value,10)||1;else if(d.cs==="dm"){comboSel[d.k].mode=e.target.value;}else{const sl=parseInt(d.slot,10)||0,c=comboSel[d.k];if(!Array.isArray(c.drinks))c.drinks=[];c.drinks[sl]=e.target.value;c.drink=c.drinks[0];}
   renderMenu(true);
 });
 grid.addEventListener("pointermove",e=>{
@@ -1443,7 +1732,7 @@ function setupAlt(){
 const cv=$("#space"),cx=cv.getContext("2d");let W=0,H=0,stars=[],dprv=1;
 function sizeStars(){
   dprv=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dprv;cv.height=H*dprv;cx.setTransform(dprv,0,0,dprv,0,0);
-  const n=clamp(Math.round(W*H/7000),110,260);stars=[];
+  const n=clamp(Math.round(W*H/(W<760?14000:7000)),W<760?55:110,260);stars=[];
   for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:.25+Math.random()*.75,tw:.5+Math.random()*2,p:Math.random()*6,a:Math.random()<.18});
   if(RM)drawStars(0,0);
 }
@@ -1459,24 +1748,25 @@ function drawStars(d,t){
 }
 
 /* ================== LOOP (scroll, nav, HUD, cursor, marquee) ================== */
-let lastY=scrollY,vel=0,menuTop=1e9,visitTop=1e9,railH=0,curX=-100,curY=-100,tcx=-100,tcy=-100;
-const navEl=$("#nav"),rk=$("#rk"),hudKm=$("#hudKm"),curEl=$("#cur"),mqs=$$("[data-mq]");
+const MOB=innerWidth<760,FINE=matchMedia("(pointer:fine)").matches;let hudT="",fr=0,lastY=scrollY,vel=0,menuTop=1e9,visitTop=1e9,railH=0,curX=-100,curY=-100,tcx=-100,tcy=-100;
+const navEl=$("#nav"),skipEl=$("#skipHero"),rk=$("#rk"),hudKm=$("#hudKm"),curEl=$("#cur"),mqs=$$("[data-mq]");
 function measure(){
   menuTop=$("#cardapio").getBoundingClientRect().top+scrollY;visitTop=$("#visit").getBoundingClientRect().top+scrollY;
   railH=$(".rail").clientHeight;
 }
 function loop(t){
   const y=scrollY,d=y-lastY;lastY=y;vel+=(d-vel)*.12;
-  if(!RM&&!(y>menuTop&&y<visitTop-innerHeight))drawStars(d,t);
+  if(!RM&&!(y>menuTop&&y<visitTop-innerHeight)&&(!MOB||(++fr&1)))drawStars(d,t);
+  skipEl.classList.toggle("on",y>60&&y<menuTop-innerHeight*.5);
   navEl.classList.toggle("solid",y>40);
   if(y>240&&d>2&&!drawerOpen)navEl.classList.add("hide");else if(d<-2||y<240)navEl.classList.remove("hide");
   document.body.classList.toggle("navhid",navEl.classList.contains("hide"));
   const max=document.documentElement.scrollHeight-innerHeight,p=max>0?clamp(y/max,0,1):0;
   rk.style.transform=`translateY(${p*(railH-34)}px)`;
   const dist=Math.max(0,1-y/Math.max(1,menuTop-innerHeight*.35));
-  hudKm.textContent=dist<=0?"POUSO CONFIRMADO":Math.round(dist*384400).toLocaleString("pt-BR")+" km";
+  {const ht=dist<=0?"POUSO CONFIRMADO":Math.round(dist*384400).toLocaleString("pt-BR")+" km";if(ht!==hudT){hudT=ht;hudKm.textContent=ht;}}
   if(!RM){const sk=clamp(vel*.05,-4,4);mqs.forEach(m=>m.style.setProperty("--sk",sk.toFixed(2)+"deg"));}
-  curX+=(tcx-curX)*.2;curY+=(tcy-curY)*.2;curEl.style.transform=`translate(${curX}px,${curY}px)`;
+  if(FINE){curX+=(tcx-curX)*.2;curY+=(tcy-curY)*.2;curEl.style.transform=`translate(${curX}px,${curY}px)`;}
   requestAnimationFrame(loop);
 }
 addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tcx=e.clientX;tcy=e.clientY;curEl.classList.toggle("on",!!e.target.closest("a,button,select,input,textarea,.deal,.card"));},{passive:true});
@@ -1503,7 +1793,7 @@ function setupScroll(){
   gsap.set(".ufo",{x:"60vw",y:"-34vh",rotation:14,opacity:0});
   gsap.set(".beam",{scaleY:0,opacity:0});
   gsap.set(".abductee",{opacity:0,y:0,scale:1,rotation:-18});
-  const h=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:"+=330%",pin:".hero-pin",scrub:.8,anticipatePin:1}});
+  const h=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:()=>innerWidth<760?"+=190%":"+=260%",invalidateOnRefresh:true,pin:".hero-pin",scrub:.8,anticipatePin:1}});
   h.to(".hero-copy",{scale:2.6,opacity:0,y:"-12vh",ease:"power2.in",duration:1.5},0)
    .to(".scroll-hint",{opacity:0,duration:.3},0)
    .to(".planet",{y:"-36vh",scale:1.12,ease:"none",duration:5.6},0)
@@ -1560,8 +1850,7 @@ function playIntro(){
   const tl=gsap.timeline({defaults:{ease:"power4.out"}});
   tl.from(".hero-title .w",{yPercent:115,duration:1.1,stagger:.12},0)
     .from("#heroLogo",{scale:.5,rotation:-10,opacity:0,duration:1.1,ease:"back.out(1.6)"},0)
-    .from(".badge",{y:20,opacity:0,duration:.8},.6)
-    .from(".hero-sub,.hero-ctas",{y:30,opacity:0,duration:.9,stagger:.12},.6)
+    .from(".hero-sub,.launch,.hero-ctas",{y:30,opacity:0,duration:.9,stagger:.12},.6)
     .from(".scroll-hint",{opacity:0,duration:.8},1.2);
 }
 
@@ -1574,7 +1863,7 @@ function injectArt(){
 }
 function finishLoader(){
   const ld=$("#loader");if(!ld)return;
-  if(A){gsap.to(ld,{yPercent:-100,duration:.9,ease:"power4.inOut",onComplete:()=>ld.remove()});}
+  if(A){gsap.to(ld,{yPercent:-100,duration:.6,ease:"power4.inOut",onComplete:()=>ld.remove()});}
   else{ld.style.transition="opacity .4s";ld.style.opacity="0";setTimeout(()=>ld.remove(),450);}
   setTimeout(playIntro,A?250:0);
 }
@@ -1584,22 +1873,24 @@ function finishLoader(){
   setupAlt();sizeStars();addEventListener("resize",()=>{sizeStars();measure();});
   let n=0;const num=$("#ldNum"),barEl=$("#ldBar");
   const tick=setInterval(()=>{n=Math.min(92,n+Math.random()*9);num.textContent=Math.round(n);barEl.style.width=n+"%";},90);
-  const ready=Promise.race([loadRemote(),sleep(2800)]);
-  await Promise.all([ready,sleep(1100)]);
+  const rp=loadRemote();let rdone=false;rp.then(()=>{rdone=true});
+  await Promise.all([Promise.race([rp,sleep(1500)]),sleep(300)]);
   applyPrices();renderAll(true);updateStatus();loadSaved();
   if(A){try{setupScroll();renderMenu();}catch(e){console.error("Erro nas animações",e);document.documentElement.classList.remove("anim");}}
   measure();
   clearInterval(tick);num.textContent="100";barEl.style.width="100%";
-  await sleep(250);
+  await sleep(120);
   finishLoader();
+  if(!rdone)rp.then(()=>{applyPrices();renderAll(true);});
   requestAnimationFrame(loop);
   setInterval(updateStatus,1000);
-  setInterval(()=>{if(!document.hidden)refresh();},15000);
+  setInterval(()=>{if(!document.hidden)refresh();},30000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
   addEventListener("focus",refresh);
 })();
 
 })();
+});
 </script>
 </body>
 </html>
