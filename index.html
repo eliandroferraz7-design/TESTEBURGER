@@ -23,6 +23,7 @@
 /* ===== extras: brilho holográfico, ping, rastreio, segredos ===== */
 .card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 48%,rgba(94,196,184,.3) 52%,transparent 65%);transform:translateX(-130%);transition:transform .8s var(--ease);mix-blend-mode:soft-light}
 .card:hover::before{transform:translateX(130%)}
+.nav-logo img,#heroLogo,footer img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .ping{position:fixed;width:10px;height:10px;border:2px solid var(--mustard);border-radius:50%;pointer-events:none;z-index:3500;transform:translate(-50%,-50%);animation:ping .6s ease-out forwards}
 @keyframes ping{to{width:72px;height:72px;opacity:0}}
 .done-card{position:relative;overflow:hidden}
@@ -1943,12 +1944,17 @@ function finishLoader(){
       const n=K.filter(x=>f[x]).length;setTimeout(()=>toast(n>=4?"🛸 Todos os segredos encontrados! Você é da tripulação.":"👽 Segredo "+n+"/4 encontrado"),900);};
     const add=(cls,html,ms,st)=>{const d=document.createElement("div");d.className=cls;if(html)d.innerHTML=html;if(st)d.style.cssText=st;document.body.appendChild(d);setTimeout(()=>d.remove(),ms);return d;};
     new MutationObserver(()=>{if(document.body.classList.contains("alt"))found("neon");}).observe(document.body,{attributes:true,attributeFilter:["class"]});
-    const seq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let i=0;
-    addEventListener("keydown",e=>{i=(e.key===seq[i]||e.key.toLowerCase()===seq[i])?i+1:(e.key===seq[0]?1:0);
-      if(i===seq.length){i=0;for(let n=0;n<22;n++)add("rain","🍔",3200,"left:"+Math.random()*96+"vw;animation-delay:"+Math.random()*1.2+"s");found("konami");}});
-    let lp=null;$$(".nav-logo img,#heroLogo,footer img").forEach(el=>{
-      el.addEventListener("pointerdown",()=>{lp=setTimeout(()=>{add("flyby",UFO,3600);found("nave");},3000);});
-      ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(lp)));});
+    const seq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyB","KeyA"];let i=0;
+    const konami=e=>{const c=e.code||"";i=(c===seq[i])?i+1:(c===seq[0]?1:0);
+      if(i===seq.length){i=0;for(let n=0;n<22;n++)add("rain","🍔",3800,"left:"+Math.random()*96+"vw;animation-delay:"+Math.random()*1.2+"s");found("konami");}};
+    document.addEventListener("keydown",konami,true);
+    let lp=null,sx=0,sy=0;const stop=()=>clearTimeout(lp);
+    $$(".nav-logo img,#heroLogo,footer img").forEach(el=>{
+      el.draggable=false;
+      ["dragstart","contextmenu","selectstart"].forEach(ev=>el.addEventListener(ev,e=>e.preventDefault()));
+      el.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;stop();lp=setTimeout(()=>{add("flyby",UFO,3600);found("nave");},3000);});
+      el.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)>14||Math.abs(e.clientY-sy)>14)stop();});
+      ["pointerup","pointercancel"].forEach(ev=>el.addEventListener(ev,stop));});
     if(!RM){const star=()=>{if(!document.hidden){const b=document.createElement("button");b.className="shoot";b.setAttribute("aria-label","Estrela cadente");b.style.top=(8+Math.random()*30)+"vh";
         b.onclick=()=>{b.remove();toast("☄️ Você pegou uma estrela cadente!");found("estrela");};document.body.appendChild(b);setTimeout(()=>b.remove(),2700);}
       setTimeout(star,25000+Math.random()*20000);};setTimeout(star,12000);

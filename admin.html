@@ -1120,7 +1120,7 @@ html{scroll-padding-top:64px}
   // Login de verdade: o Supabase confere e-mail e senha (nada de senha escrita no código)
   function openApp(){
     document.getElementById("loginGate").style.display = "none";
-    document.getElementById("app").style.display = "block";
+    document.getElementById("app").classList.add("app-on");
     loadStoreToggle();
     loadDeliveryFeeSetting();loadPixConfig();
     loadAddons();
@@ -2779,6 +2779,11 @@ on conflict (code) do nothing;
 .save-btn.danger{background:#e8602c!important;border-color:#e8602c!important;color:#fff!important}
 .save-btn.ok{background:#7fd35a!important;border-color:#7fd35a!important;color:#10200a!important}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f5b83a!important;outline-offset:2px}
+
+/* ===== layout: #app só aparece após o login (classe), sem display inline anulando o grid ===== */
+#app.app-on{display:block}
+@media(min-width:760px){#app.app-on{display:grid}#app>.tabs{flex-wrap:nowrap!important;gap:6px!important;z-index:20;background:#112328!important}}
+@media(max-width:759px){#app.app-on{display:block}}
 </style></head><body>${clone.outerHTML}<script>window.onload=()=>{window.print();window.close()}<\/script></body></html>`);w.document.close();});
     wrap.querySelectorAll(".delete-order").forEach(btn=>btn.onclick=async()=>{const card=btn.closest(".order-card");const id=card.dataset.orderId;if(!id){alert("Este pedido não tem um identificador reconhecido; não foi excluído.");return;}if(!confirm("Excluir este pedido? Essa ação pode afetar seus relatórios. Confirme somente se tiver certeza."))return;const {error}=await supabaseClient.from("orders").delete().eq("id",id);if(error){alert("Não foi possível excluir. Execute o SQL de permissões e confira se o painel está autenticado.");return;}card.remove();loadOrders();});
   }
