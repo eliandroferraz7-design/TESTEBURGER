@@ -18,9 +18,25 @@
 <link rel="apple-touch-icon" href="./logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
-<noscript><style>#loader{display:none!important}.skip-hero{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:290;padding:10px 16px;border:2px solid var(--ink);border-radius:30px;background:var(--mustard);color:var(--ink);font:700 13px 'Oswald',sans-serif;letter-spacing:1px;text-decoration:none;box-shadow:3px 3px 0 var(--rust);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}.skip-hero.on{opacity:1;pointer-events:auto;transform:none}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap">
+<noscript><style>#loader{display:none!important}
+/* ===== extras: brilho holográfico, ping, rastreio, segredos ===== */
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 48%,rgba(94,196,184,.3) 52%,transparent 65%);transform:translateX(-130%);transition:transform .8s var(--ease);mix-blend-mode:soft-light}
+.card:hover::before{transform:translateX(130%)}
+.ping{position:fixed;width:10px;height:10px;border:2px solid var(--mustard);border-radius:50%;pointer-events:none;z-index:3500;transform:translate(-50%,-50%);animation:ping .6s ease-out forwards}
+@keyframes ping{to{width:72px;height:72px;opacity:0}}
+.done-card{position:relative;overflow:hidden}
+.done-card>*:not(.dbeam){position:relative}
+.dbeam{position:absolute;left:50%;top:0;width:150px;height:100%;margin-left:-75px;background:linear-gradient(to bottom,rgba(190,255,255,.6),rgba(190,255,255,0));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0;animation:dbeam 1.8s .2s ease-out forwards}
+@keyframes dbeam{30%{opacity:1}100%{opacity:.25}}
+.trk{font:700 12px 'Oswald',sans-serif;letter-spacing:2px;opacity:.9;margin:-2px 0 10px}.trk b{color:var(--mustard)}
+.rain{position:fixed;top:-40px;z-index:3200;pointer-events:none;font-size:28px;animation:rain 2.6s linear forwards}
+@keyframes rain{to{transform:translateY(112vh) rotate(360deg)}}
+.flyby{position:fixed;top:18vh;left:-220px;width:180px;z-index:3200;pointer-events:none;animation:flyby 3.4s ease-in-out forwards}
+@keyframes flyby{50%{transform:translate(55vw,-30px) rotate(6deg)}100%{transform:translate(calc(100vw + 420px),20px) rotate(-4deg)}}
+.shoot{position:fixed;top:12vh;right:-50px;width:36px;height:36px;z-index:90;border:0;background:radial-gradient(circle,#fff 0 3px,transparent 4px);cursor:pointer;animation:shoot 2.6s linear forwards}
+.shoot::after{content:"";position:absolute;left:18px;top:17px;width:100px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);transform:rotate(-27deg);transform-origin:left}
+@keyframes shoot{to{transform:translate(-115vw,58vh)}}
 </style></noscript>
 <style>
 :root{
@@ -43,7 +59,7 @@ a{color:inherit}
 .kick{font:600 12px 'Oswald',sans-serif;letter-spacing:4px;color:var(--mustard);text-transform:uppercase}
 
 /* ===== loader ===== */
-#loader{position:fixed;inset:0;z-index:1000;background:var(--space);display:grid;place-items:center;text-align:center;animation:ld-fail 0s 4s forwards}
+#loader{position:fixed;inset:0;z-index:1000;background:var(--space);display:grid;place-items:center;text-align:center;animation:ld-fail 0s 7s forwards}
 @keyframes ld-fail{to{visibility:hidden;opacity:0}}
 .ld-in{width:min(300px,74vw)}
 .ld-ufo{width:120px;margin:0 auto 14px;animation:float 2.4s ease-in-out infinite}
@@ -457,11 +473,10 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 .card-btns{flex:1 1 auto}
 @media (max-width:480px){.card-btns{gap:6px}.card-btns .add{padding:9px 13px;font-size:13.5px}}
 </style>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<link rel="manifest" href="./manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "ET BURGER 2077", "description": "Hambúrgueres com sabor de outro mundo, direto na sua casa. Peça pelo WhatsApp.", "servesCuisine": "Hambúrguer", "telephone": "+5593991848394", "address": {"@type": "PostalAddress", "streetAddress": "Rua 7 de Setembro, 2528, Centro", "addressLocality": "Oriximiná", "addressRegion": "PA", "addressCountry": "BR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "19:30", "closes": "00:00"}]}</script>
+<script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
 <body>
 
@@ -480,7 +495,7 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 <div class="alt-fx" id="altFx" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img decoding="async" src="./logo.png" alt="ET BURGER 2077"></a>
+  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"></a>
   <nav class="nav-links" aria-label="Seções">
     <a href="#anatomy" data-scroll="#anatomy">Como é feito</a>
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
@@ -500,7 +515,7 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
     <div class="planet"></div>
 
     <div class="hero-copy">
-      <img decoding="async" class="hero-logo" fetchpriority="high" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
+      <img class="hero-logo" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
       <h1 class="hero-title">
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
         <span class="line"><span class="w acc">outro</span> <span class="w">mundo</span></span>
@@ -650,7 +665,7 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
 </main>
 
 <footer>
-  <img decoding="async" src="./logo.png" alt="ET BURGER 2077">
+  <img src="./logo.png" alt="ET BURGER 2077">
   <p>📍 Rua 7 de Setembro, 2528, Centro</p>
   <p data-hrs="f">📲 (93) 99184-8394 &bull; ⏰ Todos os dias, das 19h30 às 00h</p>
   <div class="fine">EST. 2026 &bull; SABOR DE OUTRO MUNDO</div>
@@ -682,10 +697,17 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
       <select id="paymentMethod"><option value="">Selecione...</option><option value="pix">💠 Pix</option><option value="dinheiro">💵 Dinheiro</option></select>
     </div>
     <div class="pixbox" id="pixBox">
-      <label>Chave Pix (CPF)</label>
-      <div class="k">554.195.692-72</div>
-      <div style="font-size:13px;margin:0 0 10px">Nome: <b>Thaisa Silva Martins</b></div>
-      <button type="button" id="copyPix" class="btn btn-p" style="width:100%">📋 Copiar chave Pix</button>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><label style="margin:0">Valor do pedido</label><b id="pixAmt" style="font-size:20px">R$ 0,00</b></div>
+      <label>Pix copia e cola</label>
+      <div id="pixCode" style="font-family:monospace;font-size:12px;word-break:break-all;max-height:3.6em;overflow:hidden;opacity:.85;margin:4px 0 10px"></div>
+      <button type="button" id="copyPixCode" class="btn btn-p" style="width:100%;margin-bottom:8px">📋 Copiar Pix copia e cola</button>
+      <div style="font-size:12px;margin:0 0 12px">Cole no app do seu banco: o valor já vem preenchido.</div>
+      <div id="pixKeyBlock" style="display:none">
+      <label id="pixKeyLbl">Ou use a chave Pix (CPF)</label>
+      <div class="k" id="pixKeyShow">554.195.692-72</div>
+      <div id="pixHolder" style="font-size:13px;margin:0 0 10px">Nome: <b>Thaisa Silva Martins</b></div>
+      <button type="button" id="copyPix" class="btn btn-p" style="width:100%">📋 Copiar só a chave</button>
+      </div>
       <div id="pixMsg" style="font-size:12px;margin-top:6px" aria-live="polite"></div>
     </div>
     <div class="fld" id="changeField" style="display:none"><label for="changeFor">Troco para quanto? (deixe vazio se não precisa)</label><input type="text" id="changeFor" inputmode="decimal" placeholder="Ex: 50"></div>
@@ -726,11 +748,9 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
   <div class="pz-foot"><div class="tr gr"><span>Total do burger</span><b id="pzTotal">R$ 0,00</b></div><button class="send" id="pzAdd" type="button">Adicionar ao pedido →</button></div>
 </section>
 
-<a class="skip-hero" id="skipHero" href="#cardapio" data-scroll="#cardapio">Pular ↓</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-addEventListener("DOMContentLoaded",function(){
 (function(){
 "use strict";
 
@@ -738,12 +758,7 @@ addEventListener("DOMContentLoaded",function(){
 const WHATSAPP="5593991848394",STORE_ADDRESS="Rua 7 de Setembro, 2528, Centro",OPEN_HOUR=19.5,CLOSE_HOUR=24,UTC=-3;
 const SUPABASE_URL="https://axwkxlbsiudvtwdzgizl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_quPbICC0FuYkOKMcLXLXgQ_ZKua9Hms";
-const sb=(()=>{const H={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"};
-const call=async(p,o)=>{try{const r=await fetch(SUPABASE_URL+"/rest/v1/"+p,{...o,headers:{...H,...(o&&o.headers)}});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
-return r.ok?{data:d,error:null}:{data:null,error:d||{message:t||r.statusText}}}catch(e){return{data:null,error:{message:String(e)}}}};
-return{from(t){const q=new URLSearchParams();let m="GET",body;const b={select(c){q.set("select",c||"*");return b},in(k,v){q.set(k,"in.("+v.join(",")+")");return b},order(c){q.set("order",c);return b},insert(rows){m="POST";body=JSON.stringify(rows);return b},
-then(res,rej){return call(t+"?"+q,{method:m,body,headers:m==="POST"?{Prefer:"return=minimal"}:{}}).then(res,rej)}};return b},
-rpc:(f,a)=>call("rpc/"+f,{method:"POST",body:JSON.stringify(a||{})})}})();
+const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 const A=!!(window.gsap&&window.ScrollTrigger);
@@ -934,7 +949,12 @@ function nextOpening(){
   return new Date(Date.now()+864e5);
 }
 
-const SETTING_KEYS=["featured_burger","spotlight_visibility","store_override","store_schedule","store_open","promos","custom_menu","promo_campaigns","gift_promos","bundle_promos","delivery_fee","delivery_fee_late","delivery_late_from","addons_enabled"];
+const PIX_KEYS={
+  cpf:{key:"55419569272",label:"CPF",show:"554.195.692-72",holder:"Thaisa Silva Martins"},
+  email:{key:"eliandroferraz7@gmail.com",label:"e-mail",show:"eliandroferraz7@gmail.com",holder:""}
+};
+let pixActive="cpf",pixShowKey=false;
+const SETTING_KEYS=["featured_burger","spotlight_visibility","store_override","store_schedule","store_open","promos","custom_menu","promo_campaigns","gift_promos","bundle_promos","delivery_fee","delivery_fee_late","delivery_late_from","addons_enabled","pix_config"];
 function applyCustomMenu(v){
   v=v||{};
   const list=(Array.isArray(v.burgers)?v.burgers:[]).filter(b=>b&&b.id&&b.name&&Number(b.price)>0&&!BUILTIN.has(String(b.id)));
@@ -969,6 +989,8 @@ async function loadRemote(){
       if(S.delivery_fee_late!==undefined&&S.delivery_fee_late!==null){const n=Number(S.delivery_fee_late);if(Number.isFinite(n)&&n>=0)deliveryFeeLate=n;}
       if(typeof S.delivery_late_from==="string"&&/^\d{1,2}:\d{2}$/.test(S.delivery_late_from))lateFrom=S.delivery_late_from;
       addonsOn=S.addons_enabled===true;
+      if(S.pix_config&&typeof S.pix_config==="object"){pixActive=PIX_KEYS[S.pix_config.active]?S.pix_config.active:"cpf";pixShowKey=S.pix_config.showKey===true;}
+      pixRefresh();
       if(S.promos)promos=normPromos(S.promos);
       promoCampaigns=Array.isArray(S.promo_campaigns)?S.promo_campaigns:[];
       giftPromos=Array.isArray(S.gift_promos)?S.gift_promos:[];
@@ -977,7 +999,7 @@ async function loadRemote(){
   }catch(e){console.warn("Falha ao carregar dados remotos",e);}
 }
 function applyPrices(){ALL().forEach(it=>{if(Object.prototype.hasOwnProperty.call(catalog,it.id))it.price=catalog[it.id];});}
-const stateSig=()=>JSON.stringify([addonsOn,addons,stock,promos,catalog,remoteOpen,remoteSched,customSig,giftPromos,bundlePromos,promoCampaigns,featured,vis,deliveryFee,deliveryFeeLate,lateFrom]);
+const stateSig=()=>JSON.stringify([addonsOn,addons,stock,promos,catalog,remoteOpen,remoteSched,customSig,giftPromos,bundlePromos,promoCampaigns,featured,vis,deliveryFee,deliveryFeeLate,lateFrom,pixActive,pixShowKey]);
 
 /* ================== PROMOÇÕES ================== */
 function todaySched(){
@@ -1034,7 +1056,7 @@ function pickAvail(list,cur,pref){
   if(pref&&!isSoldOut(pref))return pref;
   const ok=list.find(i=>!isSoldOut(i.id));return ok?ok.id:null;
 }
-/* refri do combo: o refri definido OU N latas (lata ou mini lata). O preço do combo é sempre o do refri definido. */
+/* refri do combo: o refri definido OU N latas (lata ou mini lata). O preço do combo soma o preço de cada refri escolhido (lata, mini, 1L ou 2L). */
 const CAN_IDS=["refri","refri220"];
 const COMBO_CANS={individual:1,casal:2,tripulacao:3,familia:4};
 const canOpts=()=>CAN_IDS.filter(id=>getItem(id)&&!isSoldOut(id));
@@ -1077,7 +1099,7 @@ function comboNote(k){
 }
 function comboPrice(k){
   const s=comboSel[k];
-  const sub=s.burgers.reduce((a,id)=>a+(id?getItem(id).price:0),0)+(s.fries?getItem(s.fries).price:0)+(s.drink?getItem(COMBO_DEF[k].drink).price:0);
+  const sub=s.burgers.reduce((a,id)=>a+(id?getItem(id).price:0),0)+(s.fries?getItem(s.fries).price:0)+(s.drinks&&s.drinks.length?s.drinks:(s.drink?[s.drink]:[])).reduce((a,id)=>a+(getItem(id)?getItem(id).price:0),0);
   const camp=liveCampaign("combo",k),fd=comboPromoFor(k),feat=fd>0&&comboActive(k);
   const r=camp?campPrice(sub,camp):null;
   const pct=r?r.pct:(feat?fd:0);
@@ -1327,6 +1349,7 @@ function updateDrawer(){
     else setCpMsg("⚠️ "+(t.note||"Cupom aguardando itens no pedido."),"bad");
   }
   $("#dTotal").textContent=fmt(t.total);
+  pixRefresh();
 }
 $("#dBody").addEventListener("click",e=>{
   const up=e.target.closest("[data-up]");if(up){addItem(up.dataset.up,null);return;}
@@ -1342,10 +1365,33 @@ function openDrawer(){drawerOpen=true;drawer.classList.add("open");dOv.classList
 function closeDrawer(){drawerOpen=false;drawer.classList.remove("open");dOv.classList.remove("open");if(lenis)lenis.start();}
 $("#cbOpen").onclick=openDrawer;$("#cbInfo").onclick=openDrawer;$("#navCart").onclick=openDrawer;$("#dClose").onclick=closeDrawer;dOv.onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawerOpen)closeDrawer();});
+const PIX_NAME="ETBURGER2K77",PIX_CITY="ORIXIMINA";
+const pixCur=()=>PIX_KEYS[pixActive]||PIX_KEYS.cpf;
+function pixCrc(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}return c.toString(16).toUpperCase().padStart(4,"0");}
+function pixField(id,v){return id+String(v.length).padStart(2,"0")+v;}
+function pixPayload(amount){
+  const a=Math.round(Number(amount)*100)/100,hasAmt=a>0;
+  let p=pixField("00","01")+pixField("26",pixField("00","br.gov.bcb.pix")+pixField("01",pixCur().key))+pixField("52","0000")+pixField("53","986")+(hasAmt?pixField("54",a.toFixed(2)):"")+pixField("58","BR")+pixField("59",PIX_NAME.slice(0,25))+pixField("60",PIX_CITY.slice(0,15))+pixField("62",pixField("05","***"))+"6304";
+  return p+pixCrc(p);
+}
+function pixRefresh(){
+  try{
+    const box=$("#pixBox");if(!box)return;
+    const t=orderTotals(),code=pixPayload(t.total);
+    $("#pixAmt").textContent=fmt(t.total);$("#pixCode").textContent=code;$("#pixCode").dataset.code=code;
+    const k=pixCur();
+    $("#pixKeyBlock").style.display=pixShowKey?"block":"none";
+    $("#pixKeyLbl").textContent="Ou use a chave Pix ("+k.label+")";
+    $("#pixKeyShow").textContent=k.show;
+    $("#pixHolder").style.display=k.holder?"block":"none";
+    if(k.holder)$("#pixHolder").innerHTML="Nome: <b></b>",$("#pixHolder").querySelector("b").textContent=k.holder;
+  }catch(e){}
+}
 const paySel=$("#paymentMethod");
-paySel.addEventListener("change",()=>{$("#changeField").style.display=paySel.value==="dinheiro"?"block":"none";$("#pixBox").style.display=paySel.value==="pix"?"block":"none";if(paySel.value!=="dinheiro")$("#changeFor").value="";});
+paySel.addEventListener("change",()=>{$("#changeField").style.display=paySel.value==="dinheiro"?"block":"none";$("#pixBox").style.display=paySel.value==="pix"?"block":"none";if(paySel.value==="pix")pixRefresh();if(paySel.value!=="dinheiro")$("#changeFor").value="";});
 $("#deliveryType").addEventListener("change",()=>{$("#addressField").style.display=$("#deliveryType").value==="delivery"?"block":"none";updateDrawer();});
-$("#copyPix").onclick=async()=>{const m=$("#pixMsg");try{await navigator.clipboard.writeText("55419569272");m.textContent="✅ Chave Pix copiada!";}catch(e){m.textContent="Não foi possível copiar automaticamente. Copie: 55419569272";}};
+$("#copyPixCode").onclick=async()=>{const m=$("#pixMsg"),code=pixPayload(orderTotals().total);pixRefresh();try{await navigator.clipboard.writeText(code);m.textContent="✅ Pix copia e cola copiado! Cole no app do seu banco.";}catch(e){m.textContent="Não foi possível copiar automaticamente. Selecione e copie o código acima.";}};
+$("#copyPix").onclick=async()=>{const m=$("#pixMsg"),k=pixCur().key;try{await navigator.clipboard.writeText(k);m.textContent="✅ Chave Pix copiada!";}catch(e){m.textContent="Não foi possível copiar automaticamente. Copie: "+k;}};
 $("#couponApplyBtn").addEventListener("click",applyCoupon);
 $("#couponInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCoupon();}});
 function updateHours(){$("#hoursNote").style.display=isOpen()?"none":"block";}
@@ -1370,6 +1416,7 @@ const PAY={pix:"Pix",dinheiro:"Dinheiro"};
 function parseMoney(s){let t=String(s||"").replace(/[^\d,.]/g,"");if(!t)return NaN;t=t.includes(",")?t.replace(/\./g,"").replace(",","."):t;return parseFloat(t);}
 function paySummary(){
   let t=PAY[paySel.value]||"";
+  if(paySel.value==="pix")t+=` (${fmt(orderTotals().total)})`;
   if(paySel.value==="dinheiro"){const raw=$("#changeFor").value.trim();t+=raw?` (troco para ${fmt(parseMoney(raw))})`:" (sem troco)";}
   return t;
 }
@@ -1444,7 +1491,7 @@ function sendOrder(){
 }
 function showDone(){
   const o=document.createElement("div");o.className="done";
-  o.innerHTML=`<div class="done-card" role="dialog" aria-live="polite">${UFO}<h4>Abdução confirmada!</h4><p>Seu pedido foi enviado para a nave-mãe. Continue a conversa no WhatsApp para acompanhar.</p><button type="button">Voltar ao cardápio</button></div>`;
+  o.innerHTML=`<div class="done-card" role="dialog" aria-live="polite"><i class="dbeam"></i>${UFO}<h4>Abdução confirmada!</h4><div class="trk">CÓDIGO DE RASTREIO <b>ET-${String(Date.now()%10000).padStart(4,"0")}</b></div><p>Seu pedido foi enviado para a nave-mãe. Continue a conversa no WhatsApp para acompanhar.</p><button type="button">Voltar ao cardápio</button></div>`;
   const close=()=>{o.remove();closeDrawer();};
   o.onclick=e=>{if(e.target===o||e.target.tagName==="BUTTON")close();};
   document.body.appendChild(o);setTimeout(()=>{if(o.isConnected)close();},9000);
@@ -1568,9 +1615,9 @@ function friesOpts(sel){return menu.fritas.filter(f=>!isSoldOut(f.id)).map(f=>`<
 function drinkOpts(sel){return drinks.filter(d=>!d.noCombo&&!isSoldOut(d.id)).map(d=>`<option value="${d.id}"${d.id===sel?" selected":""}>${esc(d.name)} — ${fmt(d.price)}</option>`).join("");}
 function drinkSelHtml(k,s){
   if(!s.drink)return"";
-  const modes=[];
-  if(comboMainOk(k))modes.push(["main",getItem(COMBO_DEF[k].drink).name]);
-  canOpts().forEach(id=>modes.push([id,canLabel(k,id)]));
+  const modes=[],n=COMBO_CANS[k]||1;
+  if(comboMainOk(k)){const m=getItem(COMBO_DEF[k].drink);modes.push(["main",`${m.name} — ${fmt(m.price)}`]);}
+  canOpts().forEach(id=>modes.push([id,`${canLabel(k,id)} — ${fmt(getItem(id).price*n)}`]));
   return`<div class="cf"><label>Refrigerante</label><select data-cs="dm" data-k="${k}">${modes.map(([v,t])=>`<option value="${v}"${v===s.mode?" selected":""}>${esc(t)}</option>`).join("")}</select></div>`;
 }
 function extraDrinkHtml(k){
@@ -1732,7 +1779,7 @@ function setupAlt(){
 const cv=$("#space"),cx=cv.getContext("2d");let W=0,H=0,stars=[],dprv=1;
 function sizeStars(){
   dprv=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dprv;cv.height=H*dprv;cx.setTransform(dprv,0,0,dprv,0,0);
-  const n=clamp(Math.round(W*H/(W<760?14000:7000)),W<760?55:110,260);stars=[];
+  const n=clamp(Math.round(W*H/7000),110,260);stars=[];
   for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:.25+Math.random()*.75,tw:.5+Math.random()*2,p:Math.random()*6,a:Math.random()<.18});
   if(RM)drawStars(0,0);
 }
@@ -1748,25 +1795,24 @@ function drawStars(d,t){
 }
 
 /* ================== LOOP (scroll, nav, HUD, cursor, marquee) ================== */
-const MOB=innerWidth<760,FINE=matchMedia("(pointer:fine)").matches;let hudT="",fr=0,lastY=scrollY,vel=0,menuTop=1e9,visitTop=1e9,railH=0,curX=-100,curY=-100,tcx=-100,tcy=-100;
-const navEl=$("#nav"),skipEl=$("#skipHero"),rk=$("#rk"),hudKm=$("#hudKm"),curEl=$("#cur"),mqs=$$("[data-mq]");
+let lastY=scrollY,vel=0,menuTop=1e9,visitTop=1e9,railH=0,curX=-100,curY=-100,tcx=-100,tcy=-100;
+const navEl=$("#nav"),rk=$("#rk"),hudKm=$("#hudKm"),curEl=$("#cur"),mqs=$$("[data-mq]");
 function measure(){
   menuTop=$("#cardapio").getBoundingClientRect().top+scrollY;visitTop=$("#visit").getBoundingClientRect().top+scrollY;
   railH=$(".rail").clientHeight;
 }
 function loop(t){
   const y=scrollY,d=y-lastY;lastY=y;vel+=(d-vel)*.12;
-  if(!RM&&!(y>menuTop&&y<visitTop-innerHeight)&&(!MOB||(++fr&1)))drawStars(d,t);
-  skipEl.classList.toggle("on",y>60&&y<menuTop-innerHeight*.5);
+  if(!RM&&!(y>menuTop&&y<visitTop-innerHeight))drawStars(d,t);
   navEl.classList.toggle("solid",y>40);
   if(y>240&&d>2&&!drawerOpen)navEl.classList.add("hide");else if(d<-2||y<240)navEl.classList.remove("hide");
   document.body.classList.toggle("navhid",navEl.classList.contains("hide"));
   const max=document.documentElement.scrollHeight-innerHeight,p=max>0?clamp(y/max,0,1):0;
   rk.style.transform=`translateY(${p*(railH-34)}px)`;
   const dist=Math.max(0,1-y/Math.max(1,menuTop-innerHeight*.35));
-  {const ht=dist<=0?"POUSO CONFIRMADO":Math.round(dist*384400).toLocaleString("pt-BR")+" km";if(ht!==hudT){hudT=ht;hudKm.textContent=ht;}}
+  hudKm.textContent=dist<=0?"POUSO CONFIRMADO":Math.round(dist*384400).toLocaleString("pt-BR")+" km";
   if(!RM){const sk=clamp(vel*.05,-4,4);mqs.forEach(m=>m.style.setProperty("--sk",sk.toFixed(2)+"deg"));}
-  if(FINE){curX+=(tcx-curX)*.2;curY+=(tcy-curY)*.2;curEl.style.transform=`translate(${curX}px,${curY}px)`;}
+  curX+=(tcx-curX)*.2;curY+=(tcy-curY)*.2;curEl.style.transform=`translate(${curX}px,${curY}px)`;
   requestAnimationFrame(loop);
 }
 addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tcx=e.clientX;tcy=e.clientY;curEl.classList.toggle("on",!!e.target.closest("a,button,select,input,textarea,.deal,.card"));},{passive:true});
@@ -1793,7 +1839,7 @@ function setupScroll(){
   gsap.set(".ufo",{x:"60vw",y:"-34vh",rotation:14,opacity:0});
   gsap.set(".beam",{scaleY:0,opacity:0});
   gsap.set(".abductee",{opacity:0,y:0,scale:1,rotation:-18});
-  const h=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:()=>innerWidth<760?"+=190%":"+=260%",invalidateOnRefresh:true,pin:".hero-pin",scrub:.8,anticipatePin:1}});
+  const h=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:"+=330%",pin:".hero-pin",scrub:.8,anticipatePin:1}});
   h.to(".hero-copy",{scale:2.6,opacity:0,y:"-12vh",ease:"power2.in",duration:1.5},0)
    .to(".scroll-hint",{opacity:0,duration:.3},0)
    .to(".planet",{y:"-36vh",scale:1.12,ease:"none",duration:5.6},0)
@@ -1863,7 +1909,7 @@ function injectArt(){
 }
 function finishLoader(){
   const ld=$("#loader");if(!ld)return;
-  if(A){gsap.to(ld,{yPercent:-100,duration:.6,ease:"power4.inOut",onComplete:()=>ld.remove()});}
+  if(A){gsap.to(ld,{yPercent:-100,duration:.9,ease:"power4.inOut",onComplete:()=>ld.remove()});}
   else{ld.style.transition="opacity .4s";ld.style.opacity="0";setTimeout(()=>ld.remove(),450);}
   setTimeout(playIntro,A?250:0);
 }
@@ -1873,24 +1919,42 @@ function finishLoader(){
   setupAlt();sizeStars();addEventListener("resize",()=>{sizeStars();measure();});
   let n=0;const num=$("#ldNum"),barEl=$("#ldBar");
   const tick=setInterval(()=>{n=Math.min(92,n+Math.random()*9);num.textContent=Math.round(n);barEl.style.width=n+"%";},90);
-  const rp=loadRemote();let rdone=false;rp.then(()=>{rdone=true});
-  await Promise.all([Promise.race([rp,sleep(1500)]),sleep(300)]);
+  const ready=Promise.race([loadRemote(),sleep(2800)]);
+  await Promise.all([ready,sleep(1100)]);
   applyPrices();renderAll(true);updateStatus();loadSaved();
   if(A){try{setupScroll();renderMenu();}catch(e){console.error("Erro nas animações",e);document.documentElement.classList.remove("anim");}}
   measure();
   clearInterval(tick);num.textContent="100";barEl.style.width="100%";
-  await sleep(120);
+  await sleep(250);
   finishLoader();
-  if(!rdone)rp.then(()=>{applyPrices();renderAll(true);});
   requestAnimationFrame(loop);
   setInterval(updateStatus,1000);
-  setInterval(()=>{if(!document.hidden)refresh();},30000);
+  setInterval(()=>{if(!document.hidden)refresh();},15000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
   addEventListener("focus",refresh);
 })();
 
+
+  /* ===== segredos (0/4) + ping de clique ===== */
+  (function(){
+    let f={};try{f=JSON.parse(localStorage.getItem("et_secrets")||"{}");}catch(e){}
+    const K=["neon","konami","nave","estrela"];
+    const found=k=>{if(f[k])return;f[k]=1;try{localStorage.setItem("et_secrets",JSON.stringify(f));}catch(e){}
+      const n=K.filter(x=>f[x]).length;setTimeout(()=>toast(n>=4?"🛸 Todos os segredos encontrados! Você é da tripulação.":"👽 Segredo "+n+"/4 encontrado"),900);};
+    const add=(cls,html,ms,st)=>{const d=document.createElement("div");d.className=cls;if(html)d.innerHTML=html;if(st)d.style.cssText=st;document.body.appendChild(d);setTimeout(()=>d.remove(),ms);return d;};
+    new MutationObserver(()=>{if(document.body.classList.contains("alt"))found("neon");}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+    const seq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let i=0;
+    addEventListener("keydown",e=>{i=(e.key===seq[i]||e.key.toLowerCase()===seq[i])?i+1:(e.key===seq[0]?1:0);
+      if(i===seq.length){i=0;for(let n=0;n<22;n++)add("rain","🍔",3200,"left:"+Math.random()*96+"vw;animation-delay:"+Math.random()*1.2+"s");found("konami");}});
+    let lp=null;$$(".nav-logo img,#heroLogo,footer img").forEach(el=>{
+      el.addEventListener("pointerdown",()=>{lp=setTimeout(()=>{add("flyby",UFO,3600);found("nave");},3000);});
+      ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(lp)));});
+    if(!RM){const star=()=>{if(!document.hidden){const b=document.createElement("button");b.className="shoot";b.setAttribute("aria-label","Estrela cadente");b.style.top=(8+Math.random()*30)+"vh";
+        b.onclick=()=>{b.remove();toast("☄️ Você pegou uma estrela cadente!");found("estrela");};document.body.appendChild(b);setTimeout(()=>b.remove(),2700);}
+      setTimeout(star,25000+Math.random()*20000);};setTimeout(star,12000);
+      addEventListener("pointerdown",e=>{add("ping","",650,"left:"+e.clientX+"px;top:"+e.clientY+"px");});}
+  })();
 })();
-});
 </script>
 </body>
 </html>
