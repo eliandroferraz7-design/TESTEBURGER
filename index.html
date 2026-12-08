@@ -709,6 +709,7 @@ body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel
     </div>
     <div class="pixbox" id="pixBox">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><label style="margin:0">Valor do pedido</label><b id="pixAmt" style="font-size:20px">R$ 0,00</b></div>
+      <div style="font-size:14px;margin:0 0 10px">Quem vai receber: <b id="pixPayee">Thaisa Silva Martins</b></div>
       <label>Pix copia e cola</label>
       <div id="pixCode" style="font-family:monospace;font-size:12px;word-break:break-all;max-height:3.6em;overflow:hidden;opacity:.85;margin:4px 0 10px"></div>
       <button type="button" id="copyPixCode" class="btn btn-p" style="width:100%;margin-bottom:8px">📋 Copiar Pix copia e cola</button>
@@ -962,7 +963,7 @@ function nextOpening(){
 
 const PIX_KEYS={
   cpf:{key:"55419569272",label:"CPF",show:"554.195.692-72",holder:"Thaisa Silva Martins"},
-  email:{key:"eliandroferraz7@gmail.com",label:"e-mail",show:"eliandroferraz7@gmail.com",holder:""}
+  email:{key:"eliandroferraz7@gmail.com",label:"e-mail",show:"eliandroferraz7@gmail.com",holder:"Eliandro Pardauil Ferraz"}
 };
 let pixActive="cpf",pixShowKey=false;
 const SETTING_KEYS=["featured_burger","spotlight_visibility","store_override","store_schedule","store_open","promos","custom_menu","promo_campaigns","gift_promos","bundle_promos","delivery_fee","delivery_fee_late","delivery_late_from","addons_enabled","pix_config"];
@@ -1391,6 +1392,7 @@ function pixRefresh(){
     const t=orderTotals(),code=pixPayload(t.total);
     $("#pixAmt").textContent=fmt(t.total);$("#pixCode").textContent=code;$("#pixCode").dataset.code=code;
     const k=pixCur();
+    $("#pixPayee").textContent=k.holder;
     $("#pixKeyBlock").style.display=pixShowKey?"block":"none";
     $("#pixKeyLbl").textContent="Ou use a chave Pix ("+k.label+")";
     $("#pixKeyShow").textContent=k.show;
