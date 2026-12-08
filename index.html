@@ -805,9 +805,9 @@ const NAVE=`<svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" aria-h
 <style>
 .nv-l{animation:nvL 1.2s linear infinite}@keyframes nvL{0%,100%{opacity:1}50%{opacity:.25}}
 .nv-feixe{animation:nvF 1.6s ease-in-out infinite}@keyframes nvF{50%{opacity:.55}}
-.nv-lanche{opacity:0;transition:opacity .25s}.nv-come .nv-lanche{opacity:1;animation:nvC 4.2s ease-in-out .5s both}@keyframes nvC{0%,8%,31%,40%,63%,72%,100%{transform:translateY(0)}16%,22%,48%,54%,80%,86%{transform:translateY(-27px)}}
-.nv-m1,.nv-m2,.nv-m3{opacity:0}.nv-come .nv-m1,.nv-come .nv-m2,.nv-come .nv-m3{animation:nvM .01s linear 1.35s forwards}.nv-come .nv-m2{animation-delay:2.7s}.nv-come .nv-m3{animation-delay:4.05s}@keyframes nvM{to{opacity:1}}
-.nv-boca{transform-box:fill-box;transform-origin:center}.nv-come .nv-boca{animation:nvB .34s ease-in-out 1.6s 3,nvB .34s ease-in-out 2.95s 3,nvB .34s ease-in-out 4.3s 4}@keyframes nvB{50%{transform:scale(.7,2.6)}}
+.nv-lanche{animation:nvC 4.2s ease-in-out .9s both}@keyframes nvC{0%,8%,31%,40%,63%,72%,100%{transform:translateY(0)}16%,22%,48%,54%,80%,86%{transform:translateY(-27px)}}
+.nv-m1,.nv-m2,.nv-m3{opacity:0;animation:nvM .01s linear forwards}.nv-m1{animation-delay:1.75s}.nv-m2{animation-delay:3.1s}.nv-m3{animation-delay:4.45s}@keyframes nvM{to{opacity:1}}
+.nv-boca{transform-box:fill-box;transform-origin:center;animation:nvB .34s ease-in-out 2s 3,nvB .34s ease-in-out 3.35s 3,nvB .34s ease-in-out 4.7s 4}@keyframes nvB{50%{transform:scale(.7,2.6)}}
 .nv-olhos{transform-box:fill-box;transform-origin:center;animation:nvO 2.6s linear infinite}@keyframes nvO{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 </style>
 <defs>
@@ -886,22 +886,6 @@ const NAVE=`<svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" aria-h
 <ellipse cx="554" cy="278" rx="9.0" ry="6.0" fill="url(#nvLuz)" class="nv-l" style="animation-delay:-1.10s"/>
 <ellipse cx="300" cy="328" rx="62" ry="10" fill="#0d1116" stroke="#79838f" stroke-width="2"/>
 <ellipse class="nv-feixe" cx="300" cy="329" rx="44" ry="6" fill="#c6ffe0"/>
-</svg>`;
-/* vaca do segredo */
-const VACA=`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block;width:100%;height:auto;overflow:visible">
-<path d="M38 62Q14 66 18 106" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="18" cy="110" rx="6" ry="10" fill="${INK}"/>
-<g stroke="${INK}" stroke-width="4" fill="#d9d4cc"><path class="pata" d="M62 92h15v40H62z"/><path class="pata p2" d="M122 92h15v40h-15z"/></g>
-<rect x="34" y="44" width="122" height="62" rx="30" fill="#fbf7ef" stroke="${INK}" stroke-width="4"/>
-<path d="M62 47q26-3 30 15t-17 22q-22 2-24-14t11-23ZM112 70q20-11 31 3t-6 27q-24 8-29-8t4-22Z" fill="${INK}"/>
-<path d="M88 104q16 20 34 0Z" fill="#f29aa6" stroke="${INK}" stroke-width="4"/>
-<g stroke="${INK}" stroke-width="4" fill="#fbf7ef"><path class="pata p2" d="M46 96h15v40H46z"/><path class="pata" d="M136 96h15v40h-15z"/></g>
-<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-<path d="M146 26q-10-8-8-20 12 4 17 16ZM178 26q10-8 8-20-12 4-17 16Z" fill="#e8c98a"/>
-<path d="M142 34q-22-6-24 8 12 10 26 2ZM182 34q22-6 24 8-12 10-26 2Z" fill="#fbf7ef"/>
-<path d="M140 34q0-18 22-18t22 18l-4 34h-36Z" fill="#fbf7ef"/>
-<ellipse cx="162" cy="68" rx="24" ry="16" fill="#f29aa6"/></g>
-<circle cx="152" cy="40" r="5" fill="${INK}"/><circle cx="172" cy="40" r="5" fill="${INK}"/><circle cx="150" cy="38" r="1.8" fill="#fff"/><circle cx="170" cy="38" r="1.8" fill="#fff"/>
-<ellipse cx="153" cy="68" rx="3.5" ry="5" fill="${INK}"/><ellipse cx="171" cy="68" rx="3.5" ry="5" fill="${INK}"/>
 </svg>`;
 const LY={
   bunB:(y,h)=>`<rect x="30" y="${y}" width="240" height="${h}" rx="10" fill="#D9953B" stroke="${INK}" stroke-width="3"/>`,
@@ -2061,54 +2045,8 @@ function finishLoader(){
     new MutationObserver(()=>{if(document.body.classList.contains("alt"))found("neon");}).observe(document.body,{attributes:true,attributeFilter:["class"]});
     const rainFx=()=>{for(let n=0;n<22;n++){const d=document.createElement("div");d.className="rain";d.textContent="🍔";d.style.cssText="position:fixed;top:-40px;left:"+Math.random()*96+"vw;font-size:28px;z-index:3200;pointer-events:none;animation:none";document.body.appendChild(d);
         if(d.animate)d.animate([{transform:"translateY(0) rotate(0deg)"},{transform:"translateY(112vh) rotate(360deg)"}],{duration:2200+Math.random()*1200,delay:Math.random()*1200,easing:"linear",fill:"forwards"});setTimeout(()=>d.remove(),5200);}};
-    const flyFx=(fim)=>{if(document.querySelector(".abd"))return;
-      const vw=innerWidth,vh=innerHeight,nw=Math.min(vw*.66,320,vh*.55),topo=vh*.14,boca=topo+nw*.547,vc=Math.min(vw*.36,170,vh*.24),chao=vh*.84;
-      let estrelas="";for(let n=0;n<130;n++){const r=Math.random()*1.8+.6;estrelas+=`<i style="left:${Math.random()*100}%;top:${Math.random()*86}%;width:${r}px;height:${r}px;animation-delay:-${Math.random()*3}s"></i>`;}
-      const o=document.createElement("div");o.className="abd";o.setAttribute("role","dialog");o.setAttribute("aria-label","Abdução");
-      o.innerHTML=`<style>
-      .abd{position:fixed;inset:0;z-index:5000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 20% 25%,rgba(122,60,190,.38),transparent 55%),radial-gradient(ellipse at 85% 55%,rgba(20,150,170,.3),transparent 50%),linear-gradient(#02030a,#081126 65%,#10203a)}
-      .abd i{position:absolute;border-radius:50%;background:#fff;animation:abdP 3s ease-in-out infinite}@keyframes abdP{50%{opacity:.2}}
-      .abd .pl{position:absolute;right:7%;top:6%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffd9a0,#c1440e 55%,#3a1206)}
-      .abd .pl:after{content:"";position:absolute;left:-30%;right:-30%;top:39%;height:20%;border:3px solid rgba(240,210,160,.7);border-radius:50%;transform:rotate(-16deg)}
-      .abd .lua{position:absolute;left:8%;top:30%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eef2f5,#7c8794)}
-      .abd .solo{position:absolute;left:-30%;width:160%;top:${chao-6}px;height:60vh;border-radius:50% 50% 0 0/22% 22% 0 0;background:linear-gradient(#3c7a4a,#153524 30%,#07130d);box-shadow:0 -4px 30px rgba(127,211,90,.3)}
-      .abd .raio{position:absolute;left:calc(50% - ${vc*.75}px);width:${vc*1.5}px;top:${boca}px;height:${chao-boca+6}px;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:linear-gradient(rgba(200,255,220,.85),rgba(127,211,90,.22));transform-origin:top;transform:scaleY(0)}
-      .abd .nave{position:absolute;left:calc(50% - ${nw/2}px);top:${topo}px;width:${nw}px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
-      .abd .vaca{position:absolute;left:calc(50% - ${vc/2}px);top:${chao-vc*.68}px;width:${vc}px}
-      .abd .sobe .pata{transform-box:fill-box;transform-origin:top;animation:abdPata .22s ease-in-out infinite alternate}.abd .sobe .p2{animation-delay:-.22s}@keyframes abdPata{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-      .abd .mu{position:absolute;left:calc(50% + ${vc*.32}px);top:${chao-vc*.95}px;background:#fff;color:#111;font:800 16px/1 sans-serif;padding:9px 12px;border-radius:16px 16px 16px 2px;opacity:0;transition:opacity .2s}
-      .abd .leg{position:absolute;left:16px;right:16px;bottom:5vh;text-align:center;color:#eafff0;font:700 17px/1.35 sans-serif;text-shadow:0 2px 8px #000}
-      .abd button{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer;z-index:2}
-      </style>${estrelas}<div class="pl"></div><div class="lua"></div><div class="solo"></div><div class="raio"></div><div class="vaca">${VACA}</div><div class="mu">MUUU?</div><div class="nave">${NAVE}</div><div class="leg" aria-live="polite"></div><button type="button" aria-label="Fechar">✕</button>`;
-      document.body.appendChild(o);
-      const q=c=>o.querySelector(c),nave=q(".nave"),vaca=q(".vaca"),raio=q(".raio"),mu=q(".mu"),leg=q(".leg"),T=[];
-      const em=(ms,fn)=>T.push(setTimeout(fn,ms));
-      const an=(el,k,dur,easing)=>el.animate&&el.animate(k,{duration:dur,easing:easing||"ease-in-out",fill:"forwards"});
-      const parar=e=>e.preventDefault();
-      let saiu=false;
-      const sair=()=>{if(saiu)return;saiu=true;T.forEach(clearTimeout);removeEventListener("keydown",esc_);an(o,[{opacity:1},{opacity:0}],500);
-        setTimeout(()=>{o.remove();if(lenis)lenis.start();if(fim)fim();},520);};
-      const esc_=e=>{if(e.key==="Escape")sair();};
-      addEventListener("keydown",esc_);o.addEventListener("wheel",parar,{passive:false});o.addEventListener("touchmove",parar,{passive:false});
-      q("button").addEventListener("click",sair);
-      if(lenis)lenis.stop();
-      try{navigator.vibrate&&navigator.vibrate([30,50,30]);}catch(e){}
-      an(o,[{opacity:0},{opacity:1}],500);
-      an(nave,[{transform:`translate(-${vw}px,-30vh) scale(.2) rotate(-18deg)`},{transform:"translate(0,0) scale(1) rotate(0deg)"}],1500,"cubic-bezier(.16,.8,.3,1)");
-      em(900,()=>{mu.style.opacity=1;leg.textContent="Coletando ingredientes...";});
-      em(1700,()=>an(raio,[{transform:"scaleY(0)"},{transform:"scaleY(1)"}],450));
-      em(2300,()=>{mu.textContent="MUUUUU!";vaca.firstElementChild.classList.add("sobe");
-        const dy=boca-(chao-vc*.34);
-        an(vaca,[{transform:"translateY(0) rotate(0deg) scale(1)",opacity:1},{transform:`translateY(${dy*.45}px) rotate(-18deg) scale(.8)`,opacity:1,offset:.45},{transform:`translateY(${dy*.85}px) rotate(160deg) scale(.4)`,opacity:1,offset:.82},{transform:`translateY(${dy}px) rotate(360deg) scale(.04)`,opacity:0}],2800,"ease-in");});
-      em(3100,()=>{mu.style.opacity=0;});
-      em(5100,()=>{an(raio,[{transform:"scaleY(1)",opacity:1},{transform:"scaleY(0)",opacity:0}],350);
-        leg.textContent="Processando...";an(nave,[{transform:"scale(1)"},{transform:"scale(1.09,.9)"},{transform:"scale(.94,1.07)"},{transform:"scale(1.05,.96)"},{transform:"scale(1)"}],700);});
-      em(5900,()=>{nave.firstElementChild.classList.add("nv-come");leg.textContent="Do pasto direto pra nave 🍔";
-        an(nave,[{transform:"translateY(0) scale(1)"},{transform:`translateY(${vh*.1}px) scale(1.25)`}],700);});
-      em(10900,()=>{leg.textContent="Valeu, terráqueos! 👽";
-        an(nave,[{transform:`translateY(${vh*.1}px) scale(1.25) rotate(0deg)`},{transform:`translate(${vw}px,-50vh) scale(.1) rotate(24deg)`}],1200,"cubic-bezier(.6,-.35,.9,.5)");});
-      em(12400,sair);
-    };
+    const flyFx=()=>{const d=add("flyby","",4200,"position:fixed;top:18vh;left:-220px;width:180px;z-index:3200;pointer-events:none;animation:none");d.innerHTML=NAVE;const v=d.firstChild;if(v&&v.style)v.style.width="100%";
+        if(d.animate)d.animate([{transform:"translate(0,0)"},{transform:"translate(55vw,-30px) rotate(6deg)",offset:.5},{transform:"translate(calc(100vw + 420px),20px) rotate(-4deg)"}],{duration:3400,easing:"ease-in-out",fill:"forwards"});};
     console.info("[ET] segredos ativos v3");
     const seq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyB","KeyA"];let i=0;
     const konami=e=>{const c=e.code||"";i=(c===seq[i])?i+1:(c===seq[0]?1:0);
@@ -2126,7 +2064,7 @@ function finishLoader(){
     $$(".nav-logo img,#heroLogo,footer img").forEach(el=>{
       el.draggable=false;
       ["dragstart","contextmenu","selectstart"].forEach(ev=>el.addEventListener(ev,e=>e.preventDefault()));
-      el.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;stop();lp=setTimeout(()=>{flyFx(()=>found("nave"));},3000);});
+      el.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;stop();lp=setTimeout(()=>{flyFx();found("nave");},3000);});
       el.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-sx)>14||Math.abs(e.clientY-sy)>14)stop();});
       ["pointerup","pointercancel"].forEach(ev=>el.addEventListener(ev,stop));});
     if(!RM){const star=()=>{if(!document.hidden){const b=document.createElement("button");b.className="shoot";b.setAttribute("aria-label","Estrela cadente");b.style.top=(8+Math.random()*30)+"vh";
