@@ -641,118 +641,7 @@ html{scroll-padding-top:64px}
 }
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
-<style>.tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid #2b4c53;text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:#AAB4C4;font-size:11px;letter-spacing:.06em}.tbl tr.tot td{font-weight:800;color:#F5C842}.tbl tr.muted td{color:#B7BEC9;font-style:italic}</style>
-<style id="et-professional-refresh">
-/* ET BURGER 2077 — Professional Command Center refresh
-   Camada visual isolada: mantém IDs, handlers, consultas e estrutura funcional. */
-:root{
-  --bg:#081316;--surface:#101f23;--surface-2:#15292e;--line:#29434a;--line-soft:#20383e;
-  --text:#f4f0e6;--muted:#9db2ad;--accent:#efb943;--accent-ink:#211707;
-  --orange:#df6638;--green:#8bd66b;--info:#78c8d7;
-  --shadow-soft:0 8px 24px rgba(0,0,0,.18);--shadow-card:0 14px 34px rgba(0,0,0,.20);
-}
-body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 34% at 50% -10%,rgba(40,112,105,.20),transparent 72%),linear-gradient(180deg,#09171a 0%,#081316 52%,#0b171a 100%);background-attachment:fixed}
-#app{max-width:1540px;padding-top:24px;padding-bottom:64px}
-.app-header{min-height:94px;padding:16px 20px;border:1px solid #36545a;background:linear-gradient(112deg,rgba(20,51,55,.98),rgba(14,31,36,.98) 62%,rgba(37,47,32,.96));box-shadow:0 16px 40px rgba(0,0,0,.24)}
-.app-header img{width:66px;height:66px;filter:drop-shadow(0 5px 12px #0005)}
-.app-header h1{letter-spacing:-.025em}.app-header h1 span{color:var(--accent)}
-.command-eyebrow{font-size:10px;letter-spacing:.2em;color:#a7d58c}
-.header-tools{gap:12px}
-.global-search{border-color:#426168;background:rgba(5,18,21,.76);transition:border-color .2s,box-shadow .2s}
-.global-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(239,185,67,.12)}
-#logoutBtn{border-color:#496168;background:rgba(255,255,255,.035)}
-#logoutBtn:hover{border-color:var(--orange);color:#ffd1c1}
-/* Sidebar desktop */
-.tabs{background:rgba(13,29,33,.96);border-color:#2c484f;box-shadow:0 20px 48px rgba(0,0,0,.34);padding:12px;gap:6px}
-.tabs:before{content:'NAVEGAÇÃO';display:block;padding:7px 10px 10px;color:#76918b;font-size:9px;font-weight:800;letter-spacing:.19em}
-.tabbtn{min-height:46px;border-radius:12px;color:#a9bfba;transition:background .18s,border-color .18s,color .18s,transform .18s}
-.tabbtn .ti{background:#ffffff0a;color:#d5b66a;transition:background .18s,color .18s}
-.tabbtn:hover{transform:translateX(2px);background:rgba(255,255,255,.045);border-color:#35545a}
-.tabbtn.active{background:linear-gradient(100deg,rgba(239,185,67,.17),rgba(139,214,107,.055));border-color:rgba(239,185,67,.32);color:#ffe2a0;box-shadow:inset 3px 0 0 var(--accent)}
-.tabbtn.active .ti{background:var(--accent);color:#201706}
-/* Controles e superfícies */
-input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#304b51;background:#0b191d}
-input:not([type=checkbox]):not([type=radio]):hover,select:hover,textarea:hover{border-color:#46636a}
-button{transition:filter .18s,transform .18s,border-color .18s,background .18s}
-.save-btn,.cost-btn,.price-save{box-shadow:0 5px 14px rgba(0,0,0,.18)}
-.save-btn{background:linear-gradient(135deg,#f4c65d,#e9ad35)}
-.save-btn:hover,.cost-btn:hover,.price-save:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.admin-box,.promo-box,.cost-section,.stat-list,.sql-box,.settings-section,.analytics-card,.order-card,.group-card,.history-card,.overview-card,.stat-box{border-color:#29434a;box-shadow:var(--shadow-soft)}
-.admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{background:linear-gradient(145deg,#122328,#101e22)}
-.overview-card,.stat-box{background:linear-gradient(145deg,#14282d,#102025)}
-.overview-card strong,.stat-box .v{color:#f3c65e}
-.summary-card{background:linear-gradient(120deg,#175452,#10383a 58%,#183d35);border-color:#347c73;box-shadow:var(--shadow-card)}
-.summary-card .big{color:#ffdb83}
-.kpi{background:linear-gradient(145deg,#152a2f,#102025);border-color:#2b474e;box-shadow:var(--shadow-soft)}
-.kpi.main{background:linear-gradient(120deg,#174638,#102c27);border-color:#367653}
-.kpi.main strong{color:#a5e889}
-.kpi.pay{background:linear-gradient(145deg,#192a2d,#122024)}
-.analytics-card h3,.admin-box h3,.cost-section h3,.settings-section h3{letter-spacing:-.015em}
-.chart-track,.gl-track{background:#233b40}
-.chart-fill{background:linear-gradient(90deg,#3f9b88,#efbd50)}
-.gl-fill{background:linear-gradient(90deg,#d66b3e,#efb943)}.gl-fill.done{background:linear-gradient(90deg,#5eae62,#a3dc72)}
-.order-card{background:linear-gradient(145deg,#13272b,#102025);border-left-color:#4b9d8d}
-.stock-row,.gl-box,.deal-row,.day-card{background:#14282d;border-color:#29454b}
-.period-bar{background:rgba(8,19,22,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(89,123,122,.16)}
-.period-bar .seg{background:#122328;border-color:#2b474e}
-.period-bar .seg button.on{background:var(--accent);color:#211707}
-details.fold>summary{background:linear-gradient(100deg,#14282d,#102126);border-color:#2b474e}
-.empty-msg,.chart-empty{background:rgba(16,31,35,.72);border-color:#345159}
-/* Login com apresentação de produto */
-#loginGate{background:radial-gradient(ellipse at 50% 22%,rgba(34,104,91,.34),transparent 42%),radial-gradient(ellipse at bottom right,rgba(219,111,52,.12),transparent 36%),#081316;gap:13px}
-#loginGate:before{content:'CENTRAL DE OPERAÇÕES';color:#9ab9a8;font-size:10px;font-weight:800;letter-spacing:.24em;order:-1;margin-bottom:2px}
-#loginGate img{width:132px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
-#loginGate h1{font-size:clamp(23px,4vw,30px);letter-spacing:-.025em}
-#loginGate p{margin-bottom:8px;color:#afc4bc}
-#loginGate input{width:min(340px,100%);max-width:340px;background:#102126;border-color:#36545a}
-#loginGate button{max-width:340px;background:linear-gradient(135deg,#f4c65d,#e9ad35);box-shadow:0 8px 22px rgba(0,0,0,.24);transition:transform .18s,filter .18s}
-#loginGate button:hover{filter:brightness(1.07);transform:translateY(-1px)}
-#loginError{max-width:340px;text-align:center}
-/* Busca e histórico */
-.search-results{border-color:#36545a;background:#102126;box-shadow:0 24px 60px #000b}
-.search-result:hover{background:rgba(239,185,67,.09)}
-.activity-hero{background:linear-gradient(112deg,#174443,#11282d 66%,#302b1c);border-color:#3a6964;box-shadow:var(--shadow-soft)}
-.activity-row{background:#14272c;border-color:#29434a}
-/* Ajustes de largura e respiro */
-@media(min-width:760px){
- #app{padding-left:230px;padding-right:30px}
- #app>.app-header{margin-bottom:20px}
- #app>.tabs{top:136px;bottom:20px;width:190px}
- .panel-title{font-size:21px;margin-bottom:16px}
- .overview-cards{gap:13px}
- .analytics-grid{gap:14px}
-}
-@media(min-width:1200px){
- #app{padding-left:244px;padding-right:38px}
- #app>.tabs{width:202px}
- .overview-cards{gap:15px}
-}
-@media(max-width:759px){
- body{background-attachment:scroll}
- #app{padding:10px 12px calc(88px + env(safe-area-inset-bottom,0px))}
- .app-header{padding:10px 12px;min-height:70px}
- .app-header img{width:46px;height:46px}
- .tabs{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));gap:2px}
- .tabs:before{display:none}
- .tabbtn{min-height:50px;padding:3px 1px;gap:2px}
- .tabbtn .ti{font-size:18px}
- .tabbtn .ts{font-size:9px}
- .tabbtn-more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:50px;padding:3px 1px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 9px 'Poppins',sans-serif}
- .tabbtn-more .ti{font-size:19px;line-height:1.1}
- .more-sheet{display:none;position:absolute;right:8px;bottom:calc(100% + 9px);width:min(260px,calc(100vw - 16px));padding:8px;flex-direction:column;gap:4px;background:#12262b;border:1px solid #36545a;border-radius:15px;box-shadow:0 16px 40px #000b}
- .tabs.more-open .more-sheet{display:flex}
- .more-sheet .tabbtn{flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:8px 12px;font-size:12px}
- .more-sheet .tabbtn .ti{width:24px;font-size:18px}
- .more-sheet .tabbtn .tl{display:inline}.more-sheet .tabbtn .ts{display:none}
- .tabs:has(.more-sheet .active) .tabbtn-more,.tabbtn-more[aria-expanded=true]{background:rgba(239,185,67,.12);color:var(--accent)}
- .period-bar{margin:0 -12px 8px;padding:8px 12px}
- .overview-cards{gap:9px}
- .admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{padding:14px}
-}
-@media(max-width:380px){.tabbtn .ts{font-size:8px}.tabbtn .ti{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.panel{animation:none}}
-</style>
-</head>
+<style>.tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid #2b4c53;text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:#AAB4C4;font-size:11px;letter-spacing:.06em}.tbl tr.tot td{font-weight:800;color:#F5C842}.tbl tr.muted td{color:#B7BEC9;font-style:italic}</style></head>
 <body>
 
 <div id="loginGate">
@@ -2895,7 +2784,125 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #app.app-on{display:block}
 @media(min-width:760px){#app.app-on{display:grid}#app>.tabs{flex-wrap:nowrap!important;gap:6px!important;z-index:20;background:#112328!important}}
 @media(max-width:759px){#app.app-on{display:block}}
-</style></head><body>${clone.outerHTML}<script>window.onload=()=>{window.print();window.close()}<\/script></body></html>`);w.document.close();});
+</style></head><body>${clone.outerHTML}<script>window.onload=()=>{window.print();window.close()}<\/script>
+<style id="et-saas-interface">
+/* ET BURGER 2077 — interface SaaS clara, com identidade própria */
+:root{
+ --bg:#f3f5f2;--surface:#ffffff;--surface-2:#f7f9f7;--line:#e1e8e3;--line-soft:#e8eeea;
+ --text:#172b2b;--muted:#71827c;--accent:#e6ad38;--accent-ink:#2a210e;
+ --orange:#d95b35;--green:#397b59;--info:#367e87;
+ --shadow-soft:0 2px 10px rgba(20,48,39,.045);--shadow-card:0 10px 28px rgba(20,48,39,.07);
+}
+html,body{background:#f3f5f2!important;color:#172b2b!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+body{background-image:radial-gradient(ellipse at 75% -20%,rgba(28,111,101,.08),transparent 45%)!important}
+#app{max-width:1600px!important;color:#172b2b!important}
+/* Cabeçalho */
+.app-header{background:#fff!important;border:1px solid #e1e8e3!important;border-radius:18px!important;box-shadow:0 4px 18px rgba(20,48,39,.05)!important;padding:15px 20px!important;min-height:86px!important}
+.app-header img{width:58px!important;height:58px!important;object-fit:contain}
+.app-header h1{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:23px!important;font-weight:800!important;letter-spacing:-.8px!important;color:#173b3b!important;text-shadow:none!important}
+.app-header h1 span{color:#d88d2d!important}
+.app-header p{color:#71827c!important;font-size:12px!important}
+.command-eyebrow{color:#397b59!important;letter-spacing:.16em!important;font-weight:800!important}
+.header-tools{gap:10px!important}
+.global-search{background:#f7f9f7!important;border:1px solid #e1e8e3!important;border-radius:11px!important;color:#71827c!important}
+.global-search input{background:transparent!important;color:#172b2b!important}
+#logoutBtn{border:1px solid #e1e8e3!important;color:#52645d!important;background:#fff!important;border-radius:10px!important}
+/* Navegação lateral */
+.tabs{background:#123d3b!important;border:0!important;border-radius:17px!important;box-shadow:0 10px 28px rgba(18,61,59,.13)!important;padding:12px!important;gap:5px!important}
+.tabs:before{content:"ET BURGER 2077  /  MENU"!important;display:block!important;color:#a9c7b9!important;font-size:9px!important;letter-spacing:.14em!important;font-weight:800!important;padding:8px 10px 13px!important}
+.tabbtn{background:transparent!important;border:1px solid transparent!important;color:#c1d5cc!important;border-radius:10px!important;min-height:45px!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:13px!important;font-weight:650!important;box-shadow:none!important;transition:background .18s,border-color .18s,color .18s!important}
+.tabbtn .ti{color:#e5b44d!important;background:rgba(255,255,255,.07)!important;border-radius:8px!important}
+.tabbtn:hover{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}
+.tabbtn.active{background:#f0c15c!important;color:#193b36!important;border-color:#f0c15c!important;box-shadow:0 5px 12px rgba(0,0,0,.10)!important}
+.tabbtn.active .ti{color:#193b36!important;background:rgba(255,255,255,.35)!important}
+/* Área de conteúdo e títulos */
+.panel-title{color:#183c39!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.5px!important;margin:3px 0 16px!important}
+.period-bar{background:transparent!important;border:0!important}
+.period-bar .seg{background:#fff!important;border:1px solid #e1e8e3!important;border-radius:12px!important;padding:4px!important;box-shadow:var(--shadow-soft)!important}
+.period-bar .seg button{color:#61746d!important;border-radius:8px!important}
+.period-bar .seg button.on{background:#174e48!important;color:#fff!important}
+/* Cartões e indicadores */
+.admin-box,.promo-box,.cost-section,.stat-list,.sql-box,.settings-section,.analytics-card,.order-card,.group-card,.history-card,.overview-card,.stat-box,.summary-card{background:#fff!important;color:#172b2b!important;border:1px solid #e1e8e3!important;border-radius:15px!important;box-shadow:var(--shadow-soft)!important}
+.admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{padding:18px!important}
+.overview-card,.stat-box{padding:17px!important;min-height:112px!important}
+.overview-card span,.stat-box .k{color:#71827c!important;font-size:11px!important;font-weight:750!important;letter-spacing:.045em!important}
+.overview-card strong,.stat-box .v{color:#174e48!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:clamp(23px,2.4vw,30px)!important;font-weight:800!important;letter-spacing:-.7px!important}
+.overview-card small{color:#84928c!important}
+.summary-card{background:linear-gradient(115deg,#174e48,#23675c)!important;border:0!important;padding:22px!important;color:#fff!important;box-shadow:0 12px 28px rgba(23,78,72,.15)!important}
+.summary-card .summary-label,.summary-card p{color:#d8ebe3!important}
+.summary-card .big{color:#ffe09a!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:850!important;letter-spacing:-1px!important}
+.analytics-head h3,.admin-box h3,.cost-section h3,.settings-section h3,.promo-box h3,.history-card h3{color:#1a3f3b!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:750!important}
+.eyebrow,.hint,.cost-section p,.settings-section p,.cash-heading p,.cost-note,.chart-foot{color:#71827c!important}
+/* Tabelas, pedidos e controles */
+.tbl th,.tbl td{border-bottom:1px solid #e8eeea!important;color:#344943!important}
+.tbl th{color:#71827c!important}
+.order-card{border-left:4px solid #4a9b7b!important}
+.stock-row,.gl-box,.deal-row,.day-card{background:#f8faf8!important;border:1px solid #e1e8e3!important;color:#172b2b!important;border-radius:12px!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#172b2b!important;border:1px solid #dce5df!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#9aa7a1!important}
+input:focus,select:focus,textarea:focus{border-color:#4b9380!important;box-shadow:0 0 0 3px rgba(75,147,128,.12)!important}
+button,.save-btn,.cost-btn,.price-save,.refresh-btn,.ghost-btn,.mini-btn{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:700!important;border-radius:9px!important}
+.save-btn,.cost-btn,.price-save,.group-btn,#loginGate button{background:#e9b64e!important;color:#26321e!important;border:1px solid #e9b64e!important;box-shadow:0 3px 8px rgba(180,128,35,.12)!important}
+.refresh-btn{background:#fff!important;color:#245f53!important;border:1px solid #cdded5!important}
+.ghost-btn,.mini-btn{background:#fff!important;color:#50665d!important;border:1px solid #dce5df!important}
+.save-btn.danger{background:#d95b35!important;color:#fff!important;border-color:#d95b35!important}
+.save-btn.ok{background:#397b59!important;color:#fff!important;border-color:#397b59!important}
+.chart-track,.gl-track{background:#e9efeb!important}
+.chart-fill{background:linear-gradient(90deg,#277b6b,#e6ad38)!important}
+.chart-value{color:#276354!important}
+.empty-msg,.chart-empty{background:#f8faf8!important;color:#71827c!important;border-color:#dce5df!important}
+.live-dot{background:#e9f5ed!important;color:#347451!important;border-color:#cde6d4!important}
+/* Login */
+#loginGate{background:radial-gradient(ellipse at 50% 10%,#e3eee7 0%,#f3f5f2 54%,#e9efea 100%)!important;gap:14px!important}
+#loginGate:before{content:"GESTÃO INTELIGENTE • ET BURGER 2077"!important;color:#397b59!important;font-size:10px!important;font-weight:800!important;letter-spacing:.16em!important;order:-1!important}
+#loginGate img{width:124px!important;filter:none!important}
+#loginGate h1{font-family:Inter,"Segoe UI",Arial,sans-serif!important;color:#173b3b!important;font-weight:850!important;letter-spacing:-.7px!important}
+#loginGate h1 span{color:#d88d2d!important}
+#loginGate p{color:#71827c!important}
+#loginGate input{background:#fff!important;border:1px solid #dce5df!important;color:#172b2b!important;max-width:340px!important}
+#loginGate button{max-width:340px!important;min-height:48px!important}
+#loginError{color:#b9432d!important}
+.search-results{background:#fff!important;border-color:#dce5df!important;box-shadow:0 12px 35px rgba(20,48,39,.13)!important}
+.search-result{color:#172b2b!important}
+.activity-row{background:#f8faf8!important;border-color:#e1e8e3!important;color:#172b2b!important}
+/* Desktop: coluna de navegação fixa e conteúdo amplo */
+@media(min-width:760px){
+ #app{display:grid!important;grid-template-columns:205px minmax(0,1fr)!important;column-gap:25px!important;row-gap:0!important;max-width:1600px!important;padding:22px 30px 60px!important}
+ #app>.app-header{grid-column:1/-1!important;margin-bottom:22px!important}
+ #app>.tabs{grid-column:1!important;grid-row:2/span 40!important;position:sticky!important;top:20px!important;width:auto!important;max-height:calc(100vh - 40px)!important;margin:0!important}
+ #app>.panel,#app>.period-bar,#app>#foldFilter,#app>.save-bar{grid-column:2!important;min-width:0!important}
+ .overview-cards{gap:13px!important}
+}
+@media(min-width:1200px){#app{grid-template-columns:220px minmax(0,1fr)!important;column-gap:30px!important;padding-left:38px!important;padding-right:38px!important}.tabs{padding:14px!important}}
+/* Mobile: cabeçalho compacto, cartões claros e navegação inferior */
+@media(max-width:759px){
+ #app{display:block!important;max-width:none!important;padding:10px 12px calc(88px + env(safe-area-inset-bottom,0px))!important}
+ .app-header{min-height:68px!important;padding:9px 12px!important;margin-bottom:12px!important;border-radius:13px!important}
+ .app-header img{width:44px!important;height:44px!important}
+ .app-header h1{font-size:17px!important}.app-header p,.command-eyebrow{display:none!important}
+ .global-search{display:none!important}
+ .tabs{position:fixed!important;inset:auto 0 0 0!important;width:auto!important;height:auto!important;max-height:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;margin:0!important;border:0!important;border-top:1px solid #dce5df!important;border-radius:0!important;background:rgba(255,255,255,.97)!important;box-shadow:0 -5px 20px rgba(20,48,39,.08)!important;backdrop-filter:blur(12px)!important}
+ .tabs:before{display:none!important}
+ .tabbtn,.tabbtn-more{min-height:50px!important;padding:3px 1px!important;border:0!important;background:transparent!important;color:#71827c!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+ .tabbtn .ti,.tabbtn-more .ti{background:transparent!important;color:inherit!important;font-size:18px!important}
+ .tabbtn .tl{display:none!important}.tabbtn .ts,.tabbtn-more .ts{display:inline!important;font-size:9px!important;color:inherit!important}
+ .tabbtn.active{background:#eaf3ed!important;color:#1b6856!important;border-radius:10px!important}
+ .tabbtn.active .ti{background:transparent!important;color:#1b6856!important}
+ .tabbtn-more{display:flex!important}
+ .more-sheet{background:#fff!important;border:1px solid #dce5df!important;box-shadow:0 12px 30px rgba(20,48,39,.16)!important}
+ .more-sheet .tabbtn{background:transparent!important;color:#344943!important;flex-direction:row!important;justify-content:flex-start!important}
+ .more-sheet .tabbtn .tl{display:inline!important}.more-sheet .tabbtn .ts{display:none!important}
+ .period-bar{margin:0 -12px 8px!important;padding:8px 12px!important}
+ .overview-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .overview-card,.stat-box{padding:13px!important;min-height:100px!important}
+ .overview-card strong,.stat-box .v{font-size:22px!important}
+ .admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{padding:14px!important}
+}
+@media(max-width:380px){.overview-card strong{font-size:19px!important}.tabbtn .ts{font-size:8px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+
+</body></html>`);w.document.close();});
     wrap.querySelectorAll(".delete-order").forEach(btn=>btn.onclick=async()=>{const card=btn.closest(".order-card");const id=card.dataset.orderId;if(!id){alert("Este pedido não tem um identificador reconhecido; não foi excluído.");return;}if(!confirm("Excluir este pedido? Essa ação pode afetar seus relatórios. Confirme somente se tiver certeza."))return;const {error}=await supabaseClient.from("orders").delete().eq("id",id);if(error){alert("Não foi possível excluir. Execute o SQL de permissões e confira se o painel está autenticado.");return;}card.remove();loadOrders();});
   }
 
@@ -3767,5 +3774,123 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   });
 
 </script>
+
+<style id="et-saas-interface">
+/* ET BURGER 2077 — interface SaaS clara, com identidade própria */
+:root{
+ --bg:#f3f5f2;--surface:#ffffff;--surface-2:#f7f9f7;--line:#e1e8e3;--line-soft:#e8eeea;
+ --text:#172b2b;--muted:#71827c;--accent:#e6ad38;--accent-ink:#2a210e;
+ --orange:#d95b35;--green:#397b59;--info:#367e87;
+ --shadow-soft:0 2px 10px rgba(20,48,39,.045);--shadow-card:0 10px 28px rgba(20,48,39,.07);
+}
+html,body{background:#f3f5f2!important;color:#172b2b!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+body{background-image:radial-gradient(ellipse at 75% -20%,rgba(28,111,101,.08),transparent 45%)!important}
+#app{max-width:1600px!important;color:#172b2b!important}
+/* Cabeçalho */
+.app-header{background:#fff!important;border:1px solid #e1e8e3!important;border-radius:18px!important;box-shadow:0 4px 18px rgba(20,48,39,.05)!important;padding:15px 20px!important;min-height:86px!important}
+.app-header img{width:58px!important;height:58px!important;object-fit:contain}
+.app-header h1{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:23px!important;font-weight:800!important;letter-spacing:-.8px!important;color:#173b3b!important;text-shadow:none!important}
+.app-header h1 span{color:#d88d2d!important}
+.app-header p{color:#71827c!important;font-size:12px!important}
+.command-eyebrow{color:#397b59!important;letter-spacing:.16em!important;font-weight:800!important}
+.header-tools{gap:10px!important}
+.global-search{background:#f7f9f7!important;border:1px solid #e1e8e3!important;border-radius:11px!important;color:#71827c!important}
+.global-search input{background:transparent!important;color:#172b2b!important}
+#logoutBtn{border:1px solid #e1e8e3!important;color:#52645d!important;background:#fff!important;border-radius:10px!important}
+/* Navegação lateral */
+.tabs{background:#123d3b!important;border:0!important;border-radius:17px!important;box-shadow:0 10px 28px rgba(18,61,59,.13)!important;padding:12px!important;gap:5px!important}
+.tabs:before{content:"ET BURGER 2077  /  MENU"!important;display:block!important;color:#a9c7b9!important;font-size:9px!important;letter-spacing:.14em!important;font-weight:800!important;padding:8px 10px 13px!important}
+.tabbtn{background:transparent!important;border:1px solid transparent!important;color:#c1d5cc!important;border-radius:10px!important;min-height:45px!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:13px!important;font-weight:650!important;box-shadow:none!important;transition:background .18s,border-color .18s,color .18s!important}
+.tabbtn .ti{color:#e5b44d!important;background:rgba(255,255,255,.07)!important;border-radius:8px!important}
+.tabbtn:hover{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}
+.tabbtn.active{background:#f0c15c!important;color:#193b36!important;border-color:#f0c15c!important;box-shadow:0 5px 12px rgba(0,0,0,.10)!important}
+.tabbtn.active .ti{color:#193b36!important;background:rgba(255,255,255,.35)!important}
+/* Área de conteúdo e títulos */
+.panel-title{color:#183c39!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.5px!important;margin:3px 0 16px!important}
+.period-bar{background:transparent!important;border:0!important}
+.period-bar .seg{background:#fff!important;border:1px solid #e1e8e3!important;border-radius:12px!important;padding:4px!important;box-shadow:var(--shadow-soft)!important}
+.period-bar .seg button{color:#61746d!important;border-radius:8px!important}
+.period-bar .seg button.on{background:#174e48!important;color:#fff!important}
+/* Cartões e indicadores */
+.admin-box,.promo-box,.cost-section,.stat-list,.sql-box,.settings-section,.analytics-card,.order-card,.group-card,.history-card,.overview-card,.stat-box,.summary-card{background:#fff!important;color:#172b2b!important;border:1px solid #e1e8e3!important;border-radius:15px!important;box-shadow:var(--shadow-soft)!important}
+.admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{padding:18px!important}
+.overview-card,.stat-box{padding:17px!important;min-height:112px!important}
+.overview-card span,.stat-box .k{color:#71827c!important;font-size:11px!important;font-weight:750!important;letter-spacing:.045em!important}
+.overview-card strong,.stat-box .v{color:#174e48!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-size:clamp(23px,2.4vw,30px)!important;font-weight:800!important;letter-spacing:-.7px!important}
+.overview-card small{color:#84928c!important}
+.summary-card{background:linear-gradient(115deg,#174e48,#23675c)!important;border:0!important;padding:22px!important;color:#fff!important;box-shadow:0 12px 28px rgba(23,78,72,.15)!important}
+.summary-card .summary-label,.summary-card p{color:#d8ebe3!important}
+.summary-card .big{color:#ffe09a!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:850!important;letter-spacing:-1px!important}
+.analytics-head h3,.admin-box h3,.cost-section h3,.settings-section h3,.promo-box h3,.history-card h3{color:#1a3f3b!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:750!important}
+.eyebrow,.hint,.cost-section p,.settings-section p,.cash-heading p,.cost-note,.chart-foot{color:#71827c!important}
+/* Tabelas, pedidos e controles */
+.tbl th,.tbl td{border-bottom:1px solid #e8eeea!important;color:#344943!important}
+.tbl th{color:#71827c!important}
+.order-card{border-left:4px solid #4a9b7b!important}
+.stock-row,.gl-box,.deal-row,.day-card{background:#f8faf8!important;border:1px solid #e1e8e3!important;color:#172b2b!important;border-radius:12px!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#172b2b!important;border:1px solid #dce5df!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#9aa7a1!important}
+input:focus,select:focus,textarea:focus{border-color:#4b9380!important;box-shadow:0 0 0 3px rgba(75,147,128,.12)!important}
+button,.save-btn,.cost-btn,.price-save,.refresh-btn,.ghost-btn,.mini-btn{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:700!important;border-radius:9px!important}
+.save-btn,.cost-btn,.price-save,.group-btn,#loginGate button{background:#e9b64e!important;color:#26321e!important;border:1px solid #e9b64e!important;box-shadow:0 3px 8px rgba(180,128,35,.12)!important}
+.refresh-btn{background:#fff!important;color:#245f53!important;border:1px solid #cdded5!important}
+.ghost-btn,.mini-btn{background:#fff!important;color:#50665d!important;border:1px solid #dce5df!important}
+.save-btn.danger{background:#d95b35!important;color:#fff!important;border-color:#d95b35!important}
+.save-btn.ok{background:#397b59!important;color:#fff!important;border-color:#397b59!important}
+.chart-track,.gl-track{background:#e9efeb!important}
+.chart-fill{background:linear-gradient(90deg,#277b6b,#e6ad38)!important}
+.chart-value{color:#276354!important}
+.empty-msg,.chart-empty{background:#f8faf8!important;color:#71827c!important;border-color:#dce5df!important}
+.live-dot{background:#e9f5ed!important;color:#347451!important;border-color:#cde6d4!important}
+/* Login */
+#loginGate{background:radial-gradient(ellipse at 50% 10%,#e3eee7 0%,#f3f5f2 54%,#e9efea 100%)!important;gap:14px!important}
+#loginGate:before{content:"GESTÃO INTELIGENTE • ET BURGER 2077"!important;color:#397b59!important;font-size:10px!important;font-weight:800!important;letter-spacing:.16em!important;order:-1!important}
+#loginGate img{width:124px!important;filter:none!important}
+#loginGate h1{font-family:Inter,"Segoe UI",Arial,sans-serif!important;color:#173b3b!important;font-weight:850!important;letter-spacing:-.7px!important}
+#loginGate h1 span{color:#d88d2d!important}
+#loginGate p{color:#71827c!important}
+#loginGate input{background:#fff!important;border:1px solid #dce5df!important;color:#172b2b!important;max-width:340px!important}
+#loginGate button{max-width:340px!important;min-height:48px!important}
+#loginError{color:#b9432d!important}
+.search-results{background:#fff!important;border-color:#dce5df!important;box-shadow:0 12px 35px rgba(20,48,39,.13)!important}
+.search-result{color:#172b2b!important}
+.activity-row{background:#f8faf8!important;border-color:#e1e8e3!important;color:#172b2b!important}
+/* Desktop: coluna de navegação fixa e conteúdo amplo */
+@media(min-width:760px){
+ #app{display:grid!important;grid-template-columns:205px minmax(0,1fr)!important;column-gap:25px!important;row-gap:0!important;max-width:1600px!important;padding:22px 30px 60px!important}
+ #app>.app-header{grid-column:1/-1!important;margin-bottom:22px!important}
+ #app>.tabs{grid-column:1!important;grid-row:2/span 40!important;position:sticky!important;top:20px!important;width:auto!important;max-height:calc(100vh - 40px)!important;margin:0!important}
+ #app>.panel,#app>.period-bar,#app>#foldFilter,#app>.save-bar{grid-column:2!important;min-width:0!important}
+ .overview-cards{gap:13px!important}
+}
+@media(min-width:1200px){#app{grid-template-columns:220px minmax(0,1fr)!important;column-gap:30px!important;padding-left:38px!important;padding-right:38px!important}.tabs{padding:14px!important}}
+/* Mobile: cabeçalho compacto, cartões claros e navegação inferior */
+@media(max-width:759px){
+ #app{display:block!important;max-width:none!important;padding:10px 12px calc(88px + env(safe-area-inset-bottom,0px))!important}
+ .app-header{min-height:68px!important;padding:9px 12px!important;margin-bottom:12px!important;border-radius:13px!important}
+ .app-header img{width:44px!important;height:44px!important}
+ .app-header h1{font-size:17px!important}.app-header p,.command-eyebrow{display:none!important}
+ .global-search{display:none!important}
+ .tabs{position:fixed!important;inset:auto 0 0 0!important;width:auto!important;height:auto!important;max-height:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;margin:0!important;border:0!important;border-top:1px solid #dce5df!important;border-radius:0!important;background:rgba(255,255,255,.97)!important;box-shadow:0 -5px 20px rgba(20,48,39,.08)!important;backdrop-filter:blur(12px)!important}
+ .tabs:before{display:none!important}
+ .tabbtn,.tabbtn-more{min-height:50px!important;padding:3px 1px!important;border:0!important;background:transparent!important;color:#71827c!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+ .tabbtn .ti,.tabbtn-more .ti{background:transparent!important;color:inherit!important;font-size:18px!important}
+ .tabbtn .tl{display:none!important}.tabbtn .ts,.tabbtn-more .ts{display:inline!important;font-size:9px!important;color:inherit!important}
+ .tabbtn.active{background:#eaf3ed!important;color:#1b6856!important;border-radius:10px!important}
+ .tabbtn.active .ti{background:transparent!important;color:#1b6856!important}
+ .tabbtn-more{display:flex!important}
+ .more-sheet{background:#fff!important;border:1px solid #dce5df!important;box-shadow:0 12px 30px rgba(20,48,39,.16)!important}
+ .more-sheet .tabbtn{background:transparent!important;color:#344943!important;flex-direction:row!important;justify-content:flex-start!important}
+ .more-sheet .tabbtn .tl{display:inline!important}.more-sheet .tabbtn .ts{display:none!important}
+ .period-bar{margin:0 -12px 8px!important;padding:8px 12px!important}
+ .overview-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .overview-card,.stat-box{padding:13px!important;min-height:100px!important}
+ .overview-card strong,.stat-box .v{font-size:22px!important}
+ .admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{padding:14px!important}
+}
+@media(max-width:380px){.overview-card strong{font-size:19px!important}.tabbtn .ts{font-size:8px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+
 </body>
 </html>
