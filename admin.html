@@ -1096,14 +1096,6 @@ html{scroll-padding-top:calc(var(--hdr-h) + 56px)}
         <div class="pm-msg" id="pmMsg" aria-live="polite"></div>
       </div>
     </details>
-    <details class="fold" id="foldOfficial"><summary>📋 Tabela oficial de preços e custos</summary>
-      <div class="admin-box" style="margin-top:10px">
-        <div class="hint">Cadastra de uma vez o <b>preço de venda</b> dos burgers e refrigerantes (aba Cardápio) e o <b>custo unitário</b> dos refrigerantes (tabela de lucro e margem). Não mexe em disponibilidade nem no Orbit.</div>
-        <div id="officialTable"></div>
-        <div class="btn-row"><button type="button" class="save-btn" id="applyOfficial">💾 Aplicar tabela oficial</button></div>
-        <div class="pm-msg" id="officialMsg" aria-live="polite"></div>
-      </div>
-    </details>
     <details class="fold" open id="foldAddons"><summary>➕ Adicionais vendidos</summary>
       <div class="admin-box" style="margin-top:10px"><div id="addonReport"><div class="chart-empty">Aguardando pedidos do período…</div></div></div>
     </details>
@@ -2472,8 +2464,9 @@ on conflict (code) do nothing;
     const m = String(o.notes || "").match(/^\[Pagamento:\s*([^\]\(]+?)\s*[\(\]]/);
     return m ? m[1] : "Não informado";
   }
+  const COMBO_NAME_RE = /^(COMBO|DUPLA C[ÓO]SMICA|TRIPULA[ÇC][ÃA]O|FAM[ÍI]LIA GAL[ÁA]CTICA)/i;
   function itemLabel(name){
-    return /^COMBO/i.test(name) ? name.split(":")[0].trim() : name;
+    return COMBO_NAME_RE.test(name) ? name.split(":")[0].trim() : name;
   }
 
   // ======= TOPO ENXUTO (4 números principais) =======
@@ -3482,10 +3475,19 @@ on conflict (code) do nothing;
     pmOrders.forEach(o => (Array.isArray(o.items) ? o.items : []).forEach(i => {
       const q = Math.max(0, Number(i.qty) || 0); if (!q) return;
       const k = itemLabel(String(i.name || "Item")).replace(/\s*\((?:PROMO|Promo|promo)[^)]*\)\s*$/, "").trim() || "Item";
-      const r = by[k] || (by[k] = { q: 0, v: 0 }); r.q += q; r.v += q * Number(i.base_price != null ? i.base_price : (i.price || 0));
+      const r = by[k] || (by[k] = { q: 0, v: 0, cc: 0, miss: false, combo: false }); r.q += q; r.v += q * Number(i.base_price != null ? i.base_price : (i.price || 0));
+      const rawName = String(i.name || "");
+      if (COMBO_NAME_RE.test(rawName) && rawName.includes(":")){
+        r.combo = true;
+        const parts = rawName.split(":").slice(1).join(":").split("+").map(x => x.trim()).filter(Boolean);
+        let sum = 0, miss = !parts.length;
+        parts.forEach(pt => { const c = comboPartCost(pt); if (c === null) miss = true; else sum += c; });
+        if (miss) r.miss = true; else r.cc += q * sum;
+      }
     }));
     const rows = Object.entries(by).map(([k, r]) => {
-      const cc = pmCostOf(k), price = r.v / r.q;
+      let cc = pmCostOf(k); const price = r.v / r.q;
+      if (!cc && r.combo && !r.miss && r.cc > 0) cc = { c: r.cc / r.q, src: "combo" };
       const row = { k, q: r.q, v: r.v, price, cost: cc ? cc.c : null, src: cc ? cc.src : null };
       if (cc){ row.unit = price - cc.c; row.margin = price > 0 ? row.unit / price * 100 : 0; row.profit = r.v - r.q * cc.c; }
       return row;
@@ -3509,7 +3511,7 @@ on conflict (code) do nothing;
     const mcls = m => m >= 60 ? "hi" : m >= 40 ? "mid" : "lo";
     const line = r => {
       const val = r.cost !== null ? String(r.cost.toFixed(2)).replace(".", ",") : "";
-      const inp = '<input class="pm-cost" type="text" inputmode="decimal" data-k="' + esc(pmNorm(r.k)) + '" data-label="' + esc(r.k) + '" value="' + val + '" placeholder="R$" aria-label="Custo de ' + esc(r.k) + '">' + (r.src === "ficha" ? '<div style="font-size:10px;color:var(--muted)">ficha técnica</div>' : "");
+      const inp = '<input class="pm-cost" type="text" inputmode="decimal" data-k="' + esc(pmNorm(r.k)) + '" data-label="' + esc(r.k) + '" value="' + val + '" placeholder="R$" aria-label="Custo de ' + esc(r.k) + '">' + (r.src === "ficha" ? '<div style="font-size:10px;color:var(--muted)">ficha técnica</div>' : r.src === "combo" ? '<div style="font-size:10px;color:var(--muted)">soma dos itens</div>' : "");
       if (r.cost === null) return '<tr class="pm-miss"><td>' + esc(r.k) + '</td><td>' + r.q + '</td><td>' + fmt(r.price) + '</td><td>' + inp + '</td><td>—</td><td>—</td><td>—</td><td><span class="pm-tag" style="color:var(--muted)">informe o custo</span></td></tr>';
       return '<tr><td>' + esc(r.k) + '</td><td>' + r.q + '</td><td>' + fmt(r.price) + '</td><td>' + inp + '</td><td>' + fmt(r.unit) + '</td><td><span class="pm-m ' + mcls(r.margin) + '">' + r.margin.toFixed(0) + '%</span></td><td><b>' + fmt(r.profit) + '</b></td><td>' + tag(r) + '</td></tr>';
     };
@@ -3543,49 +3545,17 @@ on conflict (code) do nothing;
   }
 
 
-  // ======= TABELA OFICIAL DE PREÇOS E CUSTOS (ET BURGER 2077) =======
-  const OFFICIAL_ITEMS = [
-    {id:"roswell",name:"ROSWELL",price:23,cost:8.77,grp:"Clássicos"},{id:"area51",name:"ÁREA 51",price:26,cost:9.36,grp:"Clássicos"},
-    {id:"dogzilla",name:"DOGZILLA",price:28,cost:9.88,grp:"Clássicos"},{id:"hangar18",name:"HANGAR 18",price:30,cost:10.1,grp:"Clássicos"},
-    {id:"voyager",name:"VOYAGER",price:32,cost:10.37,grp:"Clássicos"},{id:"cyberpunk",name:"CYBERPUNK",price:38,cost:11.65,grp:"Clássicos"},
-    {id:"darkside",name:"DARKSIDE",price:36,cost:12.88,grp:"Duplos"},{id:"parallax",name:"PARALLAX",price:38,cost:13.46,grp:"Duplos"},
-    {id:"dogzilla2x",name:"DOGZILLA 2X",price:40,cost:13.99,grp:"Duplos"},{id:"mothership",name:"MOTHERSHIP",price:42,cost:14.21,grp:"Duplos"},
-    {id:"supernova2",name:"SUPERNOVA",price:44,cost:14.48,grp:"Duplos"},{id:"cyberpunk2077",name:"CYBERPUNK 2077",price:48,cost:15.75,grp:"Duplos"},
-    {id:"sputnik",name:"SPUTNIK",price:46,cost:15.75,grp:"Triplos"},{id:"prometheus",name:"PROMETHEUS",price:50,cost:17.4,grp:"Triplos"},
-    {id:"refri220",name:"Refri Lata Mini (220 ml)",price:4,cost:2.42,costLabel:"Refri Lata Mini (220 ml)",grp:"Refrigerantes"},
-    {id:"refri",name:"Refri em Lata",price:6,cost:3.66,costLabel:"Refri em Lata",grp:"Refrigerantes"}
-  ];
-  function renderOfficialTable(){
-    const el = document.getElementById("officialTable"); if (!el) return;
-    el.innerHTML = '<div class="tbl-wrap"><table class="tbl"><tr><th>PRODUTO</th><th>GRUPO</th><th>VENDA</th><th>CUSTO</th><th>CMV</th></tr>' +
-      OFFICIAL_ITEMS.map(i => '<tr><td>' + esc(i.name) + '</td><td>' + i.grp + '</td><td>' + fmt(i.price) + '</td><td>' + (i.cost != null ? fmt(i.cost) : "—") + '</td><td>' + (i.cost != null ? (i.cost / i.price * 100).toFixed(0) + "%" : "—") + '</td></tr>').join("") +
-      '</table></div><small style="display:block;margin-top:8px;color:var(--muted)">Mini lata: pacote com 6 por R$ 14,50 ÷ 6 = R$ 2,42. Lata: fardo com 12 por R$ 43,90 ÷ 12 = R$ 3,66. Custo dos burgers: estimativa de ingredientes + embalagem (R$ 0,95), sem carvão, gás e gasolina.</small>';
+  // custos unitários conhecidos (usados para somar o custo dos combos automaticamente)
+  const KNOWN_COSTS = { roswell:8.77, area51:9.36, dogzilla:9.88, hangar18:10.10, voyager:10.37, cyberpunk:11.65, darkside:12.88, parallax:13.46, dogzilla2x:13.99, mothership:14.21, supernova2:14.48, cyberpunk2077:15.75, sputnik:15.75, prometheus:17.40, refri220:2.42, refri:3.66 };
+  function comboPartCost(part){
+    const n = pmNorm(part).replace(/\(.*?\)/g, "").trim();
+    if (!n) return null;
+    const manual = pmCostOf(n); if (manual) return manual.c;
+    let id = null;
+    if (/refri|lata/.test(n)) id = /mini|220/.test(n) ? "refri220" : "refri";
+    else id = pmKey(n);
+    return id && KNOWN_COSTS[id] != null ? KNOWN_COSTS[id] : null;
   }
-  renderOfficialTable();
-  document.getElementById("applyOfficial").onclick = async () => {
-    const msg = document.getElementById("officialMsg"), btn = document.getElementById("applyOfficial");
-    if (!confirm("Aplicar a tabela oficial? Isso troca o preço de venda dos " + OFFICIAL_ITEMS.length + " itens e grava os custos de todos os itens.")) return;
-    btn.disabled = true; msg.className = "pm-msg"; msg.textContent = "Salvando...";
-    try{
-      const rows = OFFICIAL_ITEMS.map(i => {
-        const cur = stockRows.find(x => x.item_id === i.id);
-        return { item_id:i.id, name:(cur && cur.name) || i.name, available:cur ? !!cur.available : true, price:i.price };
-      });
-      const r1 = await supabaseClient.from("stock").upsert(rows, { onConflict:"item_id" });
-      if (r1.error) throw new Error("preços: " + r1.error.message);
-      await pmLoad();
-      const next = Object.assign({}, pmCosts);
-      OFFICIAL_ITEMS.filter(i => i.cost != null).forEach(i => { next[pmNorm(i.costLabel || i.name)] = i.cost; });
-      const r2 = await supabaseClient.from("settings").upsert({ key:"item_costs", value:next, updated_at:new Date().toISOString() }, { onConflict:"key" });
-      if (r2.error) throw new Error("custos: " + r2.error.message);
-      pmCosts = next;
-      rows.forEach(r => { const o = stockRows.find(x => x.item_id === r.item_id); if (o) o.price = r.price; else stockRows.push(Object.assign({}, r)); });
-      renderStock(); renderMargins(pmOrders);
-      msg.textContent = "✅ Tabela aplicada: " + rows.length + " preços e " + OFFICIAL_ITEMS.filter(i => i.cost != null).length + " custos salvos.";
-    } catch(e){
-      msg.className = "pm-msg err"; msg.textContent = "Não foi possível salvar (" + e.message + "). Confira as permissões das tabelas stock e settings.";
-    } finally { btn.disabled = false; }
-  };
 
   // ======= METAS, COMPARATIVOS E GRÁFICO DO MÊS (Visão geral) =======
   let goalDaily = 0, goalMonthly = 0, goalsLoaded = false, goalBusy = false, goalSel = null, goalState = null;
