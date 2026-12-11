@@ -3488,7 +3488,8 @@ on conflict (code) do nothing;
     const rows = Object.entries(by).map(([k, r]) => {
       let cc = pmCostOf(k); const price = r.v / r.q;
       if (!cc && r.combo && !r.miss && r.cc > 0) cc = { c: r.cc / r.q, src: "combo" };
-      const row = { k, q: r.q, v: r.v, price, cost: cc ? cc.c : null, src: cc ? cc.src : null };
+      const mid = (typeof basePrice === "function" && pmKey(k)) ? basePrice(pmKey(k)) : 0;
+      const row = { k, q: r.q, v: r.v, price, menu: mid > 0 ? mid : 0, cost: cc ? cc.c : null, src: cc ? cc.src : null };
       if (cc){ row.unit = price - cc.c; row.margin = price > 0 ? row.unit / price * 100 : 0; row.profit = r.v - r.q * cc.c; }
       return row;
     });
@@ -3509,17 +3510,26 @@ on conflict (code) do nothing;
     withC.sort((a, b) => b.profit - a.profit);
     noC.sort((a, b) => b.q - a.q);
     const mcls = m => m >= 60 ? "hi" : m >= 40 ? "mid" : "lo";
+    const priceCell = r => {
+      const d = r.menu > 0 && r.price < r.menu - 0.005 ? Math.round((1 - r.price / r.menu) * 100) : 0;
+      return '<td>' + fmt(r.price) + (d >= 1 ? '<div style="font-size:10px;color:var(--muted)">cardápio ' + fmt(r.menu) + ' · −' + d + '% em média</div>' : '') + '</td>';
+    };
+    const CMV_META = 36;
+    const high = withC.filter(r => r.price > 0 && r.cost / r.price * 100 > CMV_META).sort((a, b) => b.cost / b.price - a.cost / a.price);
+    const alertBox = high.length ? '<div class="stat-list" style="border-color:var(--accent);margin:10px 0"><h3>⚠️ CMV acima da meta (' + CMV_META + '%)</h3>' +
+      high.map(r => { const cmv = r.cost / r.price * 100, sug = Math.ceil(r.cost / (CMV_META / 100)); return '<div class="stat-line"><span>' + esc(r.k) + ' — CMV ' + cmv.toFixed(0) + '%</span><b>' + (sug > r.price ? 'preço p/ ' + CMV_META + '%: ' + fmt(sug) : 'ok no preço de tabela') + '</b></div>'; }).join("") +
+      '<small style="display:block;margin-top:6px;color:var(--muted)">CMV = custo ÷ preço de venda. O preço sugerido é o mínimo (arredondado para cima) para chegar na meta.</small></div>' : '';
     const line = r => {
       const val = r.cost !== null ? String(r.cost.toFixed(2)).replace(".", ",") : "";
       const inp = '<input class="pm-cost" type="text" inputmode="decimal" data-k="' + esc(pmNorm(r.k)) + '" data-label="' + esc(r.k) + '" value="' + val + '" placeholder="R$" aria-label="Custo de ' + esc(r.k) + '">' + (r.src === "ficha" ? '<div style="font-size:10px;color:var(--muted)">ficha técnica</div>' : r.src === "combo" ? '<div style="font-size:10px;color:var(--muted)">soma dos itens</div>' : "");
-      if (r.cost === null) return '<tr class="pm-miss"><td>' + esc(r.k) + '</td><td>' + r.q + '</td><td>' + fmt(r.price) + '</td><td>' + inp + '</td><td>—</td><td>—</td><td>—</td><td><span class="pm-tag" style="color:var(--muted)">informe o custo</span></td></tr>';
-      return '<tr><td>' + esc(r.k) + '</td><td>' + r.q + '</td><td>' + fmt(r.price) + '</td><td>' + inp + '</td><td>' + fmt(r.unit) + '</td><td><span class="pm-m ' + mcls(r.margin) + '">' + r.margin.toFixed(0) + '%</span></td><td><b>' + fmt(r.profit) + '</b></td><td>' + tag(r) + '</td></tr>';
+      if (r.cost === null) return '<tr class="pm-miss"><td>' + esc(r.k) + '</td><td>' + r.q + '</td>' + priceCell(r) + '<td>' + inp + '</td><td>—</td><td>—</td><td>—</td><td><span class="pm-tag" style="color:var(--muted)">informe o custo</span></td></tr>';
+      return '<tr><td>' + esc(r.k) + '</td><td>' + r.q + '</td>' + priceCell(r) + '<td>' + inp + '</td><td>' + fmt(r.unit) + '</td><td><span class="pm-m ' + mcls(r.margin) + '">' + r.margin.toFixed(0) + '%</span></td><td><b>' + fmt(r.profit) + '</b></td><td>' + tag(r) + '</td></tr>';
     };
     const sum = '<div class="pm-sum">' +
       '<div class="gl-box"><div class="k">LUCRO BRUTO ESTIMADO</div><div class="v">' + (n ? fmt(totProfit) : "—") + '</div><div class="s">Preço de venda menos custo, nos lanches com custo informado.</div></div>' +
       '<div class="gl-box"><div class="k">MARGEM MÉDIA</div><div class="v">' + (n && totRev > 0 ? (totProfit / totRev * 100).toFixed(0) + "%" : "—") + '</div><div class="s">Calculada sobre o que foi vendido, não sobre a média dos preços.</div></div>' +
       '<div class="gl-box"><div class="k">SEM CUSTO INFORMADO</div><div class="v">' + noC.length + (noC.length === 1 ? " item" : " itens") + '</div><div class="s">' + (noC.length ? (noRev / allRev * 100).toFixed(0) + "% do faturamento dos itens ainda fora do cálculo." : "Todos os itens vendidos entram no cálculo.") + '</div></div></div>';
-    box.innerHTML = sum + '<div class="tbl-wrap"><table class="tbl"><tr><th>ITEM</th><th>QTD</th><th>PREÇO MÉD.</th><th>CUSTO</th><th>LUCRO/UN.</th><th>MARGEM</th><th>LUCRO TOTAL</th><th>LEITURA</th></tr>' +
+    box.innerHTML = sum + alertBox + '<div class="tbl-wrap"><table class="tbl"><tr><th>ITEM</th><th>QTD</th><th>PREÇO MÉD.</th><th>CUSTO</th><th>LUCRO/UN.</th><th>MARGEM</th><th>LUCRO TOTAL</th><th>LEITURA</th></tr>' +
       withC.map(line).join("") + noC.map(line).join("") + '</table></div>' +
       '<small style="display:block;margin-top:8px;color:var(--muted)">Margem = (preço − custo) ÷ preço. Preços antes de cupons e taxa de entrega; não inclui taxa de maquininha nem despesas fixas. ' +
       (n >= 3 ? "Leitura: ⭐ vende acima do esperado e lucra acima da média; 🐴 vende bem mas deixa pouco por unidade; 🧩 deixa bom lucro mas vende pouco; 🔻 vende pouco e lucra pouco." : "A leitura de campeões aparece quando 3 ou mais itens têm custo informado.") + '</small>';
