@@ -3545,13 +3545,13 @@ on conflict (code) do nothing;
 
   // ======= TABELA OFICIAL DE PREÇOS E CUSTOS (ET BURGER 2077) =======
   const OFFICIAL_ITEMS = [
-    {id:"roswell",name:"ROSWELL",price:23,grp:"Clássicos"},{id:"area51",name:"ÁREA 51",price:26,grp:"Clássicos"},
-    {id:"dogzilla",name:"DOGZILLA",price:28,grp:"Clássicos"},{id:"hangar18",name:"HANGAR 18",price:30,grp:"Clássicos"},
-    {id:"voyager",name:"VOYAGER",price:32,grp:"Clássicos"},{id:"cyberpunk",name:"CYBERPUNK",price:38,grp:"Clássicos"},
-    {id:"darkside",name:"DARKSIDE",price:36,grp:"Duplos"},{id:"parallax",name:"PARALLAX",price:38,grp:"Duplos"},
-    {id:"dogzilla2x",name:"DOGZILLA 2X",price:40,grp:"Duplos"},{id:"mothership",name:"MOTHERSHIP",price:42,grp:"Duplos"},
-    {id:"supernova2",name:"SUPERNOVA",price:44,grp:"Duplos"},{id:"cyberpunk2077",name:"CYBERPUNK 2077",price:48,grp:"Duplos"},
-    {id:"sputnik",name:"SPUTNIK",price:46,grp:"Triplos"},{id:"prometheus",name:"PROMETHEUS",price:50,grp:"Triplos"},
+    {id:"roswell",name:"ROSWELL",price:23,cost:8.77,grp:"Clássicos"},{id:"area51",name:"ÁREA 51",price:26,cost:9.36,grp:"Clássicos"},
+    {id:"dogzilla",name:"DOGZILLA",price:28,cost:9.88,grp:"Clássicos"},{id:"hangar18",name:"HANGAR 18",price:30,cost:10.1,grp:"Clássicos"},
+    {id:"voyager",name:"VOYAGER",price:32,cost:10.37,grp:"Clássicos"},{id:"cyberpunk",name:"CYBERPUNK",price:38,cost:11.65,grp:"Clássicos"},
+    {id:"darkside",name:"DARKSIDE",price:36,cost:12.88,grp:"Duplos"},{id:"parallax",name:"PARALLAX",price:38,cost:13.46,grp:"Duplos"},
+    {id:"dogzilla2x",name:"DOGZILLA 2X",price:40,cost:13.99,grp:"Duplos"},{id:"mothership",name:"MOTHERSHIP",price:42,cost:14.21,grp:"Duplos"},
+    {id:"supernova2",name:"SUPERNOVA",price:44,cost:14.48,grp:"Duplos"},{id:"cyberpunk2077",name:"CYBERPUNK 2077",price:48,cost:15.75,grp:"Duplos"},
+    {id:"sputnik",name:"SPUTNIK",price:46,cost:15.75,grp:"Triplos"},{id:"prometheus",name:"PROMETHEUS",price:50,cost:17.4,grp:"Triplos"},
     {id:"refri220",name:"Refri Lata Mini (220 ml)",price:4,cost:2.42,costLabel:"Refri Lata Mini (220 ml)",grp:"Refrigerantes"},
     {id:"refri",name:"Refri em Lata",price:6,cost:3.66,costLabel:"Refri em Lata",grp:"Refrigerantes"}
   ];
@@ -3559,12 +3559,12 @@ on conflict (code) do nothing;
     const el = document.getElementById("officialTable"); if (!el) return;
     el.innerHTML = '<div class="tbl-wrap"><table class="tbl"><tr><th>PRODUTO</th><th>GRUPO</th><th>VENDA</th><th>CUSTO</th><th>CMV</th></tr>' +
       OFFICIAL_ITEMS.map(i => '<tr><td>' + esc(i.name) + '</td><td>' + i.grp + '</td><td>' + fmt(i.price) + '</td><td>' + (i.cost != null ? fmt(i.cost) : "—") + '</td><td>' + (i.cost != null ? (i.cost / i.price * 100).toFixed(0) + "%" : "—") + '</td></tr>').join("") +
-      '</table></div><small style="display:block;margin-top:8px;color:var(--muted)">Mini lata: pacote com 6 por R$ 14,50 ÷ 6 = R$ 2,42. Lata: fardo com 12 por R$ 43,90 ÷ 12 = R$ 3,66. Custo dos burgers: informe na tabela de lucro e margem acima.</small>';
+      '</table></div><small style="display:block;margin-top:8px;color:var(--muted)">Mini lata: pacote com 6 por R$ 14,50 ÷ 6 = R$ 2,42. Lata: fardo com 12 por R$ 43,90 ÷ 12 = R$ 3,66. Custo dos burgers: estimativa de ingredientes + embalagem (R$ 0,95), sem carvão, gás e gasolina.</small>';
   }
   renderOfficialTable();
   document.getElementById("applyOfficial").onclick = async () => {
     const msg = document.getElementById("officialMsg"), btn = document.getElementById("applyOfficial");
-    if (!confirm("Aplicar a tabela oficial? Isso troca o preço de venda dos " + OFFICIAL_ITEMS.length + " itens e grava o custo dos refrigerantes.")) return;
+    if (!confirm("Aplicar a tabela oficial? Isso troca o preço de venda dos " + OFFICIAL_ITEMS.length + " itens e grava os custos de todos os itens.")) return;
     btn.disabled = true; msg.className = "pm-msg"; msg.textContent = "Salvando...";
     try{
       const rows = OFFICIAL_ITEMS.map(i => {
@@ -3575,13 +3575,13 @@ on conflict (code) do nothing;
       if (r1.error) throw new Error("preços: " + r1.error.message);
       await pmLoad();
       const next = Object.assign({}, pmCosts);
-      OFFICIAL_ITEMS.filter(i => i.cost != null).forEach(i => { next[pmNorm(i.costLabel)] = i.cost; });
+      OFFICIAL_ITEMS.filter(i => i.cost != null).forEach(i => { next[pmNorm(i.costLabel || i.name)] = i.cost; });
       const r2 = await supabaseClient.from("settings").upsert({ key:"item_costs", value:next, updated_at:new Date().toISOString() }, { onConflict:"key" });
       if (r2.error) throw new Error("custos: " + r2.error.message);
       pmCosts = next;
       rows.forEach(r => { const o = stockRows.find(x => x.item_id === r.item_id); if (o) o.price = r.price; else stockRows.push(Object.assign({}, r)); });
       renderStock(); renderMargins(pmOrders);
-      msg.textContent = "✅ Tabela aplicada: " + rows.length + " preços e 2 custos salvos.";
+      msg.textContent = "✅ Tabela aplicada: " + rows.length + " preços e " + OFFICIAL_ITEMS.filter(i => i.cost != null).length + " custos salvos.";
     } catch(e){
       msg.className = "pm-msg err"; msg.textContent = "Não foi possível salvar (" + e.message + "). Confira as permissões das tabelas stock e settings.";
     } finally { btn.disabled = false; }
