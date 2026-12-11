@@ -1096,6 +1096,14 @@ html{scroll-padding-top:calc(var(--hdr-h) + 56px)}
         <div class="pm-msg" id="pmMsg" aria-live="polite"></div>
       </div>
     </details>
+    <details class="fold" id="foldOfficial"><summary>📋 Tabela oficial de preços e custos</summary>
+      <div class="admin-box" style="margin-top:10px">
+        <div class="hint">Cadastra de uma vez o <b>preço de venda</b> dos burgers e refrigerantes (aba Cardápio) e o <b>custo unitário</b> dos refrigerantes (tabela de lucro e margem). Não mexe em disponibilidade nem no Orbit.</div>
+        <div id="officialTable"></div>
+        <div class="btn-row"><button type="button" class="save-btn" id="applyOfficial">💾 Aplicar tabela oficial</button></div>
+        <div class="pm-msg" id="officialMsg" aria-live="polite"></div>
+      </div>
+    </details>
     <details class="fold" open id="foldAddons"><summary>➕ Adicionais vendidos</summary>
       <div class="admin-box" style="margin-top:10px"><div id="addonReport"><div class="chart-empty">Aguardando pedidos do período…</div></div></div>
     </details>
@@ -2057,7 +2065,7 @@ on conflict (code) do nothing;
   const DAYS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
   const COMBO_LIST = [["individual","Combo Solo"],["casal","Dupla Cósmica"],["tripulacao","Tripulação"],["familia","Família Galáctica"]];
   const CLASSIC_BURGERS = [["orbit","Orbit"],["roswell","Roswell"],["area51","Área 51"],["dogzilla","Dogzilla"],["hangar18","Hangar 18"],["voyager","Voyager"],["cyberpunk","Cyberpunk"],["darkside","Darkside"],["parallax","Parallax"],["dogzilla2x","Dogzilla 2X"],["mothership","Mothership"],["supernova2","Supernova"],["cyberpunk2077","Cyberpunk 2077"],["sputnik","Sputnik"],["prometheus","Prometheus"]];
-  const BURGER_DEFAULT_PRICE = { orbit:16, cyberpunk:36, roswell:22, area51:24, dogzilla:26, dogzilla2x:38, hangar18:28, voyager:30, darkside:36, parallax:38, sputnik:44, mothership:42, supernova2:44, cyberpunk2077:46, prometheus:50 };
+  const BURGER_DEFAULT_PRICE = { orbit:16, cyberpunk:38, roswell:23, area51:26, dogzilla:28, dogzilla2x:40, hangar18:30, voyager:32, darkside:36, parallax:38, sputnik:46, mothership:42, supernova2:44, cyberpunk2077:48, prometheus:50 };
   const LINE_KEY = "line:classica";
   const COMBO_LABEL = Object.fromEntries(COMBO_LIST);
   const BURGER_LABEL = Object.fromEntries(CLASSIC_BURGERS);
@@ -3533,6 +3541,51 @@ on conflict (code) do nothing;
       });
     });
   }
+
+
+  // ======= TABELA OFICIAL DE PREÇOS E CUSTOS (ET BURGER 2077) =======
+  const OFFICIAL_ITEMS = [
+    {id:"roswell",name:"ROSWELL",price:23,grp:"Clássicos"},{id:"area51",name:"ÁREA 51",price:26,grp:"Clássicos"},
+    {id:"dogzilla",name:"DOGZILLA",price:28,grp:"Clássicos"},{id:"hangar18",name:"HANGAR 18",price:30,grp:"Clássicos"},
+    {id:"voyager",name:"VOYAGER",price:32,grp:"Clássicos"},{id:"cyberpunk",name:"CYBERPUNK",price:38,grp:"Clássicos"},
+    {id:"darkside",name:"DARKSIDE",price:36,grp:"Duplos"},{id:"parallax",name:"PARALLAX",price:38,grp:"Duplos"},
+    {id:"dogzilla2x",name:"DOGZILLA 2X",price:40,grp:"Duplos"},{id:"mothership",name:"MOTHERSHIP",price:42,grp:"Duplos"},
+    {id:"supernova2",name:"SUPERNOVA",price:44,grp:"Duplos"},{id:"cyberpunk2077",name:"CYBERPUNK 2077",price:48,grp:"Duplos"},
+    {id:"sputnik",name:"SPUTNIK",price:46,grp:"Triplos"},{id:"prometheus",name:"PROMETHEUS",price:50,grp:"Triplos"},
+    {id:"refri220",name:"Refri Lata Mini (220 ml)",price:4,cost:2.42,costLabel:"Refri Lata Mini (220 ml)",grp:"Refrigerantes"},
+    {id:"refri",name:"Refri em Lata",price:6,cost:3.66,costLabel:"Refri em Lata",grp:"Refrigerantes"}
+  ];
+  function renderOfficialTable(){
+    const el = document.getElementById("officialTable"); if (!el) return;
+    el.innerHTML = '<div class="tbl-wrap"><table class="tbl"><tr><th>PRODUTO</th><th>GRUPO</th><th>VENDA</th><th>CUSTO</th><th>CMV</th></tr>' +
+      OFFICIAL_ITEMS.map(i => '<tr><td>' + esc(i.name) + '</td><td>' + i.grp + '</td><td>' + fmt(i.price) + '</td><td>' + (i.cost != null ? fmt(i.cost) : "—") + '</td><td>' + (i.cost != null ? (i.cost / i.price * 100).toFixed(0) + "%" : "—") + '</td></tr>').join("") +
+      '</table></div><small style="display:block;margin-top:8px;color:var(--muted)">Mini lata: pacote com 6 por R$ 14,50 ÷ 6 = R$ 2,42. Lata: fardo com 12 por R$ 43,90 ÷ 12 = R$ 3,66. Custo dos burgers: informe na tabela de lucro e margem acima.</small>';
+  }
+  renderOfficialTable();
+  document.getElementById("applyOfficial").onclick = async () => {
+    const msg = document.getElementById("officialMsg"), btn = document.getElementById("applyOfficial");
+    if (!confirm("Aplicar a tabela oficial? Isso troca o preço de venda dos " + OFFICIAL_ITEMS.length + " itens e grava o custo dos refrigerantes.")) return;
+    btn.disabled = true; msg.className = "pm-msg"; msg.textContent = "Salvando...";
+    try{
+      const rows = OFFICIAL_ITEMS.map(i => {
+        const cur = stockRows.find(x => x.item_id === i.id);
+        return { item_id:i.id, name:(cur && cur.name) || i.name, available:cur ? !!cur.available : true, price:i.price };
+      });
+      const r1 = await supabaseClient.from("stock").upsert(rows, { onConflict:"item_id" });
+      if (r1.error) throw new Error("preços: " + r1.error.message);
+      await pmLoad();
+      const next = Object.assign({}, pmCosts);
+      OFFICIAL_ITEMS.filter(i => i.cost != null).forEach(i => { next[pmNorm(i.costLabel)] = i.cost; });
+      const r2 = await supabaseClient.from("settings").upsert({ key:"item_costs", value:next, updated_at:new Date().toISOString() }, { onConflict:"key" });
+      if (r2.error) throw new Error("custos: " + r2.error.message);
+      pmCosts = next;
+      rows.forEach(r => { const o = stockRows.find(x => x.item_id === r.item_id); if (o) o.price = r.price; else stockRows.push(Object.assign({}, r)); });
+      renderStock(); renderMargins(pmOrders);
+      msg.textContent = "✅ Tabela aplicada: " + rows.length + " preços e 2 custos salvos.";
+    } catch(e){
+      msg.className = "pm-msg err"; msg.textContent = "Não foi possível salvar (" + e.message + "). Confira as permissões das tabelas stock e settings.";
+    } finally { btn.disabled = false; }
+  };
 
   // ======= METAS, COMPARATIVOS E GRÁFICO DO MÊS (Visão geral) =======
   let goalDaily = 0, goalMonthly = 0, goalsLoaded = false, goalBusy = false, goalSel = null, goalState = null;
