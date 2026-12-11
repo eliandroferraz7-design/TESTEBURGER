@@ -641,7 +641,118 @@ html{scroll-padding-top:64px}
 }
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
-<style>.tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid #2b4c53;text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:#AAB4C4;font-size:11px;letter-spacing:.06em}.tbl tr.tot td{font-weight:800;color:#F5C842}.tbl tr.muted td{color:#B7BEC9;font-style:italic}</style></head>
+<style>.tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid #2b4c53;text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:#AAB4C4;font-size:11px;letter-spacing:.06em}.tbl tr.tot td{font-weight:800;color:#F5C842}.tbl tr.muted td{color:#B7BEC9;font-style:italic}</style>
+<style id="et-professional-refresh">
+/* ET BURGER 2077 — Professional Command Center refresh
+   Camada visual isolada: mantém IDs, handlers, consultas e estrutura funcional. */
+:root{
+  --bg:#081316;--surface:#101f23;--surface-2:#15292e;--line:#29434a;--line-soft:#20383e;
+  --text:#f4f0e6;--muted:#9db2ad;--accent:#efb943;--accent-ink:#211707;
+  --orange:#df6638;--green:#8bd66b;--info:#78c8d7;
+  --shadow-soft:0 8px 24px rgba(0,0,0,.18);--shadow-card:0 14px 34px rgba(0,0,0,.20);
+}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 34% at 50% -10%,rgba(40,112,105,.20),transparent 72%),linear-gradient(180deg,#09171a 0%,#081316 52%,#0b171a 100%);background-attachment:fixed}
+#app{max-width:1540px;padding-top:24px;padding-bottom:64px}
+.app-header{min-height:94px;padding:16px 20px;border:1px solid #36545a;background:linear-gradient(112deg,rgba(20,51,55,.98),rgba(14,31,36,.98) 62%,rgba(37,47,32,.96));box-shadow:0 16px 40px rgba(0,0,0,.24)}
+.app-header img{width:66px;height:66px;filter:drop-shadow(0 5px 12px #0005)}
+.app-header h1{letter-spacing:-.025em}.app-header h1 span{color:var(--accent)}
+.command-eyebrow{font-size:10px;letter-spacing:.2em;color:#a7d58c}
+.header-tools{gap:12px}
+.global-search{border-color:#426168;background:rgba(5,18,21,.76);transition:border-color .2s,box-shadow .2s}
+.global-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(239,185,67,.12)}
+#logoutBtn{border-color:#496168;background:rgba(255,255,255,.035)}
+#logoutBtn:hover{border-color:var(--orange);color:#ffd1c1}
+/* Sidebar desktop */
+.tabs{background:rgba(13,29,33,.96);border-color:#2c484f;box-shadow:0 20px 48px rgba(0,0,0,.34);padding:12px;gap:6px}
+.tabs:before{content:'NAVEGAÇÃO';display:block;padding:7px 10px 10px;color:#76918b;font-size:9px;font-weight:800;letter-spacing:.19em}
+.tabbtn{min-height:46px;border-radius:12px;color:#a9bfba;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.tabbtn .ti{background:#ffffff0a;color:#d5b66a;transition:background .18s,color .18s}
+.tabbtn:hover{transform:translateX(2px);background:rgba(255,255,255,.045);border-color:#35545a}
+.tabbtn.active{background:linear-gradient(100deg,rgba(239,185,67,.17),rgba(139,214,107,.055));border-color:rgba(239,185,67,.32);color:#ffe2a0;box-shadow:inset 3px 0 0 var(--accent)}
+.tabbtn.active .ti{background:var(--accent);color:#201706}
+/* Controles e superfícies */
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#304b51;background:#0b191d}
+input:not([type=checkbox]):not([type=radio]):hover,select:hover,textarea:hover{border-color:#46636a}
+button{transition:filter .18s,transform .18s,border-color .18s,background .18s}
+.save-btn,.cost-btn,.price-save{box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.save-btn{background:linear-gradient(135deg,#f4c65d,#e9ad35)}
+.save-btn:hover,.cost-btn:hover,.price-save:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.admin-box,.promo-box,.cost-section,.stat-list,.sql-box,.settings-section,.analytics-card,.order-card,.group-card,.history-card,.overview-card,.stat-box{border-color:#29434a;box-shadow:var(--shadow-soft)}
+.admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{background:linear-gradient(145deg,#122328,#101e22)}
+.overview-card,.stat-box{background:linear-gradient(145deg,#14282d,#102025)}
+.overview-card strong,.stat-box .v{color:#f3c65e}
+.summary-card{background:linear-gradient(120deg,#175452,#10383a 58%,#183d35);border-color:#347c73;box-shadow:var(--shadow-card)}
+.summary-card .big{color:#ffdb83}
+.kpi{background:linear-gradient(145deg,#152a2f,#102025);border-color:#2b474e;box-shadow:var(--shadow-soft)}
+.kpi.main{background:linear-gradient(120deg,#174638,#102c27);border-color:#367653}
+.kpi.main strong{color:#a5e889}
+.kpi.pay{background:linear-gradient(145deg,#192a2d,#122024)}
+.analytics-card h3,.admin-box h3,.cost-section h3,.settings-section h3{letter-spacing:-.015em}
+.chart-track,.gl-track{background:#233b40}
+.chart-fill{background:linear-gradient(90deg,#3f9b88,#efbd50)}
+.gl-fill{background:linear-gradient(90deg,#d66b3e,#efb943)}.gl-fill.done{background:linear-gradient(90deg,#5eae62,#a3dc72)}
+.order-card{background:linear-gradient(145deg,#13272b,#102025);border-left-color:#4b9d8d}
+.stock-row,.gl-box,.deal-row,.day-card{background:#14282d;border-color:#29454b}
+.period-bar{background:rgba(8,19,22,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(89,123,122,.16)}
+.period-bar .seg{background:#122328;border-color:#2b474e}
+.period-bar .seg button.on{background:var(--accent);color:#211707}
+details.fold>summary{background:linear-gradient(100deg,#14282d,#102126);border-color:#2b474e}
+.empty-msg,.chart-empty{background:rgba(16,31,35,.72);border-color:#345159}
+/* Login com apresentação de produto */
+#loginGate{background:radial-gradient(ellipse at 50% 22%,rgba(34,104,91,.34),transparent 42%),radial-gradient(ellipse at bottom right,rgba(219,111,52,.12),transparent 36%),#081316;gap:13px}
+#loginGate:before{content:'CENTRAL DE OPERAÇÕES';color:#9ab9a8;font-size:10px;font-weight:800;letter-spacing:.24em;order:-1;margin-bottom:2px}
+#loginGate img{width:132px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
+#loginGate h1{font-size:clamp(23px,4vw,30px);letter-spacing:-.025em}
+#loginGate p{margin-bottom:8px;color:#afc4bc}
+#loginGate input{width:min(340px,100%);max-width:340px;background:#102126;border-color:#36545a}
+#loginGate button{max-width:340px;background:linear-gradient(135deg,#f4c65d,#e9ad35);box-shadow:0 8px 22px rgba(0,0,0,.24);transition:transform .18s,filter .18s}
+#loginGate button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#loginError{max-width:340px;text-align:center}
+/* Busca e histórico */
+.search-results{border-color:#36545a;background:#102126;box-shadow:0 24px 60px #000b}
+.search-result:hover{background:rgba(239,185,67,.09)}
+.activity-hero{background:linear-gradient(112deg,#174443,#11282d 66%,#302b1c);border-color:#3a6964;box-shadow:var(--shadow-soft)}
+.activity-row{background:#14272c;border-color:#29434a}
+/* Ajustes de largura e respiro */
+@media(min-width:760px){
+ #app{padding-left:230px;padding-right:30px}
+ #app>.app-header{margin-bottom:20px}
+ #app>.tabs{top:136px;bottom:20px;width:190px}
+ .panel-title{font-size:21px;margin-bottom:16px}
+ .overview-cards{gap:13px}
+ .analytics-grid{gap:14px}
+}
+@media(min-width:1200px){
+ #app{padding-left:244px;padding-right:38px}
+ #app>.tabs{width:202px}
+ .overview-cards{gap:15px}
+}
+@media(max-width:759px){
+ body{background-attachment:scroll}
+ #app{padding:10px 12px calc(88px + env(safe-area-inset-bottom,0px))}
+ .app-header{padding:10px 12px;min-height:70px}
+ .app-header img{width:46px;height:46px}
+ .tabs{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));gap:2px}
+ .tabs:before{display:none}
+ .tabbtn{min-height:50px;padding:3px 1px;gap:2px}
+ .tabbtn .ti{font-size:18px}
+ .tabbtn .ts{font-size:9px}
+ .tabbtn-more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:50px;padding:3px 1px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 9px 'Poppins',sans-serif}
+ .tabbtn-more .ti{font-size:19px;line-height:1.1}
+ .more-sheet{display:none;position:absolute;right:8px;bottom:calc(100% + 9px);width:min(260px,calc(100vw - 16px));padding:8px;flex-direction:column;gap:4px;background:#12262b;border:1px solid #36545a;border-radius:15px;box-shadow:0 16px 40px #000b}
+ .tabs.more-open .more-sheet{display:flex}
+ .more-sheet .tabbtn{flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:8px 12px;font-size:12px}
+ .more-sheet .tabbtn .ti{width:24px;font-size:18px}
+ .more-sheet .tabbtn .tl{display:inline}.more-sheet .tabbtn .ts{display:none}
+ .tabs:has(.more-sheet .active) .tabbtn-more,.tabbtn-more[aria-expanded=true]{background:rgba(239,185,67,.12);color:var(--accent)}
+ .period-bar{margin:0 -12px 8px;padding:8px 12px}
+ .overview-cards{gap:9px}
+ .admin-box,.promo-box,.cost-section,.stat-list,.settings-section,.analytics-card,.group-card,.history-card{padding:14px}
+}
+@media(max-width:380px){.tabbtn .ts{font-size:8px}.tabbtn .ti{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+</style>
+</head>
 <body>
 
 <div id="loginGate">
