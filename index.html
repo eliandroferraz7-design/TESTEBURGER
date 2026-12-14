@@ -637,7 +637,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
       <div class="hero-ctas">
         <a class="btn btn-p" href="#cardapio" data-scroll="#cardapio">🛸 Ver o cardápio</a>
         <a class="btn btn-deals" id="heroDeals" href="#deals" data-scroll="#deals" style="display:none">📡 Transmissões do dia</a>
-        <a class="btn btn-s" id="heroWhats" href="#" target="_blank" rel="noopener">📲 Pedir no WhatsApp</a>
       </div>
     </div>
 
@@ -2048,7 +2047,6 @@ grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!
 $("#dealsRow").addEventListener("click",e=>{const d=e.target.closest("[data-go]");if(d)goMenu(d.dataset.go);});
 $$("[data-go]").forEach(b=>{if(b.closest("#dealsRow"))return;b.addEventListener("click",()=>goMenu(b.dataset.go,b.dataset.tier!==undefined?Number(b.dataset.tier):undefined));});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");if(!a)return;e.preventDefault();scrollToEl($(a.dataset.scroll),0);});
-$("#heroWhats").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Quero fazer um pedido no ET Burger 🛸")}`;
 
 /* ================== EASTER EGG: tema alternativo (3 toques na logo) ================== */
 const pal={a:"#E8A93A",b:"#EDE1C8"};
