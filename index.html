@@ -540,12 +540,16 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 .price.promo .p{font-size:22px}
 .off{font:700 11.5px 'Oswald',sans-serif;font-style:normal;letter-spacing:.3px;background:var(--rust);color:var(--cream);border-radius:6px;padding:1px 6px}
 .pill{box-shadow:none;font-size:13px;padding:5px 12px}
-.fchips{display:flex;gap:8px;justify-content:center;width:100%}
-.fchip{font:700 14px 'Oswald',sans-serif;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;transition:background .15s}
-.fchip b{background:var(--rust);color:var(--cream);border-radius:999px;padding:0 7px;margin-left:4px;font:700 12px 'Oswald',sans-serif}
-.fchip.on{background:var(--ink);color:var(--cream)}
 .saved{margin-top:10px;font:600 13.5px 'Oswald',sans-serif;color:#8de8a1;text-align:center}
 .price .o,.dos{font-size:13px}.dos{color:#4a3f33}.tier-h .s{font-size:14px}
+
+/* ===== promoções do dia ===== */
+.promo-dia{grid-column:1/-1;margin-top:14px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--mustard);box-shadow:8px 8px 0 var(--rust)}
+.pd-h{background:var(--rust);color:var(--cream);text-align:center;padding:16px 12px 14px;border-bottom:3px solid var(--ink)}
+.pd-h h3{font:400 clamp(26px,5vw,44px)/1.15 'Alfa Slab One',cursive;text-shadow:3px 3px 0 var(--ink);margin:0}
+.pd-h p{font:600 15px 'Oswald',sans-serif;letter-spacing:.5px;margin:6px 0 0}
+.pd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:18px 14px 22px}
+.pd-list>.card{flex:0 1 370px;min-width:min(100%,280px)}
 
 /* ===== abas do cardápio ===== */
 .tabs{position:relative;gap:6px;padding:8px 10px}
@@ -1860,7 +1864,7 @@ function renderPromo(){
 setInterval(()=>{if(DEALS.length)tickPromo();},1000);
 document.addEventListener("click",e=>{
   const s=e.target.closest("#pseal"),b=e.target.closest("#pbar");if(!s&&!b)return;
-  const d=s?DEALS[0]:DEALS[dealIdx];if(d){if(d.go==="classica")filt="promo";goMenu(d.go);}
+  const d=s?DEALS[0]:DEALS[dealIdx];if(d){goMenu(d.go);if(d.go==="classica")setTimeout(()=>scrollToEl($("#promoDia"),-130),900);}
 });
 document.addEventListener("keydown",e=>{
   if(e.key!=="Enter"&&e.key!==" ")return;
@@ -1869,7 +1873,7 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ================== RENDER: CARDÁPIO ================== */
-let tab="classica",batchT=[],filt="all";
+let tab="classica",batchT=[];
 const mostOrdered=()=>featured&&featured!=="auto"?[featured]:["roswell","area51"];
 function priceHtml(ep,item){return ep.pct?`<div class="price promo"><span class="o"><s>${fmt(ep.old)}</s><i class="off">-${ep.pct}%</i></span><span class="p">${fmt(ep.price)}</span></div>`:`<div class="price"><span class="p">${fmt(item.price)}</span></div>`;}
 function burgerCard(it,n,tier){
@@ -1928,16 +1932,14 @@ function renderMenu(quiet){
   if(!counts[tab]){const nx=Object.keys(counts).find(k=>counts[k]);if(nx){tab=nx;$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));}}
   let html="",pl="";
   if(tab==="classica"){
-    const promo=burgers.filter(i=>burgerPct(i.id)>0);
-    if(!promo.length)filt="all";
-    const list=filt==="promo"?promo:burgers;
-    pl=promo.length?`<div class="fchips"><button type="button" class="fchip${filt==="all"?" on":""}" data-f="all">Todos</button><button type="button" class="fchip${filt==="promo"?" on":""}" data-f="promo">Promoções <b>${promo.length}</b></button></div>`:"";
-    let last=-1,n=0;
-    [...list].sort((a,b)=>tierOf(a)-tierOf(b)||(burgerPct(b.id)>0)-(burgerPct(a.id)>0)).forEach(it=>{
+    let last=-1,n=0,dia="",resto="";
+    [...burgers].sort((a,b)=>tierOf(a)-tierOf(b)||(burgerPct(b.id)>0)-(burgerPct(a.id)>0)).forEach(it=>{
       const t=tierOf(it);n++;
-      if(t!==last){last=t;html+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
-      html+=burgerCard(it,n,t);
+      if(burgerPct(it.id)>0){dia+=burgerCard(it,n,t);return;}
+      if(t!==last){last=t;resto+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
+      resto+=burgerCard(it,n,t);
     });
+    html=(dia?`<section class="promo-dia" id="promoDia" aria-labelledby="promoDiaT"><div class="pd-h"><h3 id="promoDiaT">🔥 Promoções do Dia</h3><p>Preço especial por tempo limitado. Aproveite!</p></div><div class="pd-list">${dia}</div></section>`:"")+resto;
   }else if(tab==="combos"){
     const feat=combos.filter(k=>{const q=comboPrice(k);return q.featured&&q.pct>0;});
     pl="";
@@ -2009,7 +2011,7 @@ async function refresh(){
 /* ================== INTERAÇÕES DO CARDÁPIO ================== */
 function setTab(t){tab=t;renderMenu();}
 function goMenu(t,tier){
-  if(t){if(tier!==undefined)filt="all";setTab(t);}
+  if(t){setTab(t);}
   const el=$("#cardapio");
   scrollToEl(el,0);
   if(tier!==undefined){setTimeout(()=>{const h=$(`.tier-h[data-tier="${tier}"]`);if(h)scrollToEl(h,-130);},900);}
@@ -2030,7 +2032,6 @@ $("#tabs").addEventListener("click",e=>{
     }
   });
 });
-$("#menuPills").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;renderMenu();});
 const grid=$("#menuGrid");
 grid.addEventListener("click",e=>{
   const cu=e.target.closest("[data-custom]");if(cu){openCustom(cu.dataset.custom);return;}
