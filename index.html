@@ -560,6 +560,21 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 .tab.on small{background:var(--ink);color:var(--mustard)}
 .tab.hot::after{content:"";position:absolute;top:3px;right:5px;width:9px;height:9px;border-radius:50%;background:#e23a1c;border:2px solid var(--paper)}
 @media (max-width:480px){.tab{padding:8px 13px;font-size:14px}}
+
+/* ===== título de categoria + cards com imagem no topo ===== */
+.cat-h{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:18px 0 10px;padding-bottom:10px;border-bottom:2px dashed rgba(26,20,16,.3)}
+.cat-t{font:400 clamp(24px,3.4vw,34px)/1.1 'Alfa Slab One',cursive}
+.cat-s{font:500 15px 'Oswald',sans-serif;letter-spacing:.3px;color:var(--teal)}
+.tabs-wrap{transition:top .5s var(--ease),box-shadow .25s}
+.tabs-wrap.stuck{box-shadow:0 6px 14px rgba(26,20,16,.14)}
+@media (min-width:761px){
+  .grid.vgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card:not(.combo){flex-direction:column;gap:0;padding:0}
+  .card.t1,.card.t2{border-left-width:2px}
+  .card:not(.combo) .card-art{flex:none;justify-content:center;padding:22px 0 14px;background:color-mix(in srgb,var(--mustard) 38%,var(--paper));border-bottom:2px solid var(--ink)}
+  .card:not(.combo) .card-art svg{width:min(150px,55%)}
+  .card:not(.combo) .card-body{padding:14px 16px 16px}
+}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -736,6 +751,7 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
         <button class="tab" type="button" data-tab="drinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-1.5 16h-9z"/><path d="M12 5l2-3.5"/><path d="M7 10h10"/></svg><span>Bebidas</span><small id="nC4"></small></button>
       </div>
     </div>
+    <div class="cat-h" id="catHead"></div>
     <div class="pills" id="menuPills"></div>
     <div class="grid" id="menuGrid"></div>
   </div>
@@ -1902,6 +1918,7 @@ function comboCard(k){
     <p>${esc(comboDesc(k))}</p>${comboNote(k)}${sels}
     <div class="card-foot"><span></span><button class="add" type="button" data-combo-add="${k}">+ Adicionar combo</button></div></article>`;
 }
+const CATS={classica:["Burgers","Clássico, duplo ou triplo: escolha quantas camadas de blend"],combos:["Combos","Monte do seu jeito: lanche, batata e refri"],fritas:["Fritas","Porções crocantes, do individual ao tamanho para a galera"],drinks:["Bebidas","Para acompanhar o seu pedido"]};
 function renderMenu(quiet){
   const grid=$("#menuGrid"),pills=$("#menuPills");
   const burgers=menu.classica.filter(i=>!isSoldOut(i.id)),fries=menu.fritas.filter(i=>!isSoldOut(i.id)),ds=drinks.filter(i=>!isSoldOut(i.id)),combos=activeCombos();
@@ -1931,6 +1948,8 @@ function renderMenu(quiet){
   const gifts=giftPromos.filter(giftLive);
   pills.innerHTML=pl+(tab==="classica"?bundlePromos.filter(bundleLive).map(b=>`<span class="pill">🛍️ ${esc(bundleText(b))}</span>`).join("")+gifts.map(g=>`<span class="pill">🎁 ${esc(giftText(g))}</span>`).join(""):"");
   grid.innerHTML=html||`<div class="empty">Nenhum item disponível no momento.</div>`;
+  grid.classList.toggle("vgrid",tab!=="combos");
+  {const c=CATS[tab];$("#catHead").innerHTML=c?`<span class="cat-t">${esc(c[0])}</span><span class="cat-s">${esc(c[1])}</span>`:"";}
   batchT.forEach(t=>t.kill());batchT=[];
   if(A&&!quiet){
     const cards=$$("#menuGrid .card,#menuGrid .tier-h");
@@ -2002,7 +2021,7 @@ $("#tabs").addEventListener("click",e=>{
   /* aba com menos itens encurta a página e o navegador joga a tela pro rodapé: reposiciona nas abas */
   if(lenis&&lenis.resize)try{lenis.resize();}catch(_){}
   requestAnimationFrame(()=>{
-    const w=$(".tabs-wrap"),pl=$("#menuPills");if(!w||!pl)return;
+    const w=$(".tabs-wrap"),pl=$("#catHead");if(!w||!pl)return;
     const th=w.offsetHeight+12,top=pl.getBoundingClientRect().top;
     /* as abas são fixas no topo: se o começo da lista ficou fora da tela, leva até ele */
     if(top<th-6||top>innerHeight*.6){
@@ -2076,7 +2095,7 @@ function drawStars(d,t){
 
 /* ================== LOOP (scroll, nav, HUD, cursor, marquee) ================== */
 let lastY=scrollY,vel=0,menuTop=1e9,visitTop=1e9,railH=0,curX=-100,curY=-100,tcx=-100,tcy=-100;
-const navEl=$("#nav"),rk=$("#rk"),hudKm=$("#hudKm"),curEl=$("#cur"),mqs=$$("[data-mq]");
+const navEl=$("#nav"),rk=$("#rk"),hudKm=$("#hudKm"),curEl=$("#cur"),mqs=$$("[data-mq]"),twEl=$(".tabs-wrap");
 function measure(){
   menuTop=$("#cardapio").getBoundingClientRect().top+scrollY;visitTop=$("#visit").getBoundingClientRect().top+scrollY;
   railH=$(".rail").clientHeight;
@@ -2085,6 +2104,7 @@ function loop(t){
   const y=scrollY,d=y-lastY;lastY=y;vel+=(d-vel)*.12;
   if(!RM&&!(y>menuTop&&y<visitTop-innerHeight))drawStars(d,t);
   navEl.classList.toggle("solid",y>40);
+  if(twEl)twEl.classList.toggle("stuck",y>menuTop&&twEl.getBoundingClientRect().top<100);
   if(y>240&&d>2&&!drawerOpen)navEl.classList.add("hide");else if(d<-2||y<240)navEl.classList.remove("hide");
   document.body.classList.toggle("navhid",navEl.classList.contains("hide"));
   const max=document.documentElement.scrollHeight-innerHeight,p=max>0?clamp(y/max,0,1):0;
