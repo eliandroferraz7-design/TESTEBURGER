@@ -703,6 +703,10 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   </div>
 </section>
 
+<section class="deals" id="deals" style="display:none">
+  <div class="sec-h rv"><span class="kick">// sinal interceptado</span><h2>Transmissões do dia</h2></div>
+  <div class="deals-row" id="dealsRow"></div>
+</section>
 
 <div class="horizon" aria-hidden="true"></div>
 
@@ -1926,8 +1930,22 @@ function renderTierFrom(){
     const el=$(`[data-from="${t}"]`);if(el)el.textContent=list.length?fmt(Math.min(...list.map(i=>effectivePrice(i).price))):"em breve";
   });
 }
+function renderDeals(){
+  const cards=[],t=todaySched();
+  if(vis.combo)t.combos.filter(k=>COMBOS[k]&&comboActive(k)&&comboPromoFor(k)>0).forEach(k=>{const p=comboPrice(k);cards.push({kick:"🔥 COMBO DO DIA",title:COMBOS[k].label,desc:comboDesc(k),old:p.subtotal,now:p.discounted,pct:p.pct,go:"combos"});});
+  if(vis.promos)promoBurgers().forEach(it=>{const ep=effectivePrice(it);cards.push({kick:"🍔 PROMOÇÃO DO DIA",title:it.name,desc:it.desc,old:ep.old,now:ep.price,pct:ep.pct,go:"classica"});});
+  bundlePromos.filter(bundleLive).forEach(b=>cards.push({kick:"🛍️ LEVE MAIS, PAGUE MENOS",title:b.name||bundleText(b),desc:bundleText(b),now:b.mode==="price"?Number(b.value):0,go:"classica"}));
+  giftPromos.filter(giftLive).forEach(g=>cards.push({kick:"🎁 LEVE E GANHE",title:g.name||"Brinde da casa",desc:giftText(g),go:"classica"}));
+  if(vis.best){
+    const av=allBurgers().filter(i=>!isSoldOut(i.id)),best=(featured!=="auto"&&av.find(i=>i.id===featured))||av.find(i=>i.id==="roswell")||av[0];
+    if(best){const ep=effectivePrice(best);cards.push({kick:"⭐ O MAIS PEDIDO",title:best.name,desc:best.desc,old:ep.pct?ep.old:0,now:ep.price,pct:ep.pct,go:"classica"});}
+  }
+  const sec=$("#deals");
+  $("#dealsRow").innerHTML=cards.map((c,i)=>`<article class="deal" data-tone="${i%6}" data-go="${c.go}"><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}</div>${c.now?"":""}<span class="go">Ver no cardápio →</span></article>`).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
+  sec.style.display=cards.length?"":"none";
+}
 function renderAll(quiet){
-  try{renderMenu(quiet);renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
+  try{renderMenu(quiet);renderDeals();renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
   catch(e){console.error("Erro ao renderizar",e);}
 }
 let stT;function refreshST(){if(!A)return;clearTimeout(stT);stT=setTimeout(()=>ScrollTrigger.refresh(),150);}
@@ -1986,6 +2004,7 @@ grid.addEventListener("pointermove",e=>{
   c.style.setProperty("--gx",(x+.5)*100+"%");c.style.setProperty("--gy",(y+.5)*100+"%");
 });
 grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.classList.add("ret");c.style.transform="";setTimeout(()=>c.classList.remove("ret"),500);}});
+$("#dealsRow").addEventListener("click",e=>{const d=e.target.closest("[data-go]");if(d)goMenu(d.dataset.go);});
 $$("[data-go]").forEach(b=>{if(b.closest("#dealsRow"))return;b.addEventListener("click",()=>goMenu(b.dataset.go,b.dataset.tier!==undefined?Number(b.dataset.tier):undefined));});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");if(!a)return;e.preventDefault();scrollToEl($(a.dataset.scroll),0);});
 $("#heroWhats").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Quero fazer um pedido no ET Burger 🛸")}`;
