@@ -543,13 +543,32 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 .saved{margin-top:10px;font:600 13.5px 'Oswald',sans-serif;color:#8de8a1;text-align:center}
 .price .o,.dos{font-size:13px}.dos{color:#4a3f33}.tier-h .s{font-size:14px}
 
-/* ===== promoções do dia ===== */
-.promo-dia{grid-column:1/-1;margin-top:14px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--mustard);box-shadow:8px 8px 0 var(--rust)}
-.pd-h{background:var(--rust);color:var(--cream);text-align:center;padding:16px 12px 14px;border-bottom:3px solid var(--ink)}
-.pd-h h3{font:400 clamp(26px,5vw,44px)/1.15 'Alfa Slab One',cursive;text-shadow:3px 3px 0 var(--ink);margin:0}
-.pd-h p{font:600 15px 'Oswald',sans-serif;letter-spacing:.5px;margin:6px 0 0}
-.pd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:18px 14px 22px}
-.pd-list>.card{flex:0 1 370px;min-width:min(100%,280px)}
+/* ===== promoções do dia (card neon) ===== */
+.promo-dia{grid-column:1/-1;margin-top:14px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#14101f;color:#ede1c8;text-align:center}
+.pd-h{padding:20px 12px 0}
+.pd-h h3{font:400 clamp(26px,6vw,44px)/1.15 'Alfa Slab One',cursive;text-shadow:3px 3px 0 var(--rust);margin:0}
+.pd-h p{font:600 15px 'Oswald',sans-serif;margin:6px 0 0;opacity:.85}
+.pd-cd{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:99px;border:2px solid #ffd36b;color:#ffd36b;font:700 15px 'Oswald',sans-serif}
+.pd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:20px 16px 28px}
+.pd-list>.card{flex:0 1 370px;min-width:min(100%,280px);text-align:left;--b1:#1B4D4D;--b2:#0f2e30;--ac:#E8A93A}
+.pd-list>.card:nth-child(4n+2){--b1:#4b2a7a;--b2:#24124a;--ac:#b9ff4b}
+.pd-list>.card:nth-child(4n+3){--b1:#C1440E;--b2:#6f2407;--ac:#ffd36b}
+.pd-list>.card:nth-child(4n){--b1:#8a1f5c;--b2:#47102f;--ac:#5ef0ff}
+.promo-dia .card,body.alt .promo-dia .card{background:linear-gradient(160deg,var(--b1),var(--b2));color:#ede1c8;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ac)}
+.promo-dia .card::after{content:"";position:absolute;left:0;right:0;top:-35%;height:35%;background:linear-gradient(transparent,rgba(255,255,255,.16),transparent);animation:pdScan 4s linear infinite;pointer-events:none}
+.pd-list>.card{flex-direction:column;gap:0}.promo-dia .card-art{width:100%;flex:none;height:auto;padding:10px 0;display:flex;justify-content:center}.promo-dia .price .o{flex-wrap:wrap}
+.promo-dia .card-art{background:transparent;border-color:rgba(237,225,200,.25)}
+.promo-dia .card-art svg{width:130px;animation:pdFloat 3s ease-in-out infinite}
+.promo-dia .dos,.promo-dia .dos b,.promo-dia .tg2{color:var(--ac)}
+.promo-dia .card h3{font:400 28px/1.15 'Alfa Slab One',cursive;color:#ede1c8;text-shadow:3px 3px 0 var(--ink)}
+.promo-dia .card p,.promo-dia .price .o{color:#ede1c8}
+.promo-dia .price.promo .p{font:400 34px 'Alfa Slab One',cursive;color:var(--ac)}
+.promo-dia .off{background:var(--ac);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:13px;animation:pdPulse 1.6s infinite}
+.promo-dia .add{background:var(--ac);color:var(--ink);border-color:var(--ink)}
+@keyframes pdScan{to{top:110%}}
+@keyframes pdFloat{50%{transform:translateY(-8px)}}
+@keyframes pdPulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.promo-dia *,.promo-dia .card::after{animation:none!important}}
 
 /* ===== abas do cardápio ===== */
 .tabs{position:relative;gap:6px;padding:8px 10px}
@@ -1923,6 +1942,9 @@ function comboCard(k){
     <div class="card-foot"><span></span><button class="add" type="button" data-combo-add="${k}">+ Adicionar combo</button></div></article>`;
 }
 const CATS={classica:["Burgers","Clássico, duplo ou triplo: escolha quantas camadas de blend"],combos:["Combos","Monte do seu jeito: lanche, batata e refri"],fritas:["Fritas","Porções crocantes, do individual ao tamanho para a galera"],drinks:["Bebidas","Para acompanhar o seu pedido"]};
+let pdEnd=0;
+function pdLeft(){const r=Math.max(0,Math.floor((pdEnd-Date.now())/1000));return r>86400?"⏱ Por mais "+Math.ceil(r/86400)+" dias":"⏱ Termina em "+[r/3600,r%3600/60,r%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");}
+setInterval(()=>{const e=document.getElementById("pdCd");if(e&&pdEnd)e.textContent=pdLeft();},1000);
 function renderMenu(quiet){
   const grid=$("#menuGrid"),pills=$("#menuPills");
   const burgers=menu.classica.filter(i=>!isSoldOut(i.id)),fries=menu.fritas.filter(i=>!isSoldOut(i.id)),ds=drinks.filter(i=>!isSoldOut(i.id)),combos=activeCombos();
@@ -1935,11 +1957,13 @@ function renderMenu(quiet){
     let last=-1,n=0,dia="",resto="";
     [...burgers].sort((a,b)=>tierOf(a)-tierOf(b)||(burgerPct(b.id)>0)-(burgerPct(a.id)>0)).forEach(it=>{
       const t=tierOf(it);n++;
-      if(burgerPct(it.id)>0){dia+=burgerCard(it,n,t);return;}
+      if(burgerPct(it.id)>0){const ep=effectivePrice(it);dia+=burgerCard(it,n,t).replace(`-${ep.pct}%</i>`,`-${ep.pct}% · economize ${fmt(ep.old-ep.price)}</i>`);return;}
       if(t!==last){last=t;resto+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
       resto+=burgerCard(it,n,t);
     });
-    html=(dia?`<section class="promo-dia" id="promoDia" aria-labelledby="promoDiaT"><div class="pd-h"><h3 id="promoDiaT">🔥 Promoções do Dia</h3><p>Preço especial por tempo limitado. Aproveite!</p></div><div class="pd-list">${dia}</div></section>`:"")+resto;
+    const fins=burgers.filter(i=>burgerPct(i.id)>0).map(i=>{const c=liveCampaign("burger",i.id);return c&&c.endAt?new Date(c.endAt).getTime():0;});
+    pdEnd=fins.length&&fins.every(Boolean)?Math.min(...fins):0;
+    html=(dia?`<section class="promo-dia" id="promoDia" aria-labelledby="promoDiaT"><div class="pd-h"><h3 id="promoDiaT">🔥 Promoções do Dia</h3><p>Preço especial por tempo limitado. Aproveite!</p>${pdEnd?`<span class="pd-cd" id="pdCd">${pdLeft()}</span>`:""}</div><div class="pd-list">${dia}</div></section>`:"")+resto;
   }else if(tab==="combos"){
     const feat=combos.filter(k=>{const q=comboPrice(k);return q.featured&&q.pct>0;});
     pl="";
