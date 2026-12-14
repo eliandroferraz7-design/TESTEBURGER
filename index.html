@@ -546,6 +546,20 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 .fchip.on{background:var(--ink);color:var(--cream)}
 .saved{margin-top:10px;font:600 13.5px 'Oswald',sans-serif;color:#8de8a1;text-align:center}
 .price .o,.dos{font-size:13px}.dos{color:#4a3f33}.tier-h .s{font-size:14px}
+
+/* ===== abas do cardápio ===== */
+.tabs{position:relative;gap:6px;padding:8px 10px}
+.tab-ind{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--mustard);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transition:transform .38s var(--ease),width .38s var(--ease),height .38s var(--ease);pointer-events:none;z-index:0;opacity:0}
+.tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:0;border-radius:999px;font-size:15px;transition:color .2s}
+.tab.on:hover{color:var(--ink)}
+.tab:first-child,.tab:last-child{margin:0}
+.tab:first-of-type{margin-left:auto}.tab:last-of-type{margin-right:auto}
+.tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab small{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin:0;border-radius:999px;background:var(--rust);color:var(--cream);font:700 11px 'Oswald',sans-serif;opacity:1;transition:background .25s,color .25s}
+.tab small:empty{display:none}
+.tab.on small{background:var(--ink);color:var(--mustard)}
+.tab.hot::after{content:"";position:absolute;top:3px;right:5px;width:9px;height:9px;border-radius:50%;background:#e23a1c;border:2px solid var(--paper)}
+@media (max-width:480px){.tab{padding:8px 13px;font-size:14px}}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -715,11 +729,11 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
     <div class="menu-eye rv">ESCOLHA SUA MISSÃO</div>
     <h2 class="menu-title rv">Cardápio</h2>
     <div class="tabs-wrap">
-      <div class="tabs" id="tabs">
-        <button class="tab on" type="button" data-tab="classica">Burgers<small id="nC1"></small></button>
-        <button class="tab" type="button" data-tab="combos">Combos<small id="nC2"></small></button>
-        <button class="tab" type="button" data-tab="fritas">Fritas<small id="nC3"></small></button>
-        <button class="tab" type="button" data-tab="drinks">Bebidas<small id="nC4"></small></button>
+      <div class="tabs" id="tabs"><span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+        <button class="tab on" type="button" data-tab="classica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M4.5 17.5h15l-.9 1.8a2 2 0 0 1-1.8 1.2H7.2a2 2 0 0 1-1.8-1.2z"/></svg><span>Burgers</span><small id="nC1"></small></button>
+        <button class="tab" type="button" data-tab="combos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Combos</span><small id="nC2"></small></button>
+        <button class="tab" type="button" data-tab="fritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9 7.5 4M10.5 9V3M14 9V3.5M17.5 9l-1-5"/><path d="M5 9h14l-2 12H7z"/></svg><span>Fritas</span><small id="nC3"></small></button>
+        <button class="tab" type="button" data-tab="drinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-1.5 16h-9z"/><path d="M12 5l2-3.5"/><path d="M7 10h10"/></svg><span>Bebidas</span><small id="nC4"></small></button>
       </div>
     </div>
     <div class="pills" id="menuPills"></div>
@@ -1892,7 +1906,8 @@ function renderMenu(quiet){
   const grid=$("#menuGrid"),pills=$("#menuPills");
   const burgers=menu.classica.filter(i=>!isSoldOut(i.id)),fries=menu.fritas.filter(i=>!isSoldOut(i.id)),ds=drinks.filter(i=>!isSoldOut(i.id)),combos=activeCombos();
   const counts={classica:burgers.length,combos:combos.length,fritas:fries.length,drinks:ds.length};
-  $$(".tab").forEach(b=>{const n=counts[b.dataset.tab];b.style.display=n?"":"none";b.querySelector("small").textContent=n?n:"";b.classList.toggle("on",b.dataset.tab===tab);});
+  const hot={classica:burgers.some(i=>burgerPct(i.id)>0),combos:combos.some(k=>{const q=comboPrice(k);return q.featured&&q.pct>0;})};
+  $$(".tab").forEach(b=>{const n=counts[b.dataset.tab];b.style.display=n?"":"none";b.querySelector("small").textContent=n?n:"";b.classList.toggle("on",b.dataset.tab===tab);b.classList.toggle("hot",!!hot[b.dataset.tab]);});
   if(!counts[tab]){const nx=Object.keys(counts).find(k=>counts[k]);if(nx){tab=nx;$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));}}
   let html="",pl="";
   if(tab==="classica"){
@@ -1923,6 +1938,17 @@ function renderMenu(quiet){
     batchT=ScrollTrigger.batch(cards,{start:"top 94%",once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.7,stagger:.07,ease:"power3.out",overwrite:true,clearProps:"transform"})});
   }
   refreshST();
+  requestAnimationFrame(moveInd);
+}
+let indInit=false;
+function moveInd(){
+  const t=$(".tab.on"),ind=$("#tabInd"),w=$("#tabs");
+  if(!t||!ind||!t.offsetParent)return;
+  if(!indInit){ind.style.transition="none";}
+  ind.style.width=t.offsetWidth+"px";ind.style.height=t.offsetHeight+"px";
+  ind.style.transform="translate("+t.offsetLeft+"px,"+t.offsetTop+"px)";ind.style.opacity="1";
+  if(!indInit){void ind.offsetWidth;ind.style.transition="";indInit=true;}
+  if(w.scrollWidth>w.clientWidth)w.scrollTo({left:t.offsetLeft-(w.clientWidth-t.offsetWidth)/2,behavior:RM?"auto":"smooth"});
 }
 function renderTierFrom(){
   [0,1,2].forEach(t=>{
@@ -2170,7 +2196,7 @@ function finishLoader(){
 (async function init(){
   injectArt();
   if(A){document.documentElement.classList.add("anim");gsap.registerPlugin(ScrollTrigger);}
-  setupAlt();sizeStars();addEventListener("resize",()=>{sizeStars();measure();});
+  setupAlt();sizeStars();addEventListener("resize",()=>{sizeStars();measure();moveInd();});document.fonts&&document.fonts.ready.then(()=>moveInd());
   let n=0;const num=$("#ldNum"),barEl=$("#ldBar");
   const tick=setInterval(()=>{n=Math.min(92,n+Math.random()*9);num.textContent=Math.round(n);barEl.style.width=n+"%";},90);
   const ready=Promise.race([loadRemote(),sleep(2800)]);
