@@ -530,37 +530,22 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 @media (max-width:480px){.pr-seal{width:46px;height:46px;font-size:16px;top:6px;left:6px}.pr-seal.in{width:42px;height:42px;font-size:15px}.price.promo .p{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.pseal.on{animation:none;transform:rotate(-12deg)}.ps-ring,.pbar::after,.card.promo{animation:none}.pbar-in{transition:none}}
 
-/* ===== promoções v2 ===== */
-.sec-sub{font:500 clamp(14px,1.8vw,18px)/1.5 'Oswald',sans-serif;color:var(--cream-2);margin-top:10px;max-width:640px}
-.deal[data-tone="1"]{--b1:#C1440E;--b2:#6f2407;--ac:#ffd36b}
-.deal[data-tone="2"]{--b1:#16384a;--b2:#0a1f2c;--ac:#E8A93A}
-.deal .dl-pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
-.deal .dl-old{font:500 15px 'Oswald',sans-serif;text-decoration:line-through;opacity:.78}
-.deal .dl-now{font:400 clamp(34px,5vw,46px)/1 'Alfa Slab One',cursive;color:var(--ac);text-shadow:3px 3px 0 var(--ink)}
-.deal .dl-sv{font:700 14px 'Oswald',sans-serif;color:var(--ac);margin-top:6px}
-.deal .dl-big{font:400 clamp(26px,3.8vw,34px)/1.1 'Alfa Slab One',cursive;color:var(--ac);text-shadow:3px 3px 0 var(--ink);margin:4px 0 6px}
-.deal .dl-v{display:inline-block;margin-top:12px;font:600 12.5px 'Oswald',sans-serif;letter-spacing:.5px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:3px 10px;font-variant-numeric:tabular-nums}
-.deal .dl-act{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
-.deal .dl-act .go{margin-top:0}
-.deal .dl-add{font:700 14px 'Oswald',sans-serif;background:var(--ac);color:var(--ink);border:2px solid var(--ink);border-radius:24px;padding:9px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.deal .dl-add:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.card.promo{outline:2px solid rgba(232,169,58,0);outline-offset:3px}
-@keyframes cGlow{50%{outline-color:rgba(232,169,58,.85)}}
-@keyframes hlPulse{0%,65%{outline-color:var(--mustard)}100%{outline-color:rgba(232,169,58,0)}}
-.card.hl{outline:3px solid var(--mustard);outline-offset:4px;animation:hlPulse 2.6s ease-out}
-@media (prefers-reduced-motion:reduce){.card.promo{outline-color:rgba(232,169,58,.7)}}
-.card .price.promo .o{font-size:14px}
-.fchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
-.fchip{font:700 14px 'Oswald',sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:7px 15px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:background .15s}
-.fchip b{background:var(--rust);color:var(--cream);border-radius:999px;padding:0 8px;margin-left:4px;font:400 14px 'Bangers',cursive}
-.fchip.on{background:var(--mustard)}
-@media (max-width:760px){.fchips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 8px;scrollbar-width:none}.fchip{flex:none}}
-.pbar-n{flex:none;font-size:11px;background:var(--ink);color:var(--mustard);border-radius:10px;padding:0 7px;line-height:18px}
-.saved{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(141,232,161,.12);border:2px solid #8de8a1;color:#d6ffe0;font:700 14px 'Oswald',sans-serif;text-align:center}
-.mnav{display:none}
-@media (max-width:760px){.mnav{display:flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:240;gap:8px;padding:6px;background:rgba(10,20,32,.92);border:2px solid var(--mustard);border-radius:40px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.mnav a{text-decoration:none;font:700 14px 'Oswald',sans-serif;color:var(--ink);background:var(--mustard);border-radius:30px;padding:10px 18px;white-space:nowrap}body.hascart .mnav{display:none}}
-/* legibilidade */
-.price .o{color:#6b6155}.dos{font-size:12.5px;color:#4a3f33}.tier-h .k{font-size:12.5px}.tier-h .s{font-size:14px}.l-m,.hero-copy .l-m{font-size:13px}
+/* ===== promoções discretas ===== */
+.pbar{box-shadow:none}.pbar::after{display:none}
+.pbar-more{opacity:.7;text-transform:none;font-weight:600;margin-left:8px}
+@media (max-width:760px){.pbar-more{display:none}}
+.card.promo{animation:none}
+.price .o{text-decoration:none;display:flex;align-items:center;gap:6px;color:#6b6155}
+.price .o s{text-decoration:line-through}
+.price.promo .p{font-size:22px}
+.off{font:700 11.5px 'Oswald',sans-serif;font-style:normal;letter-spacing:.3px;background:var(--rust);color:var(--cream);border-radius:6px;padding:1px 6px}
+.pill{box-shadow:none;font-size:13px;padding:5px 12px}
+.fchips{display:flex;gap:8px;justify-content:center;width:100%}
+.fchip{font:700 14px 'Oswald',sans-serif;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;transition:background .15s}
+.fchip b{background:var(--rust);color:var(--cream);border-radius:999px;padding:0 7px;margin-left:4px;font:700 12px 'Oswald',sans-serif}
+.fchip.on{background:var(--ink);color:var(--cream)}
+.saved{margin-top:10px;font:600 13.5px 'Oswald',sans-serif;color:#8de8a1;text-align:center}
+.price .o,.dos{font-size:13px}.dos{color:#4a3f33}.tier-h .s{font-size:14px}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -584,7 +569,7 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 <div class="alt-fx" id="altFx" aria-hidden="true"></div>
 
 <div class="pbar" id="pbar" role="button" tabindex="0" aria-live="polite" aria-label="Promoção ativa">
-  <div class="pbar-in" id="pbarIn"><span class="pbar-i" id="pbarI"></span><span class="pbar-n" id="pbarN" style="display:none"></span><span class="pbar-t" id="pbarT"></span><span class="pbar-cd" id="pbarCd" style="display:none"></span><span class="pbar-go">VER →</span></div>
+  <div class="pbar-in" id="pbarIn"><span class="pbar-i" id="pbarI"></span><span class="pbar-t" id="pbarT"></span><span class="pbar-cd" id="pbarCd" style="display:none"></span><span class="pbar-go">VER →</span></div>
 </div>
 
 <header class="nav" id="nav">
@@ -608,7 +593,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
     <div class="planet"></div>
 
     <div class="hero-copy">
-      <div class="pseal" id="pseal" role="button" tabindex="0"></div>
       <img class="hero-logo" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
       <h1 class="hero-title">
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
@@ -645,11 +629,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 
     <div class="scroll-hint">ROLE PARA DECOLAR</div>
   </div>
-</section>
-
-<section class="deals" id="deals" style="display:none">
-  <div class="sec-h rv"><span class="kick">// ofertas da nave</span><h2>Promoções de hoje</h2><p class="sec-sub">O desconto já vem aplicado. Toque em adicionar e pronto.</p></div>
-  <div class="deals-row" id="dealsRow"></div>
 </section>
 
 <div class="mq-wrap" data-mq>
@@ -765,8 +744,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   <p data-hrs="f">📲 (93) 99184-8394 &bull; ⏰ Todos os dias, das 19h30 às 00h</p>
   <div class="fine">EST. 2026 &bull; SABOR DE OUTRO MUNDO</div>
 </footer>
-
-<nav class="mnav" id="mnav" aria-label="Atalhos"><a href="#deals" data-scroll="#deals" id="mnDeals" style="display:none">🔥 Promoções</a><a href="#cardapio" data-scroll="#cardapio">🍔 Cardápio</a></nav>
 
 <div class="cartbar" id="cartbar">
   <div class="cb-info" id="cbInfo"><div class="c" id="cbCount">0 itens na nave</div><div class="t" id="cbTotal">R$ 0,00</div></div>
@@ -1495,7 +1472,7 @@ const bar=$("#cartbar");
 let prevQty=0;
 function updateCartUI(){
   const q=cartQty();
-  bar.classList.toggle("show",q>0);document.body.classList.toggle("hascart",q>0);
+  bar.classList.toggle("show",q>0);
   $("#cbCount").textContent=q+(q===1?" item na nave":" itens na nave");
   $("#cbTotal").textContent=fmt(subtotal());
   $("#navCartN").textContent=q;
@@ -1535,7 +1512,7 @@ function updateDrawer(){
     else setCpMsg("⚠️ "+(t.note||"Cupom aguardando itens no pedido."),"bad");
   }
   $("#dTotal").textContent=fmt(t.total);
-  {const sv=Math.round((Math.max(0,fullSubtotal()-t.sub)+t.bundle+t.discount)*100)/100,se=$("#dSave");if(se){se.style.display=sv>0.004?"":"none";se.textContent="🎉 Você economizou "+fmt(sv)+" neste pedido";}}
+  {const sv=Math.round((Math.max(0,fullSubtotal()-t.sub)+t.bundle+t.discount)*100)/100,se=$("#dSave");if(se){se.style.display=sv>0.004?"":"none";se.textContent="Você economizou "+fmt(sv)+" neste pedido";}}
   pixRefresh();
 }
 $("#dBody").addEventListener("click",e=>{
@@ -1753,7 +1730,7 @@ function updateStatus(){
       cnt.style.display=known?"":"none";cnt.textContent=known?"FECHA EM "+hms(secs):"";
       msg.style.display="none";
     }
-    const ph=promoLineHtml();if(ph!==lastPromo){lastPromo=ph;prm.innerHTML=ph;}
+    const ph="";if(ph!==lastPromo){lastPromo=ph;prm.innerHTML=ph;}
     prm.style.display=ph?"block":"none";
     $("#heroCta").textContent="Fazer meu pedido →";
   }else{
@@ -1808,7 +1785,7 @@ function liveDeals(){
 let DEALS=[],dealIdx=0,dealTimer=null,dealKey="";
 function paintBar(){
   const d=DEALS[dealIdx]||DEALS[(dealIdx=0)];if(!d)return;
-  $("#pbarI").textContent=d.icon;$("#pbarT").innerHTML=d.html;{const nn=$("#pbarN");nn.style.display=DEALS.length>1?"":"none";nn.textContent=(dealIdx+1)+"/"+DEALS.length;}
+  $("#pbarI").textContent=d.icon;$("#pbarT").innerHTML=d.html+(DEALS.length>1?`<span class="pbar-more">+${DEALS.length-1} no cardápio</span>`:"");
   tickPromo();
 }
 function tickPromo(){
@@ -1843,14 +1820,13 @@ function renderPromo(){
   dealKey=key;dealIdx=0;clearInterval(dealTimer);dealTimer=null;
   const on=DEALS.length>0;
   bar.classList.toggle("on",on);document.body.classList.toggle("hasPbar",on);
-  if(on){paintBar();if(DEALS.length>1)dealTimer=setInterval(rotateDeal,5000);}
+  if(on)paintBar();
   paintSeal();refreshST();
 }
-function tickDealCards(){const now=Date.now();$$(".dl-v[data-end]").forEach(el=>{const e=Number(el.dataset.end);if(!e)return;const rem=e-now;el.innerHTML=rem>864e5?"📅 Válido até "+fmtDay(e):"⏱ Termina em <b>"+hms(Math.max(0,Math.floor(rem/1000)))+"</b>";});}
-setInterval(()=>{if(DEALS.length)tickPromo();tickDealCards();},1000);
+setInterval(()=>{if(DEALS.length)tickPromo();},1000);
 document.addEventListener("click",e=>{
   const s=e.target.closest("#pseal"),b=e.target.closest("#pbar");if(!s&&!b)return;
-  const d=s?DEALS[0]:DEALS[dealIdx];if(d)goMenu(d.go);
+  const d=s?DEALS[0]:DEALS[dealIdx];if(d){if(d.go==="classica")filt="promo";goMenu(d.go);}
 });
 document.addEventListener("keydown",e=>{
   if(e.key!=="Enter"&&e.key!==" ")return;
@@ -1861,16 +1837,16 @@ document.addEventListener("keydown",e=>{
 /* ================== RENDER: CARDÁPIO ================== */
 let tab="classica",batchT=[],filt="all";
 const mostOrdered=()=>featured&&featured!=="auto"?[featured]:["roswell","area51"];
-function priceHtml(ep,item){return ep.pct?`<div class="price promo"><span class="o">de ${fmt(ep.old)}</span><span class="p">${fmt(ep.price)}</span></div>`:`<div class="price"><span class="p">${fmt(item.price)}</span></div>`;}
+function priceHtml(ep,item){return ep.pct?`<div class="price promo"><span class="o"><s>${fmt(ep.old)}</s><i class="off">-${ep.pct}%</i></span><span class="p">${fmt(ep.price)}</span></div>`:`<div class="price"><span class="p">${fmt(item.price)}</span></div>`;}
 function burgerCard(it,n,tier){
   const ep=effectivePrice(it),star=mostOrdered().includes(it.id);
-  return`<article class="card${tier?" t"+tier:""}${(it.premium||it.seal)?" prem":""}${ep.pct?" promo":""}" data-cid="${esc(it.id)}">
+  return`<article class="card${tier?" t"+tier:""}${(it.premium||it.seal)?" prem":""}${ep.pct?" promo":""}">
     ${(it.seal||it.premium)?`<span class="ribbon">${esc(it.seal||"★ PREMIUM")}</span>`:""}
     <div class="card-art">${burgerSVG(tier+1)}</div>
     <div class="card-body">
       <div class="dos">ARQUIVO #${pad2(n)} · BLEND ${"●".repeat(tier+1)}${star?" · <b>⭐ MAIS PEDIDO</b>":""}</div>
       <h3>${esc(it.name)}${it.badge?`<span class="bdg">${esc(it.badge)}</span>`:""}</h3>
-      ${ep.pct?`<div class="dsc">🔥 -${ep.pct}% hoje · economize ${fmt(ep.old-ep.price)}</div>`:""}
+      
       <p>${esc(it.desc)}</p>
       ${it.tag?`<div class="tg2">${esc(it.tag)}</div>`:""}
       <div class="card-foot">${priceHtml(ep,it)}<div class="card-btns">${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div></div>
@@ -1901,10 +1877,10 @@ function comboCard(k){
   const sels=s.burgers.map((bid,i)=>`<div class="cf"><label>Lanche ${i+1}</label><select data-cs="b" data-k="${k}" data-slot="${i}">${burgerOpts(bid)}</select></div>`).join("")
     +(s.fries?`<div class="cf"><label>Batata</label><select data-cs="f" data-k="${k}">${friesOpts(s.fries)}</select></div>`:"")
     +drinkSelHtml(k,s);
-  return`<article class="card combo${p.featured?" prem":""}${p.featured&&p.pct>0?" promo":""}" data-cid="combo-${k}">
-    ${p.featured?`<span class="ribbon">★ DO DIA</span>`:""}
-    <div class="top"><div class="tl"><h3>${c.label}</h3></div>${p.featured?`<div class="price promo"><span class="o">de ${fmt(p.subtotal)}</span><span class="p">${fmt(p.discounted)}</span></div>`:`<div class="price"><span class="p">${fmt(p.subtotal)}</span></div>`}</div>
-    ${p.featured?`<div class="dsc">⭐ combo do dia · ${p.pct}% OFF · você economiza ${fmt(p.subtotal-p.discounted)}</div>`:""}
+  return`<article class="card combo${p.featured?" prem":""}${p.featured&&p.pct>0?" promo":""}">
+    
+    <div class="top"><div class="tl"><h3>${c.label}</h3></div>${p.featured?`<div class="price promo"><span class="o"><s>${fmt(p.subtotal)}</s>${p.pct>0?`<i class="off">-${p.pct}%</i>`:""}</span><span class="p">${fmt(p.discounted)}</span></div>`:`<div class="price"><span class="p">${fmt(p.subtotal)}</span></div>`}</div>
+    
     <p>${esc(comboDesc(k))}</p>${comboNote(k)}${sels}
     <div class="card-foot"><span></span><button class="add" type="button" data-combo-add="${k}">+ Adicionar combo</button></div></article>`;
 }
@@ -1916,25 +1892,19 @@ function renderMenu(quiet){
   if(!counts[tab]){const nx=Object.keys(counts).find(k=>counts[k]);if(nx){tab=nx;$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));}}
   let html="",pl="";
   if(tab==="classica"){
-    const promo=burgers.filter(i=>burgerPct(i.id)>0),best=mostOrdered();
-    const F=[["all","Todos",0]];if(promo.length)F.push(["promo","🔥 Promoções",promo.length]);F.push(["best","⭐ Mais pedidos",0],["t0","Clássicos",0],["t1","Duplos",0],["t2","Triplos",0]);
-    if(!F.some(x=>x[0]===filt))filt="all";
-    pl=`<div class="fchips">`+F.map(x=>`<button type="button" class="fchip${x[0]===filt?" on":""}" data-f="${x[0]}">${x[1]}${x[2]?` <b>${x[2]}</b>`:""}</button>`).join("")+`</div>`;
-    let list=burgers,n=0,last=-1;
-    if(filt==="promo")list=promo;else if(filt==="best")list=burgers.filter(i=>best.includes(i.id));else if(/^t\d$/.test(filt))list=burgers.filter(i=>tierOf(i)===Number(filt[1]));
-    if(filt==="all"&&promo.length){
-      html+=`<div class="tier-h" data-tier="promo"><span class="k">OFERTAS ATIVAS</span><span class="t">🔥 EM PROMOÇÃO</span><span class="s">desconto já aplicado no preço</span></div>`;
-      promo.forEach(it=>{n++;html+=burgerCard(it,n,tierOf(it));});
-      list=burgers.filter(i=>!(burgerPct(i.id)>0));
-    }
-    [...list].sort((a,b)=>tierOf(a)-tierOf(b)).forEach(it=>{
+    const promo=burgers.filter(i=>burgerPct(i.id)>0);
+    if(!promo.length)filt="all";
+    const list=filt==="promo"?promo:burgers;
+    pl=promo.length?`<div class="fchips"><button type="button" class="fchip${filt==="all"?" on":""}" data-f="all">Todos</button><button type="button" class="fchip${filt==="promo"?" on":""}" data-f="promo">Promoções <b>${promo.length}</b></button></div>`:"";
+    let last=-1,n=0;
+    [...list].sort((a,b)=>tierOf(a)-tierOf(b)||(burgerPct(b.id)>0)-(burgerPct(a.id)>0)).forEach(it=>{
       const t=tierOf(it);n++;
-      if((filt==="all"||/^t\d$/.test(filt))&&t!==last){last=t;html+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
+      if(t!==last){last=t;html+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
       html+=burgerCard(it,n,t);
     });
   }else if(tab==="combos"){
     const feat=combos.filter(k=>{const q=comboPrice(k);return q.featured&&q.pct>0;});
-    pl=feat.map(k=>`<span class="pill">🔥 ${COMBOS[k].label} <b>${comboPrice(k).pct}% OFF</b></span>`).join("");
+    pl="";
     const hot=k=>{const q=comboPrice(k);return q.featured&&q.pct>0;};
     html=[...combos].sort((a,b)=>hot(b)-hot(a)).map(comboCard).join("");
   }else if(tab==="fritas"){html=fries.map(it=>simpleCard(it,FRIES,it.desc)).join("");}
@@ -1956,26 +1926,8 @@ function renderTierFrom(){
     const el=$(`[data-from="${t}"]`);if(el)el.textContent=list.length?fmt(Math.min(...list.map(i=>effectivePrice(i).price))):"em breve";
   });
 }
-function renderDeals(){
-  const cards=[],t=todaySched();
-  if(vis.combo)t.combos.filter(k=>COMBOS[k]&&comboActive(k)&&comboPromoFor(k)>0).forEach(k=>{const p=comboPrice(k);cards.push({kick:"🔥 COMBO DO DIA",title:COMBOS[k].label,desc:comboDesc(k),old:p.subtotal,now:p.discounted,pct:p.pct,go:"combos",end:dealEnd(liveCampaign("combo",k)),focus:"combo-"+k,cta:"Montar combo →"});});
-  if(vis.promos)promoBurgers().forEach(it=>{const ep=effectivePrice(it);cards.push({kick:"🍔 PROMOÇÃO DO DIA",title:it.name,desc:it.desc,old:ep.old,now:ep.price,pct:ep.pct,go:"classica",end:dealEnd(liveCampaign("burger",it.id)),focus:it.id,add:it.id});});
-  bundlePromos.filter(bundleLive).forEach(b=>cards.push({kick:"🛍️ LEVE MAIS, PAGUE MENOS",title:b.name||bundleText(b),desc:bundleText(b),big:b.mode==="price"?"LEVE "+Math.floor(Number(b.qty))+" POR "+fmt(b.value):pctN(b.value)+"% OFF",end:dealEnd(b),go:"classica"}));
-  giftPromos.filter(giftLive).forEach(g=>cards.push({kick:"🎁 LEVE E GANHE",title:g.name||"Brinde da casa",big:"GANHE "+Number(g.giftQty)+"× "+String(giftName(g)).toUpperCase(),end:dealEnd(g),go:"classica"}));
-  if(vis.best){
-    const av=allBurgers().filter(i=>!isSoldOut(i.id)),best=(featured!=="auto"&&av.find(i=>i.id===featured))||av.find(i=>i.id==="roswell")||av[0];
-    if(best){const ep=effectivePrice(best);cards.push({kick:"⭐ O MAIS PEDIDO",title:best.name,desc:best.desc,old:ep.pct?ep.old:0,now:ep.price,pct:ep.pct,go:"classica",noval:true,focus:best.id,add:best.id});}
-  }
-  const sec=$("#deals");
-  $("#dealsRow").innerHTML=cards.map((c,i)=>{
-    const disc=c.old&&c.old>c.now;
-    const pr=c.big?`<div class="dl-big">${esc(c.big)}</div>`:(c.now?`<div class="dl-pr">${disc?`<span class="dl-old">de ${fmt(c.old)}</span>`:""}<span class="dl-now">${disc?"por ":""}${fmt(c.now)}</span>${c.pct?`<span class="tg">-${c.pct}%</span>`:""}</div>${disc?`<div class="dl-sv">Economize ${fmt(c.old-c.now)}</div>`:""}`:"");
-    const v=c.noval?"":`<div class="dl-v" data-end="${c.end||0}">${c.end?"":"📅 Válido só hoje"}</div>`;
-    return`<article class="deal" data-tone="${i%3}" data-go="${c.go}"${c.focus?` data-focus="${esc(c.focus)}"`:""}><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc||"")}</p>${pr}${v}<div class="dl-act">${c.add?`<button type="button" class="dl-add" data-dadd="${esc(c.add)}">+ Adicionar</button>`:"<span></span>"}<span class="go">${c.cta||"Ver no cardápio →"}</span></div></article>`;}).join("");
-  sec.style.display=cards.length?"":"none";const mb=$("#mnDeals");if(mb)mb.style.display=cards.length?"":"none";tickDealCards();
-}
 function renderAll(quiet){
-  try{renderMenu(quiet);renderDeals();renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
+  try{renderMenu(quiet);renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
   catch(e){console.error("Erro ao renderizar",e);}
 }
 let stT;function refreshST(){if(!A)return;clearTimeout(stT);stT=setTimeout(()=>ScrollTrigger.refresh(),150);}
@@ -1992,13 +1944,12 @@ async function refresh(){
 }
 
 /* ================== INTERAÇÕES DO CARDÁPIO ================== */
-function setTab(t){if(t!==tab)filt="all";tab=t;renderMenu();}
-function goMenu(t,tier,focus){
-  if(t){filt="all";setTab(t);}
+function setTab(t){tab=t;renderMenu();}
+function goMenu(t,tier){
+  if(t){if(tier!==undefined)filt="all";setTab(t);}
   const el=$("#cardapio");
   scrollToEl(el,0);
   if(tier!==undefined){setTimeout(()=>{const h=$(`.tier-h[data-tier="${tier}"]`);if(h)scrollToEl(h,-130);},900);}
-  if(focus){setTimeout(()=>{const c=document.querySelector('[data-cid="'+focus+'"]');if(c){scrollToEl(c,-150);c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),2700);}},950);}
 }
 function scrollToEl(el,off){if(!el)return;if(lenis)lenis.scrollTo(el,{offset:off||0,duration:1.5});else el.scrollIntoView({behavior:RM?"auto":"smooth"});}
 $("#tabs").addEventListener("click",e=>{
@@ -2035,7 +1986,6 @@ grid.addEventListener("pointermove",e=>{
   c.style.setProperty("--gx",(x+.5)*100+"%");c.style.setProperty("--gy",(y+.5)*100+"%");
 });
 grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.classList.add("ret");c.style.transform="";setTimeout(()=>c.classList.remove("ret"),500);}});
-$("#dealsRow").addEventListener("click",e=>{const ab=e.target.closest("[data-dadd]");if(ab){e.stopPropagation();addItem(ab.dataset.dadd,ab);return;}const d=e.target.closest("[data-go]");if(d)goMenu(d.dataset.go,undefined,d.dataset.focus);});
 $$("[data-go]").forEach(b=>{if(b.closest("#dealsRow"))return;b.addEventListener("click",()=>goMenu(b.dataset.go,b.dataset.tier!==undefined?Number(b.dataset.tier):undefined));});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");if(!a)return;e.preventDefault();scrollToEl($(a.dataset.scroll),0);});
 $("#heroWhats").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Quero fazer um pedido no ET Burger 🛸")}`;
@@ -2124,7 +2074,7 @@ function setupScroll(){
   gsap.set(".ufo",{x:"60vw",y:"-34vh",rotation:14,opacity:0});
   gsap.set(".beam",{scaleY:0,opacity:0});
   gsap.set(".abductee",{opacity:0,y:0,scale:1,rotation:-18});
-  const h=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:(innerWidth<761?"+=220%":"+=330%"),pin:".hero-pin",scrub:.8,anticipatePin:1}});
+  const h=gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:"+=330%",pin:".hero-pin",scrub:.8,anticipatePin:1}});
   h.to(".hero-copy",{scale:2.6,opacity:0,y:"-12vh",ease:"power2.in",duration:1.5},0)
    .to(".scroll-hint",{opacity:0,duration:.3},0)
    .to(".planet",{y:"-36vh",scale:1.12,ease:"none",duration:5.6},0)
@@ -2153,7 +2103,7 @@ function setupScroll(){
   const ly=$$("#anatBurger .ly"),steps=$$("#steps .st");
   const groups=[[0],[1],[2],[3,4,5,6],[7,8,9],[10]];
   gsap.set(ly,{opacity:0});gsap.set(steps,{opacity:.28,x:-20});gsap.set(".anat-tag",{opacity:0,scale:.6});
-  const a=gsap.timeline({scrollTrigger:{trigger:"#anatomy",start:"top top",end:(innerWidth<761?"+=280%":"+=440%"),pin:".anat-pin",scrub:.8,anticipatePin:1}});
+  const a=gsap.timeline({scrollTrigger:{trigger:"#anatomy",start:"top top",end:"+=440%",pin:".anat-pin",scrub:.8,anticipatePin:1}});
   groups.forEach((g,i)=>{
     a.fromTo(g.map(k=>ly[k]).filter(Boolean),{y:-340,opacity:0},{y:0,opacity:1,duration:.85,stagger:.16,ease:"back.out(1.5)"},i)
      .to(steps[i],{opacity:1,x:0,duration:.4},i);
@@ -2205,7 +2155,7 @@ function finishLoader(){
   let n=0;const num=$("#ldNum"),barEl=$("#ldBar");
   const tick=setInterval(()=>{n=Math.min(92,n+Math.random()*9);num.textContent=Math.round(n);barEl.style.width=n+"%";},90);
   const ready=Promise.race([loadRemote(),sleep(2800)]);
-  await Promise.all([ready,sleep(500)]);
+  await Promise.all([ready,sleep(1100)]);
   applyPrices();renderAll(true);updateStatus();loadSaved();
   if(A){try{setupScroll();renderMenu();}catch(e){console.error("Erro nas animações",e);document.documentElement.classList.remove("anim");}}
   measure();
