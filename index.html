@@ -543,16 +543,13 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 .saved{margin-top:10px;font:600 13.5px 'Oswald',sans-serif;color:#8de8a1;text-align:center}
 .price .o,.dos{font-size:13px}.dos{color:#4a3f33}.tier-h .s{font-size:14px}
 
-/* ===== promoções do dia: mesmos cards da seção de ofertas (.deal) ===== */
-.promo-dia{grid-column:1/-1;margin-top:14px}
-.pd-h{text-align:center}
-.pd-h h3{text-transform:uppercase;font:400 clamp(28px,6vw,44px)/1.15 'Alfa Slab One',cursive;color:var(--rust);margin:0}
-.pd-cd{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:99px;background:var(--ink);color:#ffd36b;font:700 15px 'Oswald',sans-serif}
-.pd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:18px 6px 10px 0}
-.pd-list>.deal{flex:0 1 370px;min-width:min(100%,270px);color:#ede1c8;cursor:default}
-.pd-list .add{display:block;width:100%;margin-top:14px;background:var(--ac);color:var(--ink);border-color:var(--ink)}
-.pd-list .add.alt{background:transparent;color:var(--ac);border-color:var(--ac)}
-@media (prefers-reduced-motion:reduce){.pd-list .deal::after{animation:none}}
+/* ===== promoções do dia ===== */
+.promo-dia{grid-column:1/-1;margin-top:14px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--mustard);box-shadow:8px 8px 0 var(--rust)}
+.pd-h{background:var(--rust);color:var(--cream);text-align:center;padding:16px 12px 14px;border-bottom:3px solid var(--ink)}
+.pd-h h3{font:400 clamp(26px,5vw,44px)/1.15 'Alfa Slab One',cursive;text-shadow:3px 3px 0 var(--ink);margin:0}
+.pd-h p{font:600 15px 'Oswald',sans-serif;letter-spacing:.5px;margin:6px 0 0}
+.pd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:18px 14px 22px}
+.pd-list>.card{flex:0 1 370px;min-width:min(100%,280px)}
 
 /* ===== abas do cardápio ===== */
 .tabs{position:relative;gap:6px;padding:8px 10px}
@@ -1926,9 +1923,6 @@ function comboCard(k){
     <div class="card-foot"><span></span><button class="add" type="button" data-combo-add="${k}">+ Adicionar combo</button></div></article>`;
 }
 const CATS={classica:["Burgers","Clássico, duplo ou triplo: escolha quantas camadas de blend"],combos:["Combos","Monte do seu jeito: lanche, batata e refri"],fritas:["Fritas","Porções crocantes, do individual ao tamanho para a galera"],drinks:["Bebidas","Para acompanhar o seu pedido"]};
-let pdEnd=0;
-function pdLeft(){const r=Math.max(0,Math.floor((pdEnd-Date.now())/1000));return r>86400?"⏱ Por mais "+Math.ceil(r/86400)+" dias":"⏱ Termina em "+[r/3600,r%3600/60,r%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");}
-setInterval(()=>{const e=document.getElementById("pdCd");if(e&&pdEnd)e.textContent=pdLeft();},1000);
 function renderMenu(quiet){
   const grid=$("#menuGrid"),pills=$("#menuPills");
   const burgers=menu.classica.filter(i=>!isSoldOut(i.id)),fries=menu.fritas.filter(i=>!isSoldOut(i.id)),ds=drinks.filter(i=>!isSoldOut(i.id)),combos=activeCombos();
@@ -1941,13 +1935,11 @@ function renderMenu(quiet){
     let last=-1,n=0,dia="",resto="";
     [...burgers].sort((a,b)=>tierOf(a)-tierOf(b)||(burgerPct(b.id)>0)-(burgerPct(a.id)>0)).forEach(it=>{
       const t=tierOf(it);n++;
-      if(burgerPct(it.id)>0){const ep=effectivePrice(it);dia+=`<article class="deal" data-tone="${(dia.split("<article").length-1)%6}"><div class="dk">🍔 PROMOÇÃO DO DIA</div><h4>${esc(it.name)}</h4><p>${esc(it.desc)}</p><div class="dp"><span class="old">${fmt(ep.old)}</span><span class="now">${fmt(ep.price)}</span><span class="tg">${ep.pct}% OFF · economize ${fmt(ep.old-ep.price)}</span></div>${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></article>`;return;}
+      if(burgerPct(it.id)>0){dia+=burgerCard(it,n,t);return;}
       if(t!==last){last=t;resto+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
       resto+=burgerCard(it,n,t);
     });
-    const fins=burgers.filter(i=>burgerPct(i.id)>0).map(i=>{const c=liveCampaign("burger",i.id);return c&&c.endAt?new Date(c.endAt).getTime():0;});
-    pdEnd=fins.length&&fins.every(Boolean)?Math.min(...fins):0;
-    html=(dia?`<section class="promo-dia" id="promoDia" aria-labelledby="promoDiaT"><div class="pd-h"><h3 id="promoDiaT">🔥 Promoções do Dia</h3>${pdEnd?`<span class="pd-cd" id="pdCd">${pdLeft()}</span>`:""}</div><div class="pd-list">${dia}</div></section>`:"")+resto;
+    html=(dia?`<section class="promo-dia" id="promoDia" aria-labelledby="promoDiaT"><div class="pd-h"><h3 id="promoDiaT">🔥 Promoções do Dia</h3><p>Preço especial por tempo limitado. Aproveite!</p></div><div class="pd-list">${dia}</div></section>`:"")+resto;
   }else if(tab==="combos"){
     const feat=combos.filter(k=>{const q=comboPrice(k);return q.featured&&q.pct>0;});
     pl="";
@@ -1962,7 +1954,7 @@ function renderMenu(quiet){
   {const c=CATS[tab];$("#catHead").innerHTML=c?`<span class="cat-t">${esc(c[0])}</span><span class="cat-s">${esc(c[1])}</span>`:"";}
   batchT.forEach(t=>t.kill());batchT=[];
   if(A&&!quiet){
-    const cards=$$("#menuGrid .card,#menuGrid .tier-h,#menuGrid .deal");
+    const cards=$$("#menuGrid .card,#menuGrid .tier-h");
     gsap.set(cards,{opacity:0,y:50});
     batchT=ScrollTrigger.batch(cards,{start:"top 94%",once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.7,stagger:.07,ease:"power3.out",overwrite:true,clearProps:"transform"})});
   }
