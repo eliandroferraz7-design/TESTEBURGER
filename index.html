@@ -122,6 +122,9 @@ main{position:relative;z-index:1}
 .btn-p{background:var(--rust);color:var(--cream);box-shadow:4px 4px 0 var(--mustard)}
 .btn-p:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--mustard)}
 .btn-p:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--mustard)}
+.btn-deals{background:var(--mustard);color:var(--ink);box-shadow:4px 4px 0 var(--rust);animation:dealsPulse 1.6s infinite}
+@keyframes dealsPulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.btn-deals{animation:none}}
 .btn-s{background:transparent;color:var(--cream);border-color:var(--cream)}
 .btn-s:hover{background:rgba(237,225,200,.12)}
 
@@ -543,14 +546,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 .saved{margin-top:10px;font:600 13.5px 'Oswald',sans-serif;color:#8de8a1;text-align:center}
 .price .o,.dos{font-size:13px}.dos{color:#4a3f33}.tier-h .s{font-size:14px}
 
-/* ===== promoções do dia ===== */
-.promo-dia{grid-column:1/-1;margin-top:14px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--mustard);box-shadow:8px 8px 0 var(--rust)}
-.pd-h{background:var(--rust);color:var(--cream);text-align:center;padding:16px 12px 14px;border-bottom:3px solid var(--ink)}
-.pd-h h3{font:400 clamp(26px,5vw,44px)/1.15 'Alfa Slab One',cursive;text-shadow:3px 3px 0 var(--ink);margin:0}
-.pd-h p{font:600 15px 'Oswald',sans-serif;letter-spacing:.5px;margin:6px 0 0}
-.pd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:18px 14px 22px}
-.pd-list>.card{flex:0 1 370px;min-width:min(100%,280px)}
-
 /* ===== abas do cardápio ===== */
 .tabs{position:relative;gap:6px;padding:8px 10px}
 .tab-ind{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--mustard);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transition:transform .38s var(--ease),width .38s var(--ease),height .38s var(--ease);pointer-events:none;z-index:0;opacity:0}
@@ -641,6 +636,7 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
       </div>
       <div class="hero-ctas">
         <a class="btn btn-p" href="#cardapio" data-scroll="#cardapio">🛸 Ver o cardápio</a>
+        <a class="btn btn-deals" id="heroDeals" href="#deals" data-scroll="#deals" style="display:none">📡 Transmissões do dia</a>
         <a class="btn btn-s" id="heroWhats" href="#" target="_blank" rel="noopener">📲 Pedir no WhatsApp</a>
       </div>
     </div>
@@ -1864,7 +1860,7 @@ function renderPromo(){
 setInterval(()=>{if(DEALS.length)tickPromo();},1000);
 document.addEventListener("click",e=>{
   const s=e.target.closest("#pseal"),b=e.target.closest("#pbar");if(!s&&!b)return;
-  const d=s?DEALS[0]:DEALS[dealIdx];if(d){goMenu(d.go);if(d.go==="classica")setTimeout(()=>scrollToEl($("#promoDia"),-130),900);}
+  const d=s?DEALS[0]:DEALS[dealIdx];if(d){goMenu(d.go);}
 });
 document.addEventListener("keydown",e=>{
   if(e.key!=="Enter"&&e.key!==" ")return;
@@ -1932,14 +1928,12 @@ function renderMenu(quiet){
   if(!counts[tab]){const nx=Object.keys(counts).find(k=>counts[k]);if(nx){tab=nx;$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));}}
   let html="",pl="";
   if(tab==="classica"){
-    let last=-1,n=0,dia="",resto="";
+    let last=-1,n=0;
     [...burgers].sort((a,b)=>tierOf(a)-tierOf(b)||(burgerPct(b.id)>0)-(burgerPct(a.id)>0)).forEach(it=>{
       const t=tierOf(it);n++;
-      if(burgerPct(it.id)>0){dia+=burgerCard(it,n,t);return;}
-      if(t!==last){last=t;resto+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
-      resto+=burgerCard(it,n,t);
+      if(t!==last){last=t;html+=`<div class="tier-h" data-tier="${t}"><span class="k">${TIERS[t][0]}</span><span class="t">${TIERS[t][1]}</span><span class="s">${TIERS[t][2]}</span></div>`;}
+      html+=burgerCard(it,n,t);
     });
-    html=(dia?`<section class="promo-dia" id="promoDia" aria-labelledby="promoDiaT"><div class="pd-h"><h3 id="promoDiaT">🔥 Promoções do Dia</h3><p>Preço especial por tempo limitado. Aproveite!</p></div><div class="pd-list">${dia}</div></section>`:"")+resto;
   }else if(tab==="combos"){
     const feat=combos.filter(k=>{const q=comboPrice(k);return q.featured&&q.pct>0;});
     pl="";
@@ -1990,6 +1984,7 @@ function renderDeals(){
   const sec=$("#deals");
   $("#dealsRow").innerHTML=cards.map((c,i)=>`<article class="deal" data-tone="${i%6}" data-go="${c.go}"><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}</div>${c.now?"":""}<span class="go">Ver no cardápio →</span></article>`).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
   sec.style.display=cards.length?"":"none";
+  $("#heroDeals").style.display=cards.length?"":"none";
 }
 function renderAll(quiet){
   try{renderMenu(quiet);renderDeals();renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
