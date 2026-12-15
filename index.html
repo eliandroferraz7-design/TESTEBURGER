@@ -604,14 +604,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .nav-cart b{background:var(--rust);color:var(--cream);right:6px}
   .tabs-wrap{top:calc(var(--navh) - 1px + var(--pbh,0px))}
 
-  /* cards do cardápio: imagem em cima, texto e botões com a largura toda */
-  .card:not(.combo){flex-direction:column;gap:0;padding:0}
-  .card.t1,.card.t2{border-left-width:6px}
-  .card:not(.combo) .card-art{flex:none;justify-content:center;padding:12px 0 8px;background:color-mix(in srgb,var(--mustard) 38%,var(--paper));border-bottom:2px solid var(--ink)}
-  .card:not(.combo) .card-art svg{width:92px}
-  .card:not(.combo) .card-body{padding:12px 14px 14px}
-  .card.combo{padding:14px}
-  .card h3{font-size:19px}
 
   /* transmissões: carrossel deslizante */
   .deals{padding-top:clamp(56px,10vw,90px)}
@@ -619,11 +611,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .deals-row::-webkit-scrollbar{display:none}
   .deal{scroll-snap-align:start;padding:18px}
   .deal h4{font-size:22px}
-}
-@media (max-width:480px){
-  .card-foot{flex-direction:column;align-items:stretch;gap:10px}
-  .card-btns{justify-content:stretch}
-  .card-btns .add{flex:1 1 auto;text-align:center}
 }
 @media (max-width:340px){.qi,.nav-cart{font-size:10px;letter-spacing:0}.nav-cart{width:46px}}
 </style>
