@@ -9,11 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="ET BURGER 2077 — Sabor de outro mundo">
 <meta property="og:description" content="Hambúrgueres com sabor de outro mundo, direto na sua casa. Peça pelo WhatsApp todos os dias, das 19h30 à meia-noite.">
-<meta property="og:image" content="./og-image.png">
+<meta property="og:image" content="https://etburger2077.pages.dev/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:url" content="https://etburger2077.pages.dev/">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="./og-image.png">
+<meta name="twitter:image" content="https://etburger2077.pages.dev/og-image.jpg">
 <link rel="icon" type="image/png" href="./logo.png">
 <link rel="apple-touch-icon" href="./logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -574,6 +576,56 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .card:not(.combo) .card-art svg{width:min(150px,55%)}
   .card:not(.combo) .card-body{padding:14px 16px 16px}
 }
+
+/* ===== MOBILE: atalhos no topo + cardápio/transmissões sem aperto ===== */
+.qnav{display:none}
+.logo-dot,.nav-cart .s{display:none}
+@media (max-width:760px){
+  :root{--navh:56px}
+  .nav{gap:4px;padding:6px 10px;align-items:center}
+  .nav-logo{position:relative;flex:none;margin-right:6px}
+  .nav-logo img{height:36px}
+  .logo-dot{display:block;position:absolute;right:-3px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#8de8a1;border:2px solid #0A1420;box-shadow:0 0 6px #8de8a1}
+  .logo-dot.closed{background:#8a8175;box-shadow:none}
+  .logo-dot.warn{background:#ff5b38;box-shadow:0 0 6px #ff5b38}
+  .nav-pill{display:none}
+  .qnav{display:contents}
+  .qi,.nav-cart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;border-radius:10px;border:0;text-decoration:none;position:relative;font:600 11px/1.2 'Oswald',sans-serif;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-shadow:none;-webkit-tap-highlight-color:transparent}
+  .qi{flex:1 1 0;min-width:0}
+  .qi svg,.nav-cart .s{display:block;width:21px;height:21px}
+  .q-menu{background:var(--rust);color:var(--cream)}
+  .q-deals{background:var(--mustard);color:var(--ink)}
+  .q-deals[hidden]{display:none}
+  .qi b,.nav-cart b{position:absolute;top:1px;right:5px;display:grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:11px;line-height:1}
+  .q-deals b{background:var(--ink);color:var(--mustard)}
+  .qi b:empty{display:none}
+  .nav-cart{flex:none;width:54px;background:transparent;color:var(--cream)}
+  .nav-cart .e{display:none}
+  .nav-cart b{background:var(--rust);color:var(--cream);right:6px}
+  .tabs-wrap{top:calc(var(--navh) - 1px + var(--pbh,0px))}
+
+  /* cards do cardápio: imagem em cima, texto e botões com a largura toda */
+  .card:not(.combo){flex-direction:column;gap:0;padding:0}
+  .card.t1,.card.t2{border-left-width:6px}
+  .card:not(.combo) .card-art{flex:none;justify-content:center;padding:12px 0 8px;background:color-mix(in srgb,var(--mustard) 38%,var(--paper));border-bottom:2px solid var(--ink)}
+  .card:not(.combo) .card-art svg{width:92px}
+  .card:not(.combo) .card-body{padding:12px 14px 14px}
+  .card.combo{padding:14px}
+  .card h3{font-size:19px}
+
+  /* transmissões: carrossel deslizante */
+  .deals{padding-top:clamp(56px,10vw,90px)}
+  .deals-row{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,330px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1*clamp(16px,4vw,50px));padding:2px clamp(16px,4vw,50px) 14px;scroll-padding-inline:clamp(16px,4vw,50px)}
+  .deals-row::-webkit-scrollbar{display:none}
+  .deal{scroll-snap-align:start;padding:18px}
+  .deal h4{font-size:22px}
+}
+@media (max-width:480px){
+  .card-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .card-btns{justify-content:stretch}
+  .card-btns .add{flex:1 1 auto;text-align:center}
+}
+@media (max-width:340px){.qi,.nav-cart{font-size:10px;letter-spacing:0}.nav-cart{width:46px}}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -601,14 +653,18 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 </div>
 
 <header class="nav" id="nav">
-  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"></a>
+  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"><i class="logo-dot" id="logoDot" aria-hidden="true"></i></a>
   <nav class="nav-links" aria-label="Seções">
     <a href="#anatomy" data-scroll="#anatomy">Como é feito</a>
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
     <a href="#visit" data-scroll="#visit">Onde estamos</a>
   </nav>
   <span class="nav-pill" id="navPill"><i></i><span id="navPillT">ABERTO</span></span>
-  <button class="nav-cart" id="navCart" type="button" aria-label="Abrir pedido">🛸 <span>Pedido</span> <b id="navCartN">0</b></button>
+  <nav class="qnav" aria-label="Atalhos rápidos">
+    <a class="qi q-menu" href="#cardapio" data-scroll="#cardapio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M4 18h16v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>Cardápio</span></a>
+    <a class="qi q-deals" id="qDeals" href="#deals" data-scroll="#deals" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg><span>Transmissões</span><b id="qDealsN"></b></a>
+  </nav>
+  <button class="nav-cart" id="navCart" type="button" aria-label="Abrir pedido"><span class="e">🛸</span><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.61L23 6H6"/></svg><span>Pedido</span> <b id="navCartN">0</b></button>
 </header>
 
 <div class="rail" aria-hidden="true"><svg class="rk" id="rk" viewBox="0 0 24 40"><path d="M12 1c5 6 6 14 5 24l-5 5-5-5C6 15 7 7 12 1z" fill="currentColor"/><path d="M7 24l-5 8 6-2zM17 24l5 8-6-2z" fill="currentColor"/></svg></div>
@@ -1743,6 +1799,7 @@ function updateStatus(){
   pill.classList.toggle("closed",!open);pill.classList.toggle("warn",closing&&!extra);
   if(open)$("#navPillT").textContent=mad?"ABERTO · MADRUGADA":(closing&&!extra?"FECHA EM "+left+" MIN":"ABERTO");
   else{const nt=new Date(nextOpening().getTime()+UTC*36e5),h=nt.getUTCHours(),m=nt.getUTCMinutes();$("#navPillT").textContent="ABRE "+pad2(h)+"H"+(m?pad2(m):"");}
+  {const d=$("#logoDot");if(d){d.className="logo-dot"+(open?"":" closed")+(closing&&!extra?" warn":"");d.parentNode.title=$("#navPillT").textContent;}}
   const lp=$("#launchPanel"),cnt=$("#launchCount"),msg=$("#launchMsg"),prm=$("#launchPromo");
   lp.classList.remove("soon","opened");
   if(open){
@@ -1984,6 +2041,7 @@ function renderDeals(){
   $("#dealsRow").innerHTML=cards.map((c,i)=>`<article class="deal" data-tone="${i%6}" data-go="${c.go}"><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}</div>${c.now?"":""}<span class="go">Ver no cardápio →</span></article>`).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
   sec.style.display=cards.length?"":"none";
   $("#heroDeals").style.display=cards.length?"":"none";
+  {const q=$("#qDeals");if(q){q.hidden=!cards.length;$("#qDealsN").textContent=cards.length||"";}}
 }
 function renderAll(quiet){
   try{renderMenu(quiet);renderDeals();renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
