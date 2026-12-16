@@ -21,7 +21,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap">
-<noscript><style>#loader{display:none!important}</style></noscript>
+<noscript><style>#loader{display:none!important}
+/* ===== extras: brilho holográfico, ping, rastreio, segredos ===== */
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 48%,rgba(94,196,184,.3) 52%,transparent 65%);transform:translateX(-130%);transition:transform .8s var(--ease);mix-blend-mode:soft-light}
+.card:hover::before{transform:translateX(130%)}
+.nav-logo img,#heroLogo,footer img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.ping{position:fixed;width:10px;height:10px;border:2px solid var(--mustard);border-radius:50%;pointer-events:none;z-index:3500;transform:translate(-50%,-50%);animation:ping .6s ease-out forwards}
+@keyframes ping{to{width:72px;height:72px;opacity:0}}
+.done-card{position:relative;overflow:hidden}
+.done-card>*:not(.dbeam){position:relative}
+.dbeam{position:absolute;left:50%;top:0;width:150px;height:100%;margin-left:-75px;background:linear-gradient(to bottom,rgba(190,255,255,.6),rgba(190,255,255,0));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0;animation:dbeam 1.8s .2s ease-out forwards}
+@keyframes dbeam{30%{opacity:1}100%{opacity:.25}}
+.trk{font:700 12px 'Oswald',sans-serif;letter-spacing:2px;opacity:.9;margin:-2px 0 10px}.trk b{color:var(--mustard)}
+.rain{position:fixed;top:-40px;z-index:3200;pointer-events:none;font-size:28px;animation:rain 2.6s linear forwards}
+@keyframes rain{to{transform:translateY(112vh) rotate(360deg)}}
+.flyby{position:fixed;top:18vh;left:-220px;width:180px;z-index:3200;pointer-events:none;animation:flyby 3.4s ease-in-out forwards}
+@keyframes flyby{50%{transform:translate(55vw,-30px) rotate(6deg)}100%{transform:translate(calc(100vw + 420px),20px) rotate(-4deg)}}
+.shoot{position:fixed;top:12vh;right:-50px;width:36px;height:36px;z-index:90;border:0;background:radial-gradient(circle,#fff 0 3px,transparent 4px);cursor:pointer;animation:shoot 2.6s linear forwards}
+.shoot::after{content:"";position:absolute;left:18px;top:17px;width:100px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);transform:rotate(-27deg);transform-origin:left}
+@keyframes shoot{to{transform:translate(-115vw,58vh)}}
+
+/* ===== hero no PC: tudo cabe na tela (painel de próxima abertura visível) ===== */
+@media (min-width:761px){
+  .hero-logo{width:clamp(90px,min(19vw,15vh),210px)}
+  .hero-title{font-size:clamp(40px,min(11.5vw,17vh),158px)}
+  .hero-title .line{white-space:nowrap}
+  .hero-copy{padding:clamp(64px,11vh,96px) 20px clamp(36px,7vh,104px)}
+  .hero-sub{max-width:720px;margin:clamp(8px,1.6vh,18px) auto clamp(8px,1.6vh,20px)}
+  .hero-copy .launch{margin:clamp(8px,1.6vh,14px) auto clamp(10px,1.8vh,18px)}
+}
+</style></noscript>
 <style>
 :root{
   --cream:#EDE1C8;--cream-2:#E4D5B0;--paper:#F4EAD3;--ink:#1A1410;
@@ -408,47 +437,27 @@ footer .fine{font-size:11.5px;color:#8a8175;letter-spacing:2px;margin-top:14px}
 .done-card p{font:500 15px/1.5 'Oswald',sans-serif;opacity:.92;margin-bottom:18px}
 .done-card button{font:700 15px 'Oswald',sans-serif;background:var(--mustard);color:var(--ink);border:2px solid var(--ink);border-radius:30px;padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 
-/* ===== tema alternativo (easter egg: 3 toques na logo) = CYBERPUNK 2077 + street/retro sci-fi, letras de grafite como a logo ===== */
-body.alt{--ink:#140f0c;--rust:#e4572e;--rust-2:#bd3f1b;--teal:#11545a;--teal-2:#0b3a40;--mustard:#f2b233;--mustard-2:#d9981c;--space:#082a30;--cream:#eaf0f7;--cream-2:#9aa3bd;--paper:#fffbd0;--neon:#f2b233;--hot:#e4572e;--yel:#f2b233;--ls:5px 0px 0 #140f0c,-5px 0px 0 #140f0c,0px 5px 0 #140f0c,0px -5px 0 #140f0c,4px 4px 0 #140f0c,-4px 4px 0 #140f0c,4px -4px 0 #140f0c,-4px -4px 0 #140f0c,5px 2px 0 #140f0c,5px -2px 0 #140f0c,-5px 2px 0 #140f0c,-5px -2px 0 #140f0c,2px 5px 0 #140f0c,-2px 5px 0 #140f0c,2px -5px 0 #140f0c,-2px -5px 0 #140f0c,6px 6px 0 #140f0c,7px 7px 0 #140f0c,8px 8px 0 #140f0c,9px 9px 0 #140f0c}
-body.alt::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.42;background-image:repeating-linear-gradient(0deg,rgba(242,178,51,.07) 0 1px,transparent 1px 4px),radial-gradient(rgba(234,240,247,.6) 1px,transparent 1.7px),radial-gradient(rgba(182,242,60,.5) 1.3px,transparent 2.1px),radial-gradient(rgba(228,87,46,.45) 1.2px,transparent 2px);background-size:auto,19px 19px,41px 41px,67px 67px;background-position:0 0,0 0,13px 21px,29px 9px}
-body.alt ::selection{background:var(--neon);color:var(--ink)}
-body.alt .nebula{background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(228,87,46,.30),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(242,178,51,.22),transparent 60%)}
-body.alt .planet{background:radial-gradient(circle at 50% 0%,#ff5c7c 0,#8a0f3a 24%,#2a0f3d 52%,#082a30 82%);box-shadow:0 -12px 70px rgba(242,178,51,.6),inset 0 28px 70px rgba(242,178,51,.25)}
+/* ===== tema alternativo (easter egg: 3 toques na logo) ===== */
+body.alt{--ink:#05050a;--rust:#ff003c;--rust-2:#cc0030;--teal:#0e0e1a;--teal-2:#08080f;--mustard:#00f0ff;--mustard-2:#00c8d6;--space:#07070d;--cream:#eaf0f7;--cream-2:#9aa3bd;--paper:#fffbd0}
+body.alt .nebula{background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(255,0,60,.30),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(0,240,255,.22),transparent 60%)}
+body.alt .planet{background:radial-gradient(circle at 50% 0%,#ff5c7c 0,#8a0f3a 24%,#2a0f3d 52%,#07070d 82%);box-shadow:0 -12px 70px rgba(0,240,255,.6),inset 0 28px 70px rgba(0,240,255,.25)}
 body.alt .planet::after{filter:hue-rotate(150deg)}
 body.alt .ufo svg,body.alt .ld-ufo svg,body.alt .done-card svg{filter:hue-rotate(-30deg) saturate(1.4)}
-body.alt .beam{background:linear-gradient(to bottom,rgba(200,255,255,.9),rgba(242,178,51,.35) 55%,rgba(242,178,51,0))}
+body.alt .beam{background:linear-gradient(to bottom,rgba(200,255,255,.9),rgba(0,240,255,.35) 55%,rgba(0,240,255,0))}
 body.alt .flash{background:#e8ffff}
-body.alt .horizon{background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(242,178,51,.5),transparent 70%)}
-body.alt .horizon::before{background:#f2b233}
-body.alt .menu{background-color:#f2b233}
-body.alt .menu::before{content:"";position:absolute;left:0;right:0;top:-2px;height:16px;z-index:3;background:repeating-linear-gradient(-45deg,#140f0c 0 16px,#f2b233 16px 32px);border-top:2px solid #140f0c;border-bottom:2px solid #140f0c}
-body.alt footer{position:relative;border-top:0}
-body.alt footer::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(-45deg,#140f0c 0 12px,#e4572e 12px 24px)}
-body.alt .nav.solid{background:rgba(5,5,10,.94);border-bottom:2px solid var(--neon);box-shadow:0 4px 18px rgba(242,178,51,.25)}
-body.alt .tabs-wrap{background:#f4e8c8;box-shadow:0 4px 0 var(--neon)}
-body.alt .card{background:#f4e8c8;box-shadow:5px 5px 0 var(--ink),9px 9px 0 var(--neon)}
-body.alt .card:hover{box-shadow:5px 5px 0 var(--ink),10px 10px 0 var(--hot)}
-body.alt .card.prem{background:linear-gradient(180deg,#ffe7a3,#f4e8c8);border-color:var(--hot)}
-/* letras estilo logo: preenchimento + contorno claro + contorno preto grosso + extrusão 3D */
-body.alt .hero-title,body.alt .menu-title,body.alt main h2{font-family:'Luckiest Guy','Alfa Slab One',cursive;font-weight:400;letter-spacing:.02em;-webkit-text-stroke:3px var(--cream)}
-body.alt .kick,body.alt .menu-eye,body.alt .l-k{font-family:'Permanent Marker',cursive;letter-spacing:1px}
-body.alt .hero-title{font-size:clamp(40px,10.5vw,150px);line-height:1;color:var(--neon);text-shadow:var(--ls),0 0 28px rgba(242,178,51,.4)}
-body.alt .hero-title .line{padding:.08em .22em .26em}
-body.alt .hero-title .acc{color:var(--hot);text-shadow:var(--ls),0 0 26px rgba(228,87,46,.5)}
-body.alt .menu-title{color:var(--hot);text-shadow:var(--ls)}
-body.alt main h2{text-shadow:var(--ls)}
-body.alt .visit h2 span{color:var(--yel);text-shadow:var(--ls)}
-body.alt .btn{text-transform:uppercase;letter-spacing:1px}
-body.alt .btn-p{background:var(--hot);color:#fff;box-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--neon)}
-body.alt .btn-p:hover{box-shadow:6px 6px 0 var(--ink),10px 10px 0 var(--neon)}
-body.alt .btn-p:active{box-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--neon)}
-body.alt .btn-deals{background:var(--yel);color:var(--ink);box-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--hot)}
-body.alt .launch{background:rgba(7,7,13,.9);border-color:var(--neon);box-shadow:0 0 22px rgba(242,178,51,.35),5px 5px 0 var(--ink)}
-body.alt .hero-logo,body.alt .nav-logo img{animation:altglow 3.2s ease-in-out infinite}
-@keyframes altglow{0%,100%{filter:drop-shadow(0 0 10px rgba(242,178,51,.6)) drop-shadow(0 0 26px rgba(228,87,46,.4))}50%{filter:drop-shadow(0 0 16px rgba(182,242,60,.7)) drop-shadow(0 0 34px rgba(242,178,51,.5))}}
-@media (prefers-reduced-motion:reduce){body.alt .hero-logo,body.alt .nav-logo img{animation:none}}
-body.alt .drawer{background:#0b3a40;border-left-color:var(--neon)}
-body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel],body.alt .fld textarea{background:#11545a}
+body.alt .horizon{background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(0,240,255,.5),transparent 70%)}
+body.alt .horizon::before{background:#fcee09}
+body.alt .menu{background-color:#fcee09}
+body.alt .tabs-wrap{background:#fffde8}
+body.alt .card{background:#fffde8}
+body.alt .card.prem{background:linear-gradient(180deg,#fff7b8,#fffde8)}
+body.alt .menu-title{text-shadow:5px 5px 0 #ff003c}
+body.alt .launch{box-shadow:0 0 28px rgba(0,240,255,.25)}
+body.alt .anat-art .glow{background:radial-gradient(circle,rgba(0,240,255,.3),transparent 65%)}
+body.alt .hero-title .acc{text-shadow:5px 5px 0 #8a0f3a}
+body.alt .visit h2 span{text-shadow:6px 6px 0 #8a0f3a}
+body.alt .drawer{background:#0a0a12}
+body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel],body.alt .fld textarea{background:#12121c}
 .alt-fx{position:fixed;inset:0;z-index:3000;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,240,255,.3) 0 2px,transparent 2px 6px),#fcee09}
 .alt-fx.run{animation:altfx .8s ease-out}
 @keyframes altfx{0%{opacity:.85}100%{opacity:0}}
@@ -567,125 +576,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .card:not(.combo) .card-art svg{width:min(150px,55%)}
   .card:not(.combo) .card-body{padding:14px 16px 16px}
 }
-
-/* ===== topo mobile: logo + ABERTO + carrinho, sem aperto ===== */
-@media (max-width:760px){
-  :root{--navh:62px}
-  .nav{gap:8px;padding:8px 12px;align-items:center}
-  .nav-logo img{height:46px}
-  .nav-pill{margin-left:auto;padding:5px 11px;font-size:11px;letter-spacing:1.5px;min-width:0;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .nav-cart{flex:none;padding:8px 13px}
-  .tabs-wrap{top:calc(var(--navh) - 1px + var(--pbh,0px))}
-}
-@media (max-width:380px){.nav-cart span{display:none}.nav-pill{font-size:10px;letter-spacing:1px;padding:5px 9px}}
-/* faixa amarela de promoções removida (as ofertas ficam em Transmissões) */
-.pbar,.pbar.on{display:none!important}
-body.hasPbar{--pbh:0px!important}
-
-/* ===== logo recortada no hero ===== */
-.hero-logo{margin:0 auto 6px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
-@media (max-width:760px){
-  .hero-logo{width:clamp(170px,min(58vw,30vh),290px)}
-  body.hasPbar .hero-copy,.hero-copy{padding-top:70px}
-}
-@media (min-width:761px){
-  .hero-logo{width:clamp(150px,min(23vw,29vh),300px)}
-  body.hasPbar .hero-copy,.hero-copy{padding-top:clamp(52px,8vh,84px)}
-}
-
-/* ===== extras: brilho holográfico, ping, rastreio, segredos ===== */
-.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 48%,rgba(94,196,184,.3) 52%,transparent 65%);transform:translateX(-130%);transition:transform .8s var(--ease);mix-blend-mode:soft-light}
-.card:hover::before{transform:translateX(130%)}
-.nav-logo img,#heroLogo,footer img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.ping{position:fixed;width:10px;height:10px;border:2px solid var(--mustard);border-radius:50%;pointer-events:none;z-index:3500;transform:translate(-50%,-50%);animation:ping .6s ease-out forwards}
-@keyframes ping{to{width:72px;height:72px;opacity:0}}
-.done-card{position:relative;overflow:hidden}
-.done-card>*:not(.dbeam){position:relative}
-.dbeam{position:absolute;left:50%;top:0;width:150px;height:100%;margin-left:-75px;background:linear-gradient(to bottom,rgba(190,255,255,.6),rgba(190,255,255,0));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0;animation:dbeam 1.8s .2s ease-out forwards}
-@keyframes dbeam{30%{opacity:1}100%{opacity:.25}}
-.trk{font:700 12px 'Oswald',sans-serif;letter-spacing:2px;opacity:.9;margin:-2px 0 10px}.trk b{color:var(--mustard)}
-.rain{position:fixed;top:-40px;z-index:3200;pointer-events:none;font-size:28px;animation:rain 2.6s linear forwards}
-@keyframes rain{to{transform:translateY(112vh) rotate(360deg)}}
-.flyby{position:fixed;top:18vh;left:-220px;width:180px;z-index:3200;pointer-events:none;animation:flyby 3.4s ease-in-out forwards}
-@keyframes flyby{50%{transform:translate(55vw,-30px) rotate(6deg)}100%{transform:translate(calc(100vw + 420px),20px) rotate(-4deg)}}
-.shoot{position:fixed;top:12vh;right:-50px;width:36px;height:36px;z-index:90;border:0;background:radial-gradient(circle,#fff 0 3px,transparent 4px);cursor:pointer;animation:shoot 2.6s linear forwards}
-.shoot::after{content:"";position:absolute;left:18px;top:17px;width:100px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);transform:rotate(-27deg);transform-origin:left}
-@keyframes shoot{to{transform:translate(-115vw,58vh)}}
-
-/* ===== hero no PC: tudo cabe na tela (painel de próxima abertura visível) ===== */
-@media (min-width:761px){
-  .hero-logo{width:clamp(90px,min(19vw,15vh),210px)}
-  .hero-title{font-size:clamp(40px,min(11.5vw,17vh),158px)}
-  .hero-title .line{white-space:nowrap}
-  .hero-copy{padding:clamp(64px,11vh,96px) 20px clamp(36px,7vh,104px)}
-  .hero-sub{max-width:720px;margin:clamp(8px,1.6vh,18px) auto clamp(8px,1.6vh,20px)}
-  .hero-copy .launch{margin:clamp(8px,1.6vh,14px) auto clamp(10px,1.8vh,18px)}
-}
-
-/* easter egg: grafite + retrô sci-fi */
-body.alt{background-color:#0b3a40}
-body.alt .nebula{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(242,178,51,.16) 0 7deg,transparent 7deg 18deg),radial-gradient(circle at 15% 80%,rgba(182,242,60,.25),transparent 35%),radial-gradient(circle at 85% 20%,rgba(228,87,46,.4),transparent 40%),#0b3a40}
-body.alt .hero-title,body.alt main h2,body.alt .menu-title{font-family:'Luckiest Guy',cursive;-webkit-text-stroke:2px #140f0c;text-shadow:3px 3px 0 #f4e8c8,7px 7px 0 #140f0c}
-body.alt .kick{font-family:'Rubik Spray Paint',cursive;color:#b6f23c}
-body.alt .card{border:3px solid #140f0c;transform:rotate(-.5deg)}
-body.alt .card:nth-child(even){transform:rotate(.5deg)}
-.alt-fx{overflow:hidden;visibility:hidden;background:#0b3a40}
-.alt-fx.run{visibility:visible;animation:egg 2.7s ease forwards}
-@keyframes egg{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}
-.alt-fx>*{position:absolute;left:50%;translate:-50% 0}
-.egg-sun{width:220vmax;height:220vmax;top:calc(50% - 110vmax);background:repeating-conic-gradient(#f2b233 0 8deg,#e4572e 8deg 16deg);opacity:.55;animation:spin 9s linear infinite}
-@keyframes spin{to{rotate:360deg}}
-.egg-ufo{top:8%;width:min(60vw,280px);animation:drop .7s cubic-bezier(.3,1.6,.5,1) both}
-.egg-ufo svg{width:100%;height:auto}
-@keyframes drop{from{transform:translateY(-60vh)}}
-.egg-beam{top:18%;width:80vw;max-width:520px;height:82%;background:linear-gradient(rgba(182,242,60,.8),transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
-.egg-tag{top:40%;width:100%;text-align:center;font:clamp(56px,16vmin,160px)/1 'Rubik Spray Paint','Luckiest Guy',cursive;color:#f4e8c8;text-shadow:4px 4px 0 #e4572e,9px 9px 0 #140f0c;animation:pop .5s .5s cubic-bezier(.3,1.8,.5,1) both}
-@keyframes pop{from{scale:3;opacity:0}}
-.egg-tape{bottom:12%;white-space:nowrap;background:#f2b233;color:#140f0c;font:700 clamp(14px,3.6vw,22px) Oswald,sans-serif;padding:10px 22px;rotate:-3deg;border:3px solid #140f0c}
-/* botões visíveis */
-.hero-ctas .btn{font-size:18px;border:3px solid #140f0c}
-.hero-ctas{margin:14px auto}
-@media (max-width:760px){.hero-ctas{display:flex;flex-direction:column;gap:12px;width:min(100%,340px)}.hero-ctas .btn{width:100%;justify-content:center;text-align:center;font-size:20px;padding:16px}}
-/* PC: título proporcional à altura da tela */
-@media (min-width:761px){.hero-title{font-size:min(7.5vw,11.5vh)!important}.hero-logo{width:min(21vh,240px)!important}body .hero-copy{padding-top:84px!important}}
-/* celular: título menor para os botões caberem */
-@media (max-width:760px){.hero-title{font-size:min(13vw,7vh)!important}.hero-logo{width:min(46vw,22vh)!important}}
-@media (max-width:760px){.hero-ctas{flex-direction:row!important;flex-wrap:nowrap;gap:8px;width:100%!important;max-width:420px}.hero-ctas .btn{flex:1 1 0;min-width:0;width:auto!important;font-size:clamp(12px,3.6vw,16px)!important;line-height:1.15;padding:13px 6px!important;white-space:normal}}
-/* celular: conteúdo no topo, botões sempre na primeira tela */
-@media (max-width:760px){
-.hero-copy{align-self:start}
-body .hero-copy,body.hasPbar .hero-copy{padding-top:58px!important}
-.hero-logo{width:min(44vw,20vh)!important;margin-bottom:2px!important}
-.hero-title{font-size:min(12.5vw,6.4vh)!important;margin:0!important}
-.hero-ctas{margin:10px auto!important}
-.launch{margin:4px auto 0!important}
-.scroll-hint{display:none}
-}
-/* celular: composição equilibrada na tela inteira */
-@media (max-width:760px){
-body .hero-copy,body.hasPbar .hero-copy{align-self:stretch;width:100%;min-height:100svh;display:flex!important;flex-direction:column;align-items:center;justify-content:center!important;gap:2vh;padding:calc(var(--navh) + 8px) 16px 4vh!important}
-.hero-copy>*{margin:0!important}
-.hero-logo{width:min(62vw,26vh)!important}
-.hero-title{font-size:min(14vw,6.8vh)!important;line-height:.98!important}
-.hero-title .line{padding-top:0!important;padding-bottom:.08em!important}
-.hero-ctas{width:100%!important;max-width:420px!important;gap:12px!important}
-.hero-ctas .btn{min-height:54px;justify-content:center;border-width:2px!important;box-shadow:0 4px 0 #140f0c!important}
-.launch{width:100%!important;max-width:420px}
-}
-/* sugestões 1 a 4 */
-@media (max-width:760px){
-.hero-title{font-size:min(10.2vw,6.4vh)!important;line-height:1.08!important}
-.hero-title .line{display:block;white-space:nowrap}
-.hero-ctas{flex-direction:column!important;align-items:center}
-.hero-ctas .btn{flex:none!important;width:100%!important}
-.hero-ctas .btn-p{min-height:60px;font-size:20px!important}
-.hero-ctas .btn-deals{min-height:44px;font-size:15px!important;background:transparent!important;color:#E8A93A!important;border:2px solid #E8A93A!important;box-shadow:none!important;animation:none!important}
-#launchPanel{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;text-align:left}
-#launchPanel>*{margin:0!important}
-#launchPanel #launchTitle{display:none!important}
-#launchPanel #launchMsg,#launchPanel #launchPromo{width:100%}
-.nav:not(.solid) .nav-logo{visibility:hidden}
-}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -706,7 +596,7 @@ body .hero-copy,body.hasPbar .hero-copy{align-self:stretch;width:100%;min-height
 <div class="nebula"></div>
 <canvas id="space"></canvas>
 <div class="cur" id="cur"></div>
-<div class="alt-fx" id="altFx" aria-hidden="true"><div class="egg-sun"></div><div class="egg-beam"></div><div class="egg-ufo" data-ufo></div><div class="egg-tag">ET<br>INVASÃO!</div><div class="egg-tape">SINAL SECRETO DESBLOQUEADO</div></div>
+<div class="alt-fx" id="altFx" aria-hidden="true"></div>
 
 <div class="pbar" id="pbar" role="button" tabindex="0" aria-live="polite" aria-label="Promoção ativa">
   <div class="pbar-in" id="pbarIn"><span class="pbar-i" id="pbarI"></span><span class="pbar-t" id="pbarT"></span><span class="pbar-cd" id="pbarCd" style="display:none"></span><span class="pbar-go">VER →</span></div>
@@ -738,16 +628,17 @@ body .hero-copy,body.hasPbar .hero-copy{align-self:stretch;width:100%;min-height
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
         <span class="line"><span class="w acc">outro</span> <span class="w">mundo</span></span>
       </h1>
-      <div class="hero-ctas">
-        <a class="btn btn-p" href="#cardapio" data-scroll="#cardapio">🛸 Ver o cardápio</a>
-        <a class="btn btn-deals" id="heroDeals" href="#deals" data-scroll="#deals" style="display:none">📡 Transmissões do dia</a>
-      </div>
+      <p class="hero-sub" id="heroSub">Blend de 120g, suculento do primeiro ao último pedaço. Direto na sua porta.</p>
       <div class="launch visible" id="launchPanel" aria-live="polite">
         <div class="l-k"><i class="l-dot"></i><span id="launchKicker">BASE ET</span></div>
         <div class="l-t" id="launchTitle">Calculando...</div>
         <div class="l-c" id="launchCount">--:--:--</div>
         <div class="l-m" id="launchMsg">Os cozinheiros alienígenas estão abastecendo a nave.</div>
         <div class="l-p" id="launchPromo"></div>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-p" href="#cardapio" data-scroll="#cardapio">🛸 Ver o cardápio</a>
+        <a class="btn btn-deals" id="heroDeals" href="#deals" data-scroll="#deals" style="display:none">📡 Transmissões do dia</a>
       </div>
     </div>
 
@@ -1854,7 +1745,6 @@ function updateStatus(){
   pill.classList.toggle("closed",!open);pill.classList.toggle("warn",closing&&!extra);
   if(open)$("#navPillT").textContent=mad?"ABERTO · MADRUGADA":(closing&&!extra?"FECHA EM "+left+" MIN":"ABERTO");
   else{const nt=new Date(nextOpening().getTime()+UTC*36e5),h=nt.getUTCHours(),m=nt.getUTCMinutes();$("#navPillT").textContent="ABRE "+pad2(h)+"H"+(m?pad2(m):"");}
-  {const d=$("#logoDot");if(d){d.className="logo-dot"+(open?"":" closed")+(closing&&!extra?" warn":"");d.parentNode.title=$("#navPillT").textContent;}}
   const lp=$("#launchPanel"),cnt=$("#launchCount"),msg=$("#launchMsg"),prm=$("#launchPromo");
   lp.classList.remove("soon","opened");
   if(open){
@@ -2096,7 +1986,6 @@ function renderDeals(){
   $("#dealsRow").innerHTML=cards.map((c,i)=>`<article class="deal" data-tone="${i%6}" data-go="${c.go}"><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}</div>${c.now?"":""}<span class="go">Ver no cardápio →</span></article>`).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
   sec.style.display=cards.length?"":"none";
   $("#heroDeals").style.display=cards.length?"":"none";
-  {const q=$("#qDeals");if(q){q.hidden=!cards.length;$("#qDealsN").textContent=cards.length||"";}}
 }
 function renderAll(quiet){
   try{renderMenu(quiet);renderDeals();renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
@@ -2163,15 +2052,13 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");
 
 /* ================== EASTER EGG: tema alternativo (3 toques na logo) ================== */
 const pal={a:"#E8A93A",b:"#EDE1C8"};
-function altFonts(){if(document.getElementById("altFonts"))return;const l=document.createElement("link");l.id="altFonts";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&family=Luckiest+Guy&family=Permanent+Marker&display=swap";document.head.appendChild(l);}
 function setAlt(on,fx){
   document.body.classList.toggle("alt",on);
-  pal.a=on?"#b6f23c":"#E8A93A";pal.b=on?"#f4e8c8":"#EDE1C8";
-  if(on)altFonts();
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",on?"#0b3a40":"#0A1420");
+  pal.a=on?"#fcee09":"#E8A93A";pal.b=on?"#bff9ff":"#EDE1C8";
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",on?"#07070d":"#0A1420");
   try{localStorage.setItem("et_alt",on?"1":"0");}catch(e){}
-  if(fx&&!RM){const f=$("#altFx");f.classList.remove("run");void f.offsetWidth;f.classList.add("run");clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove("run"),2700);}
-  if(fx){toast(on?"🛸 Invasão ET: modo grafite ligado":"🛸 De volta à órbita");try{navigator.vibrate&&navigator.vibrate(on?[30,40,60]:40);}catch(e){}}
+  if(fx&&!RM){const f=$("#altFx");f.classList.remove("run");void f.offsetWidth;f.classList.add("run");}
+  if(fx){toast(on?"⚡ NIGHT CITY: modo neon ligado":"🛸 De volta à órbita");try{navigator.vibrate&&navigator.vibrate(on?[30,40,60]:40);}catch(e){}}
 }
 function setupAlt(){
   let on=false;try{on=localStorage.getItem("et_alt")==="1";}catch(e){}
@@ -2313,7 +2200,6 @@ function playIntro(){
 function injectArt(){
   $$("[data-ufo]").forEach(e=>e.innerHTML=UFO);
   $("#abductee").innerHTML=burgerSVG(2);
-  
   $("#anatBurger").innerHTML=burgerSVG(3);
   $$(".ph-art").forEach(e=>e.innerHTML=burgerSVG(Number(e.dataset.art)));
 }
