@@ -605,12 +605,6 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .tabs-wrap{top:calc(var(--navh) - 1px + var(--pbh,0px))}
 
 
-  /* transmissões: carrossel deslizante */
-  .deals{padding-top:clamp(56px,10vw,90px)}
-  .deals-row{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,330px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1*clamp(16px,4vw,50px));padding:2px clamp(16px,4vw,50px) 14px;scroll-padding-inline:clamp(16px,4vw,50px)}
-  .deals-row::-webkit-scrollbar{display:none}
-  .deal{scroll-snap-align:start;padding:18px}
-  .deal h4{font-size:22px}
 }
 @media (max-width:340px){.qi,.nav-cart{font-size:10px;letter-spacing:0}.nav-cart{width:46px}}
 /* faixa amarela de promoções removida (as ofertas ficam em Transmissões) */
@@ -645,7 +639,7 @@ body.hasPbar{--pbh:0px!important}
 <header class="nav" id="nav">
   <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"><i class="logo-dot" id="logoDot" aria-hidden="true"></i></a>
   <nav class="nav-links" aria-label="Seções">
-    <a href="#anatomy" data-scroll="#anatomy">Como é feito</a>
+    <a href="#phases" data-scroll="#phases">Como é feito</a>
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
     <a href="#visit" data-scroll="#visit">Onde estamos</a>
   </nav>
@@ -712,23 +706,6 @@ body.hasPbar{--pbh:0px!important}
 <section class="mani" id="manifesto">
   <div class="orb a"></div><div class="orb b"></div>
   <p id="mani">Do outro lado da <em>galáxia</em>, direto pra sua mesa. Pão de brioche, <em>blend de 120g</em>, mussarela derretida e cebola caramelizada. Cada burger é uma missão, e a sua começa aqui.</p>
-</section>
-
-<section class="anat" id="anatomy">
-  <div class="anat-pin">
-    <div class="anat-head"><span class="kick">// dissecação alienígena</span><h2>Anatomia de um burger de outro mundo</h2></div>
-    <div class="anat-body">
-      <ol class="steps" id="steps">
-        <li class="st"><span class="n">01</span><div><b>Pão de brioche</b><p>A base macia que segura tudo.</p></div></li>
-        <li class="st"><span class="n">02</span><div><b>Blend de 120g</b><p>Suculento do primeiro ao último pedaço.</p></div></li>
-        <li class="st"><span class="n">03</span><div><b>Mussarela</b><p>Derretida por cima da carne.</p></div></li>
-        <li class="st"><span class="n">04</span><div><b>Mais camadas</b><p>Duplo ou triplo: 2x ou 3x blend com mais mussarela.</p></div></li>
-        <li class="st"><span class="n">05</span><div><b>Cebola, alface e tomate</b><p>Cebola caramelizada, alface, tomate e maionese.</p></div></li>
-        <li class="st"><span class="n">06</span><div><b>Tampa de brioche</b><p>E pronto: sabor de outro mundo.</p></div></li>
-      </ol>
-      <div class="anat-art"><div class="glow"></div><div id="anatBurger"></div><div class="anat-tag">3X BLEND</div></div>
-    </div>
-  </div>
 </section>
 
 <div class="mq-wrap rev" data-mq>
@@ -2206,20 +2183,6 @@ function setupScroll(){
   gsap.to(".mani .orb.a",{y:-160,rotation:40,ease:"none",scrollTrigger:{trigger:".mani",start:"top bottom",end:"bottom top",scrub:true}});
   gsap.to(".mani .orb.b",{y:-90,ease:"none",scrollTrigger:{trigger:".mani",start:"top bottom",end:"bottom top",scrub:true}});
 
-  /* anatomia: o burger se monta camada por camada */
-  const ly=$$("#anatBurger .ly"),steps=$$("#steps .st");
-  const groups=[[0],[1],[2],[3,4,5,6],[7,8,9],[10]];
-  gsap.set(ly,{opacity:0});gsap.set(steps,{opacity:.28,x:-20});gsap.set(".anat-tag",{opacity:0,scale:.6});
-  const a=gsap.timeline({scrollTrigger:{trigger:"#anatomy",start:"top top",end:"+=440%",pin:".anat-pin",scrub:.8,anticipatePin:1}});
-  groups.forEach((g,i)=>{
-    a.fromTo(g.map(k=>ly[k]).filter(Boolean),{y:-340,opacity:0},{y:0,opacity:1,duration:.85,stagger:.16,ease:"back.out(1.5)"},i)
-     .to(steps[i],{opacity:1,x:0,duration:.4},i);
-    if(i>0)a.to(steps[i-1],{opacity:.5,duration:.3},i);
-  });
-  a.to("#anatBurger",{scale:1.06,duration:6,ease:"none"},0)
-   .to(".anat-tag",{opacity:1,scale:1,duration:.5,ease:"back.out(2)"},5.3)
-   .to({},{duration:.7});
-
   /* fases: scroll horizontal */
   const track=$(".ph-track"),dist=()=>Math.max(0,track.scrollWidth-innerWidth);
   const tw=gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#phases",start:"top top",end:()=>"+="+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
@@ -2246,7 +2209,7 @@ function playIntro(){
 function injectArt(){
   $$("[data-ufo]").forEach(e=>e.innerHTML=UFO);
   $("#abductee").innerHTML=burgerSVG(2);
-  $("#anatBurger").innerHTML=burgerSVG(3);
+  
   $$(".ph-art").forEach(e=>e.innerHTML=burgerSVG(Number(e.dataset.art)));
 }
 function finishLoader(){
