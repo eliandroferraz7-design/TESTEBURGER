@@ -661,6 +661,31 @@ body .hero-copy,body.hasPbar .hero-copy{padding-top:58px!important}
 .launch{margin:4px auto 0!important}
 .scroll-hint{display:none}
 }
+/* celular: composição equilibrada na tela inteira */
+@media (max-width:760px){
+body .hero-copy,body.hasPbar .hero-copy{align-self:stretch;width:100%;min-height:100svh;display:flex!important;flex-direction:column;align-items:center;justify-content:center!important;gap:2vh;padding:calc(var(--navh) + 8px) 16px 4vh!important}
+.hero-copy>*{margin:0!important}
+.hero-logo{width:min(62vw,26vh)!important}
+.hero-title{font-size:min(14vw,6.8vh)!important;line-height:.98!important}
+.hero-title .line{padding-top:0!important;padding-bottom:.08em!important}
+.hero-ctas{width:100%!important;max-width:420px!important;gap:12px!important}
+.hero-ctas .btn{min-height:54px;justify-content:center;border-width:2px!important;box-shadow:0 4px 0 #140f0c!important}
+.launch{width:100%!important;max-width:420px}
+}
+/* sugestões 1 a 4 */
+@media (max-width:760px){
+.hero-title{font-size:min(10.2vw,6.4vh)!important;line-height:1.08!important}
+.hero-title .line{display:block;white-space:nowrap}
+.hero-ctas{flex-direction:column!important;align-items:center}
+.hero-ctas .btn{flex:none!important;width:100%!important}
+.hero-ctas .btn-p{min-height:60px;font-size:20px!important}
+.hero-ctas .btn-deals{min-height:44px;font-size:15px!important;background:transparent!important;color:#E8A93A!important;border:2px solid #E8A93A!important;box-shadow:none!important;animation:none!important}
+#launchPanel{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;text-align:left}
+#launchPanel>*{margin:0!important}
+#launchPanel #launchTitle{display:none!important}
+#launchPanel #launchMsg,#launchPanel #launchPromo{width:100%}
+.nav:not(.solid) .nav-logo{visibility:hidden}
+}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
