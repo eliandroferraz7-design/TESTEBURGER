@@ -80,6 +80,20 @@ body.alt .card:nth-child(even){transform:rotate(.5deg)}
 /* celular: título menor para os botões caberem */
 @media (max-width:760px){.hero-title{font-size:min(13vw,7vh)!important}.hero-logo{width:min(46vw,22vh)!important}}
 @media (max-width:760px){.hero-ctas{flex-direction:row!important;flex-wrap:nowrap;gap:8px;width:100%!important;max-width:420px}.hero-ctas .btn{flex:1 1 0;min-width:0;width:auto!important;font-size:clamp(12px,3.6vw,16px)!important;line-height:1.15;padding:13px 6px!important;white-space:normal}}
+.mbar{display:none}
+@media (max-width:760px){
+.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:240;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));background:rgba(10,20,32,.95);border-top:2px solid #E8A93A}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border:2px solid #140f0c;border-radius:30px;font:700 clamp(12px,3.6vw,16px)/1.15 Oswald,sans-serif;text-transform:uppercase;text-decoration:none}
+.mb-a{background:#c84b16;color:#fff}.mb-b{background:#E8A93A;color:#140f0c}
+.hero-copy .hero-ctas{display:none!important}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.scroll-hint{display:none}
+.cartbar{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+#launchPanel{display:flex!important;align-items:center;justify-content:center;flex-wrap:nowrap;gap:8px;width:auto!important;min-width:0;padding:8px 14px!important;white-space:nowrap}
+#launchPanel>*{margin:0!important}
+#launchPanel #launchTitle,#launchPanel #launchMsg,#launchPanel #launchPromo{display:none!important}
+#launchKicker{font-size:11px}#launchCount{font-size:20px!important}
+}
 </style></noscript>
 <style>
 :root{
@@ -690,6 +704,8 @@ body.hasPbar{--pbh:0px!important}
 
 <div class="rail" aria-hidden="true"><svg class="rk" id="rk" viewBox="0 0 24 40"><path d="M12 1c5 6 6 14 5 24l-5 5-5-5C6 15 7 7 12 1z" fill="currentColor"/><path d="M7 24l-5 8 6-2zM17 24l5 8-6-2z" fill="currentColor"/></svg></div>
 <div class="hud" aria-hidden="true">DIST. DA TERRA<b id="hudKm">384.400 km</b></div>
+
+<nav class="mbar" aria-label="Atalhos"><a class="mb-a" href="#cardapio" data-scroll="#cardapio">🛸 Ver o cardápio</a><a class="mb-b" id="mbDeals" href="#deals" data-scroll="#deals" style="display:none">📡 Transmissões do dia</a></nav>
 
 <main>
 
@@ -2349,5 +2365,6 @@ function finishLoader(){
   })();
 })();
 </script>
+<script>(()=>{const h=document.getElementById("heroDeals"),m=document.getElementById("mbDeals"),f=()=>m.style.display=h.style.display==="none"?"none":"";new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["style"]});f();})();</script>
 </body>
 </html>
