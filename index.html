@@ -696,6 +696,14 @@ body .hero-copy,body.hasPbar .hero-copy{align-self:stretch;width:100%;min-height
 .nav:not(.solid) .nav-logo,.nav.solid .ntools{display:none}
 }
 @keyframes pisca{0%,90%,100%{transform:none}95%{transform:scaleY(.2)}}
+@media (max-width:760px){
+.ntools>*{background:#10222f;border:2px solid #E8A93A!important;color:#f4e8c8}
+#etBtn{color:#b6f23c}
+.hero-copy .hero-ctas{flex-direction:row!important;gap:0!important;border:3px solid #f4e8c8;border-radius:40px;overflow:hidden;box-shadow:0 5px 0 #140f0c,0 0 22px rgba(232,169,58,.35)}
+.hero-copy .hero-ctas .btn-p,.hero-copy .hero-ctas .btn-deals{flex:1 1 50%!important;width:50%!important;min-width:0;min-height:58px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;transform:none!important;font-size:clamp(12px,3.7vw,17px)!important;line-height:1.15;white-space:normal;padding:10px 8px!important}
+.hero-copy .hero-ctas .btn-p{background:#d9481c!important;color:#fff7e3!important}
+.hero-copy .hero-ctas .btn-deals{background:#0f7c80!important;color:#fff7e3!important;border-left:3px solid #f4e8c8!important}
+}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -724,7 +732,7 @@ body .hero-copy,body.hasPbar .hero-copy{align-self:stretch;width:100%;min-height
 
 <header class="nav" id="nav">
   <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"></a>
-  <div class="ntools"><a href="https://wa.me/5593991848394?text=Ol%C3%A1%2C%20ET%20Burger!" target="_blank" rel="noopener" aria-label="Chamar a nave no WhatsApp" style="background:#25d366">💬</a><a href="https://instagram.com/etburger2077" target="_blank" rel="noopener" aria-label="Siga o sinal no Instagram" style="background:#e4572e">📸</a><button type="button" id="etBtn" aria-label="Falar com o ET" style="background:#12686e">👽</button></div>
+  <div class="ntools"><a href="https://wa.me/5593991848394?text=Ol%C3%A1%2C%20ET%20Burger!" target="_blank" rel="noopener" aria-label="Chamar a nave no WhatsApp" ><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12.5 12h.01M16.500 12h.01"/></svg></a><a href="https://instagram.com/etburger2077" target="_blank" rel="noopener" aria-label="Siga o sinal no Instagram" ><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></a><button type="button" id="etBtn" aria-label="Falar com o ET" ><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c5 0 8 3 8 7.500C20 15 15 22 12 22S4 15 4 9.500C4 5 7 2 12 2z"/><path d="M7.500 10.500c2.500 0 3.500 1.500 3.500 3.500-2.500 0-3.500-1.500-3.500-3.500zM16.500 10.500c-2.500 0-3.500 1.500-3.500 3.500 2.500 0 3.500-1.500 3.500-3.500z" fill="currentColor"/></svg></button></div>
   <nav class="nav-links" aria-label="Seções">
     <a href="#anatomy" data-scroll="#anatomy">Como é feito</a>
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
