@@ -2364,5 +2364,17 @@ body.alt .card .ribbon{background:#ff003c!important;color:#fff!important;border:
 body.alt .card .tg2{color:#ff8fa6!important;font-style:normal;font-weight:700}
 body.alt .card::before{display:none}
 </style>
+<style>
+/* título em 2 linhas e botões em 1 linha */
+.hero-title .line{display:block!important;white-space:nowrap}
+.hero-ctas{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;gap:10px}
+@media (max-width:760px){
+.hero-title{font-size:min(10.2vw,8vh)!important}
+body.alt .hero-title{font-size:min(8.2vw,6.5vh)!important}
+.hero-title .line{padding-left:0!important;padding-right:0!important}
+.hero-ctas{width:100%;gap:8px}
+.hero-ctas .btn,body.alt .hero-ctas .btn{flex:1 1 0!important;width:auto!important;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.15;font-size:clamp(11px,3.2vw,15px)!important;letter-spacing:0!important;padding:12px 6px!important}
+}
+</style>
 </body>
 </html>
