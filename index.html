@@ -437,28 +437,27 @@ footer .fine{font-size:11.5px;color:#8a8175;letter-spacing:2px;margin-top:14px}
 .done-card p{font:500 15px/1.5 'Oswald',sans-serif;opacity:.92;margin-bottom:18px}
 .done-card button{font:700 15px 'Oswald',sans-serif;background:var(--mustard);color:var(--ink);border:2px solid var(--ink);border-radius:30px;padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 
-/* ===== tema alternativo (easter egg: 3 toques na logo) ===== */
-body.alt{--ink:#05050a;--rust:#ff003c;--rust-2:#cc0030;--teal:#0e0e1a;--teal-2:#08080f;--mustard:#00f0ff;--mustard-2:#00c8d6;--space:#07070d;--cream:#eaf0f7;--cream-2:#9aa3bd;--paper:#fffbd0}
-body.alt .nebula{background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(255,0,60,.30),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(0,240,255,.22),transparent 60%)}
-body.alt .planet{background:radial-gradient(circle at 50% 0%,#ff5c7c 0,#8a0f3a 24%,#2a0f3d 52%,#07070d 82%);box-shadow:0 -12px 70px rgba(0,240,255,.6),inset 0 28px 70px rgba(0,240,255,.25)}
-body.alt .planet::after{filter:hue-rotate(150deg)}
-body.alt .ufo svg,body.alt .ld-ufo svg,body.alt .done-card svg{filter:hue-rotate(-30deg) saturate(1.4)}
-body.alt .beam{background:linear-gradient(to bottom,rgba(200,255,255,.9),rgba(0,240,255,.35) 55%,rgba(0,240,255,0))}
-body.alt .flash{background:#e8ffff}
-body.alt .horizon{background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(0,240,255,.5),transparent 70%)}
-body.alt .horizon::before{background:#fcee09}
-body.alt .menu{background-color:#fcee09}
-body.alt .tabs-wrap{background:#fffde8}
-body.alt .card{background:#fffde8}
-body.alt .card.prem{background:linear-gradient(180deg,#fff7b8,#fffde8)}
-body.alt .menu-title{text-shadow:5px 5px 0 #ff003c}
-body.alt .launch{box-shadow:0 0 28px rgba(0,240,255,.25)}
-body.alt .anat-art .glow{background:radial-gradient(circle,rgba(0,240,255,.3),transparent 65%)}
-body.alt .hero-title .acc{text-shadow:5px 5px 0 #8a0f3a}
-body.alt .visit h2 span{text-shadow:6px 6px 0 #8a0f3a}
-body.alt .drawer{background:#0a0a12}
-body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel],body.alt .fld textarea{background:#12121c}
-.alt-fx{position:fixed;inset:0;z-index:3000;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,240,255,.3) 0 2px,transparent 2px 6px),#fcee09}
+/* ===== tema alternativo (easter egg: 3 toques na logo) = visual da logo: grafite/spray ===== */
+body.alt{--ink:#161008;--rust:#EE4B2B;--rust-2:#C93A1D;--teal:#1F6B7A;--teal-2:#164E5A;--mustard:#F5B82E;--mustard-2:#D99A12;--space:#0B2E3A;--cream:#FBEBC4;--cream-2:#E9D6A0;--paper:#FFF3D2}
+body.alt::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.4;background-image:radial-gradient(rgba(251,235,196,.6) 1px,transparent 1.7px),radial-gradient(rgba(245,184,46,.5) 1.3px,transparent 2.1px),radial-gradient(rgba(238,75,43,.4) 1.2px,transparent 2px);background-size:19px 19px,41px 41px,67px 67px;background-position:0 0,13px 21px,29px 9px}
+body.alt .nebula{background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(238,75,43,.28),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(245,184,46,.22),transparent 60%)}
+body.alt .planet{background:radial-gradient(circle at 50% 0%,#F5B82E 0,#EE4B2B 14%,#1F6B7A 34%,#164E5A 58%,#0B2E3A 84%);box-shadow:0 -12px 70px rgba(245,184,46,.6),inset 0 28px 70px rgba(245,184,46,.3)}
+body.alt .planet::after{filter:none}
+body.alt .beam{background:linear-gradient(to bottom,rgba(255,236,150,.95),rgba(245,184,46,.45) 55%,rgba(245,184,46,0))}
+body.alt .flash{background:#fff3c4}
+body.alt .horizon{background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(245,184,46,.55),transparent 70%)}
+body.alt .nav.solid{background:rgba(11,46,58,.94)}
+body.alt .card{box-shadow:6px 6px 0 var(--ink)}
+body.alt .card:hover{box-shadow:9px 10px 0 var(--rust)}
+body.alt .card.prem{background:linear-gradient(180deg,#FFE7A8,var(--paper))}
+body.alt .hero-title{color:var(--cream);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+body.alt .hero-title .acc{color:var(--rust);text-shadow:6px 6px 0 var(--ink)}
+body.alt .menu-title{color:var(--rust);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+body.alt .visit h2 span{text-shadow:6px 6px 0 var(--ink)}
+body.alt .launch{background:rgba(11,46,58,.9);border-color:var(--mustard);box-shadow:5px 5px 0 var(--ink)}
+body.alt .drawer{background:#0F3A47}
+body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel],body.alt .fld textarea{background:#0F3A47}
+.alt-fx{position:fixed;inset:0;z-index:3000;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#F5B82E 0,#EE4B2B 38%,#1F6B7A 70%,#0B2E3A)}
 .alt-fx.run{animation:altfx .8s ease-out}
 @keyframes altfx{0%{opacity:.85}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
@@ -610,6 +609,19 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 /* faixa amarela de promoções removida (as ofertas ficam em Transmissões) */
 .pbar,.pbar.on{display:none!important}
 body.hasPbar{--pbh:0px!important}
+
+/* ===== logo nova: maior, mais para cima; topo mobile só com logo + carrinho ===== */
+.hero-logo{margin-bottom:2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))}
+@media (max-width:760px){
+  .hero-logo{width:clamp(160px,min(60vw,32vh),270px)}
+  body.hasPbar .hero-copy,.hero-copy{padding-top:60px}
+  .nav-logo img{height:44px}
+  .nav-cart{margin-left:auto}
+}
+@media (min-width:761px){
+  .hero-logo{width:clamp(150px,min(24vw,28vh),300px)}
+  body.hasPbar .hero-copy,.hero-copy{padding-top:clamp(52px,8vh,84px)}
+}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -644,10 +656,6 @@ body.hasPbar{--pbh:0px!important}
     <a href="#visit" data-scroll="#visit">Onde estamos</a>
   </nav>
   <span class="nav-pill" id="navPill"><i></i><span id="navPillT">ABERTO</span></span>
-  <nav class="qnav" aria-label="Atalhos rápidos">
-    <a class="qi q-menu" href="#cardapio" data-scroll="#cardapio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M4 18h16v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>Cardápio</span></a>
-    <a class="qi q-deals" id="qDeals" href="#deals" data-scroll="#deals" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg><span>Transmissões</span><b id="qDealsN"></b></a>
-  </nav>
   <button class="nav-cart" id="navCart" type="button" aria-label="Abrir pedido"><span class="e">🛸</span><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.61L23 6H6"/></svg><span>Pedido</span> <b id="navCartN">0</b></button>
 </header>
 
@@ -666,7 +674,6 @@ body.hasPbar{--pbh:0px!important}
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
         <span class="line"><span class="w acc">outro</span> <span class="w">mundo</span></span>
       </h1>
-      <p class="hero-sub" id="heroSub">Blend de 120g, suculento do primeiro ao último pedaço. Direto na sua porta.</p>
       <div class="launch visible" id="launchPanel" aria-live="polite">
         <div class="l-k"><i class="l-dot"></i><span id="launchKicker">BASE ET</span></div>
         <div class="l-t" id="launchTitle">Calculando...</div>
@@ -2077,11 +2084,11 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");
 const pal={a:"#E8A93A",b:"#EDE1C8"};
 function setAlt(on,fx){
   document.body.classList.toggle("alt",on);
-  pal.a=on?"#fcee09":"#E8A93A";pal.b=on?"#bff9ff":"#EDE1C8";
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",on?"#07070d":"#0A1420");
+  pal.a=on?"#F5B82E":"#E8A93A";pal.b=on?"#FBEBC4":"#EDE1C8";
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",on?"#0B2E3A":"#0A1420");
   try{localStorage.setItem("et_alt",on?"1":"0");}catch(e){}
   if(fx&&!RM){const f=$("#altFx");f.classList.remove("run");void f.offsetWidth;f.classList.add("run");}
-  if(fx){toast(on?"⚡ NIGHT CITY: modo neon ligado":"🛸 De volta à órbita");try{navigator.vibrate&&navigator.vibrate(on?[30,40,60]:40);}catch(e){}}
+  if(fx){toast(on?"👽 Modo grafite ET ligado: visual da logo":"🛸 De volta à órbita");try{navigator.vibrate&&navigator.vibrate(on?[30,40,60]:40);}catch(e){}}
 }
 function setupAlt(){
   let on=false;try{on=localStorage.getItem("et_alt")==="1";}catch(e){}
