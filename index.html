@@ -467,10 +467,9 @@ body.alt .btn-p:hover{box-shadow:6px 6px 0 var(--ink),10px 10px 0 var(--neon)}
 body.alt .btn-p:active{box-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--neon)}
 body.alt .btn-deals{background:var(--mustard);color:var(--ink);box-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--hot)}
 body.alt .launch{background:rgba(7,34,43,.9);border-color:var(--neon);box-shadow:0 0 22px rgba(0,240,255,.35),5px 5px 0 var(--ink)}
-body.alt .logo-poster{box-shadow:0 0 0 3px var(--neon),0 0 30px rgba(0,240,255,.6),8px 8px 0 var(--hot)}
-body.alt .logo-poster,body.alt .nav-logo img{animation:altglow 3.2s ease-in-out infinite}
+body.alt .hero-logo,body.alt .nav-logo img{animation:altglow 3.2s ease-in-out infinite}
 @keyframes altglow{0%,100%{filter:drop-shadow(0 0 10px rgba(0,240,255,.55)) drop-shadow(0 0 26px rgba(255,46,99,.35))}50%{filter:drop-shadow(0 0 16px rgba(255,199,44,.7)) drop-shadow(0 0 34px rgba(0,240,255,.45))}}
-@media (prefers-reduced-motion:reduce){body.alt .logo-poster,body.alt .nav-logo img{animation:none}}
+@media (prefers-reduced-motion:reduce){body.alt .hero-logo,body.alt .nav-logo img{animation:none}}
 body.alt .drawer{background:#08262F;border-left-color:var(--neon)}
 body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel],body.alt .fld textarea{background:#0A3040}
 .alt-fx{position:fixed;inset:0;z-index:3000;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,240,255,.4) 0 2px,transparent 2px 6px),radial-gradient(circle at 50% 50%,#FFC72C 0,#FF2E63 40%,#1F6B7A 72%,#07222B)}
@@ -592,62 +591,30 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .card:not(.combo) .card-body{padding:14px 16px 16px}
 }
 
-/* ===== MOBILE: atalhos no topo + cardápio/transmissões sem aperto ===== */
-.qnav{display:none}
-.logo-dot,.nav-cart .s{display:none}
+/* ===== topo mobile: logo + ABERTO + carrinho, sem aperto ===== */
 @media (max-width:760px){
-  :root{--navh:56px}
-  .nav{gap:4px;padding:6px 10px;align-items:center}
-  .nav-logo{position:relative;flex:none;margin-right:6px}
-  .nav-logo img{height:36px}
-  .logo-dot{display:block;position:absolute;right:-3px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#8de8a1;border:2px solid #0A1420;box-shadow:0 0 6px #8de8a1}
-  .logo-dot.closed{background:#8a8175;box-shadow:none}
-  .logo-dot.warn{background:#ff5b38;box-shadow:0 0 6px #ff5b38}
-  .nav-pill{display:none}
-  .qnav{display:contents}
-  .qi,.nav-cart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;border-radius:10px;border:0;text-decoration:none;position:relative;font:600 11px/1.2 'Oswald',sans-serif;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-shadow:none;-webkit-tap-highlight-color:transparent}
-  .qi{flex:1 1 0;min-width:0}
-  .qi svg,.nav-cart .s{display:block;width:21px;height:21px}
-  .q-menu{background:var(--rust);color:var(--cream)}
-  .q-deals{background:var(--mustard);color:var(--ink)}
-  .q-deals[hidden]{display:none}
-  .qi b,.nav-cart b{position:absolute;top:1px;right:5px;display:grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:11px;line-height:1}
-  .q-deals b{background:var(--ink);color:var(--mustard)}
-  .qi b:empty{display:none}
-  .nav-cart{flex:none;width:54px;background:transparent;color:var(--cream)}
-  .nav-cart .e{display:none}
-  .nav-cart b{background:var(--rust);color:var(--cream);right:6px}
+  :root{--navh:62px}
+  .nav{gap:8px;padding:8px 12px;align-items:center}
+  .nav-logo img{height:46px}
+  .nav-pill{margin-left:auto;padding:5px 11px;font-size:11px;letter-spacing:1.5px;min-width:0;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav-cart{flex:none;padding:8px 13px}
   .tabs-wrap{top:calc(var(--navh) - 1px + var(--pbh,0px))}
-
-
 }
-@media (max-width:340px){.qi,.nav-cart{font-size:10px;letter-spacing:0}.nav-cart{width:46px}}
+@media (max-width:380px){.nav-cart span{display:none}.nav-pill{font-size:10px;letter-spacing:1px;padding:5px 9px}}
 /* faixa amarela de promoções removida (as ofertas ficam em Transmissões) */
 .pbar,.pbar.on{display:none!important}
 body.hasPbar{--pbh:0px!important}
 
-/* ===== logo original em "pôster" no topo + decoração street / retro sci-fi ===== */
-.logo-poster{position:relative;width:clamp(200px,min(62vw,31vh),300px);margin:0 auto 14px;transform:rotate(-2deg);border:3px solid var(--ink);border-radius:18px;background:#FCEBC4;box-shadow:6px 6px 0 var(--mustard),12px 12px 0 var(--rust)}
-.logo-poster .hero-logo{display:block;width:100%;margin:0;filter:none;border-radius:15px}
-.logo-poster::before{content:"";position:absolute;left:-20vw;right:-20vw;top:42%;height:26px;transform:rotate(-6deg);z-index:-1;background:repeating-linear-gradient(-45deg,#120C08 0 14px,#FFC72C 14px 28px);border-block:2px solid #120C08}
-.logo-poster::after{content:"";position:absolute;top:-13px;left:50%;width:88px;height:26px;margin-left:-44px;transform:rotate(3deg);z-index:3;background:rgba(255,199,44,.88);border:1px solid rgba(0,0,0,.28);box-shadow:0 2px 4px rgba(0,0,0,.25)}
-.dk{position:absolute;pointer-events:none;z-index:3}
-.dk-star{width:34px;height:34px;animation:dkTw 2.8s ease-in-out infinite}
-.dk1{left:-32px;top:-12px}.dk2{right:-28px;bottom:28%;animation-delay:1.1s}
-@keyframes dkTw{0%,100%{transform:scale(.8) rotate(0);opacity:.7}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
-.dk-st{font:700 12px/1 'Oswald',sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
-.s1{left:-22px;bottom:-16px;background:var(--mustard);color:var(--ink);transform:rotate(-6deg)}
-.s2{right:-18px;top:14px;background:var(--rust);color:var(--cream);transform:rotate(7deg)}
-@media (prefers-reduced-motion:reduce){.dk-star{animation:none}}
-.nav-logo img{border-radius:10px;border:2px solid var(--ink)}
-footer img{border-radius:16px}
+/* ===== logo recortada no hero ===== */
+.hero-logo{margin:0 auto 6px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
 @media (max-width:760px){
-  body.hasPbar .hero-copy,.hero-copy{padding-top:60px}
-  .nav-logo img{height:44px}
-  .nav-cart{margin-left:auto}
-  .dk-st{font-size:11px;padding:5px 8px}
+  .hero-logo{width:clamp(170px,min(58vw,30vh),290px)}
+  body.hasPbar .hero-copy,.hero-copy{padding-top:70px}
 }
-@media (min-width:761px){body.hasPbar .hero-copy,.hero-copy{padding-top:clamp(52px,8vh,84px)}}
+@media (min-width:761px){
+  .hero-logo{width:clamp(150px,min(23vw,29vh),300px)}
+  body.hasPbar .hero-copy,.hero-copy{padding-top:clamp(52px,8vh,84px)}
+}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -675,14 +642,14 @@ footer img{border-radius:16px}
 </div>
 
 <header class="nav" id="nav">
-  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"><i class="logo-dot" id="logoDot" aria-hidden="true"></i></a>
+  <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"></a>
   <nav class="nav-links" aria-label="Seções">
     <a href="#phases" data-scroll="#phases">Como é feito</a>
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
     <a href="#visit" data-scroll="#visit">Onde estamos</a>
   </nav>
   <span class="nav-pill" id="navPill"><i></i><span id="navPillT">ABERTO</span></span>
-  <button class="nav-cart" id="navCart" type="button" aria-label="Abrir pedido"><span class="e">🛸</span><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.61L23 6H6"/></svg><span>Pedido</span> <b id="navCartN">0</b></button>
+  <button class="nav-cart" id="navCart" type="button" aria-label="Abrir pedido">🛸 <span>Pedido</span> <b id="navCartN">0</b></button>
 </header>
 
 <div class="rail" aria-hidden="true"><svg class="rk" id="rk" viewBox="0 0 24 40"><path d="M12 1c5 6 6 14 5 24l-5 5-5-5C6 15 7 7 12 1z" fill="currentColor"/><path d="M7 24l-5 8 6-2zM17 24l5 8-6-2z" fill="currentColor"/></svg></div>
@@ -695,13 +662,7 @@ footer img{border-radius:16px}
     <div class="planet"></div>
 
     <div class="hero-copy">
-      <div class="logo-poster">
-        <img class="hero-logo" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
-        <svg class="dk dk-star dk1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.5 5 10.7 12 12-7 1.3-11.2 5.5-12 12-.8-6.5-5-10.7-12-12C7 10.7 11.2 6.5 12 0z" fill="#FF4A1C"/></svg>
-        <svg class="dk dk-star dk2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.5 5 10.7 12 12-7 1.3-11.2 5.5-12 12-.8-6.5-5-10.7-12-12C7 10.7 11.2 6.5 12 0z" fill="#00F0FF"/></svg>
-        <span class="dk dk-st s1">👽 Outro mundo</span>
-        <span class="dk dk-st s2">🛸 2077</span>
-      </div>
+      <img class="hero-logo" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
       <h1 class="hero-title">
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
         <span class="line"><span class="w acc">outro</span> <span class="w">mundo</span></span>
