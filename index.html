@@ -467,9 +467,10 @@ body.alt .btn-p:hover{box-shadow:6px 6px 0 var(--ink),10px 10px 0 var(--neon)}
 body.alt .btn-p:active{box-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--neon)}
 body.alt .btn-deals{background:var(--mustard);color:var(--ink);box-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--hot)}
 body.alt .launch{background:rgba(7,34,43,.9);border-color:var(--neon);box-shadow:0 0 22px rgba(0,240,255,.35),5px 5px 0 var(--ink)}
-body.alt .hero-logo,body.alt .nav-logo img{animation:altglow 3.2s ease-in-out infinite}
+body.alt .logo-poster{box-shadow:0 0 0 3px var(--neon),0 0 30px rgba(0,240,255,.6),8px 8px 0 var(--hot)}
+body.alt .logo-poster,body.alt .nav-logo img{animation:altglow 3.2s ease-in-out infinite}
 @keyframes altglow{0%,100%{filter:drop-shadow(0 0 10px rgba(0,240,255,.55)) drop-shadow(0 0 26px rgba(255,46,99,.35))}50%{filter:drop-shadow(0 0 16px rgba(255,199,44,.7)) drop-shadow(0 0 34px rgba(0,240,255,.45))}}
-@media (prefers-reduced-motion:reduce){body.alt .hero-logo,body.alt .nav-logo img{animation:none}}
+@media (prefers-reduced-motion:reduce){body.alt .logo-poster,body.alt .nav-logo img{animation:none}}
 body.alt .drawer{background:#08262F;border-left-color:var(--neon)}
 body.alt .fld select,body.alt .fld input[type=text],body.alt .fld input[type=tel],body.alt .fld textarea{background:#0A3040}
 .alt-fx{position:fixed;inset:0;z-index:3000;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,240,255,.4) 0 2px,transparent 2px 6px),radial-gradient(circle at 50% 50%,#FFC72C 0,#FF2E63 40%,#1F6B7A 72%,#07222B)}
@@ -625,18 +626,28 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
 .pbar,.pbar.on{display:none!important}
 body.hasPbar{--pbh:0px!important}
 
-/* ===== logo nova: maior, mais para cima; topo mobile só com logo + carrinho ===== */
-.hero-logo{margin-bottom:2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))}
+/* ===== logo original em "pôster" no topo + decoração street / retro sci-fi ===== */
+.logo-poster{position:relative;width:clamp(200px,min(62vw,31vh),300px);margin:0 auto 14px;transform:rotate(-2deg);border:3px solid var(--ink);border-radius:18px;background:#FCEBC4;box-shadow:6px 6px 0 var(--mustard),12px 12px 0 var(--rust)}
+.logo-poster .hero-logo{display:block;width:100%;margin:0;filter:none;border-radius:15px}
+.logo-poster::before{content:"";position:absolute;left:-20vw;right:-20vw;top:42%;height:26px;transform:rotate(-6deg);z-index:-1;background:repeating-linear-gradient(-45deg,#120C08 0 14px,#FFC72C 14px 28px);border-block:2px solid #120C08}
+.logo-poster::after{content:"";position:absolute;top:-13px;left:50%;width:88px;height:26px;margin-left:-44px;transform:rotate(3deg);z-index:3;background:rgba(255,199,44,.88);border:1px solid rgba(0,0,0,.28);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.dk{position:absolute;pointer-events:none;z-index:3}
+.dk-star{width:34px;height:34px;animation:dkTw 2.8s ease-in-out infinite}
+.dk1{left:-32px;top:-12px}.dk2{right:-28px;bottom:28%;animation-delay:1.1s}
+@keyframes dkTw{0%,100%{transform:scale(.8) rotate(0);opacity:.7}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.dk-st{font:700 12px/1 'Oswald',sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.s1{left:-22px;bottom:-16px;background:var(--mustard);color:var(--ink);transform:rotate(-6deg)}
+.s2{right:-18px;top:14px;background:var(--rust);color:var(--cream);transform:rotate(7deg)}
+@media (prefers-reduced-motion:reduce){.dk-star{animation:none}}
+.nav-logo img{border-radius:10px;border:2px solid var(--ink)}
+footer img{border-radius:16px}
 @media (max-width:760px){
-  .hero-logo{width:clamp(150px,min(56vw,28vh),250px)}
   body.hasPbar .hero-copy,.hero-copy{padding-top:60px}
   .nav-logo img{height:44px}
   .nav-cart{margin-left:auto}
+  .dk-st{font-size:11px;padding:5px 8px}
 }
-@media (min-width:761px){
-  .hero-logo{width:clamp(140px,min(22vw,27vh),280px)}
-  body.hasPbar .hero-copy,.hero-copy{padding-top:clamp(52px,8vh,84px)}
-}
+@media (min-width:761px){body.hasPbar .hero-copy,.hero-copy{padding-top:clamp(52px,8vh,84px)}}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -684,7 +695,13 @@ body.hasPbar{--pbh:0px!important}
     <div class="planet"></div>
 
     <div class="hero-copy">
-      <img class="hero-logo" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
+      <div class="logo-poster">
+        <img class="hero-logo" id="heroLogo" src="./logo.png" alt="ET BURGER 2077">
+        <svg class="dk dk-star dk1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.5 5 10.7 12 12-7 1.3-11.2 5.5-12 12-.8-6.5-5-10.7-12-12C7 10.7 11.2 6.5 12 0z" fill="#FF4A1C"/></svg>
+        <svg class="dk dk-star dk2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.5 5 10.7 12 12-7 1.3-11.2 5.5-12 12-.8-6.5-5-10.7-12-12C7 10.7 11.2 6.5 12 0z" fill="#00F0FF"/></svg>
+        <span class="dk dk-st s1">👽 Outro mundo</span>
+        <span class="dk dk-st s2">🛸 2077</span>
+      </div>
       <h1 class="hero-title">
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
         <span class="line"><span class="w acc">outro</span> <span class="w">mundo</span></span>
