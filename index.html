@@ -576,36 +576,68 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .card:not(.combo) .card-art svg{width:min(150px,55%)}
   .card:not(.combo) .card-body{padding:14px 16px 16px}
 }
-
-/* ===== topo mobile: logo + ABERTO + carrinho, sem aperto ===== */
-@media (max-width:760px){
-  :root{--navh:62px}
-  .nav{gap:8px;padding:8px 12px;align-items:center}
-  .nav-logo img{height:46px}
-  .nav-pill{margin-left:auto;padding:5px 11px;font-size:11px;letter-spacing:1.5px;min-width:0;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .nav-cart{flex:none;padding:8px 13px}
-  .tabs-wrap{top:calc(var(--navh) - 1px + var(--pbh,0px))}
-}
-@media (max-width:380px){.nav-cart span{display:none}.nav-pill{font-size:10px;letter-spacing:1px;padding:5px 9px}}
-/* faixa amarela de promoções removida (as ofertas ficam em Transmissões) */
-.pbar,.pbar.on{display:none!important}
-body.hasPbar{--pbh:0px!important}
-
-/* ===== logo recortada no hero ===== */
-.hero-logo{margin:0 auto 6px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
-@media (max-width:760px){
-  .hero-logo{width:clamp(170px,min(58vw,30vh),290px)}
-  body.hasPbar .hero-copy,.hero-copy{padding-top:70px}
-}
-@media (min-width:761px){
-  .hero-logo{width:clamp(150px,min(23vw,29vh),300px)}
-  body.hasPbar .hero-copy,.hero-copy{padding-top:clamp(52px,8vh,84px)}
-}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style id="et-anim-css">
+/* ===== ET BURGER · camada extra de animações (aditiva) ===== */
+html.et-flying .fly{display:none!important}
+.et-fly{position:fixed;left:0;top:0;width:64px;margin:-32px 0 0 -32px;pointer-events:none;z-index:705;filter:drop-shadow(3px 4px 0 rgba(26,20,16,.35))}
+.et-fly svg{width:100%;height:auto;display:block}
+.et-p{position:fixed;left:0;top:0;margin:-9px 0 0 -9px;font-size:16px;line-height:1;pointer-events:none;z-index:710}
+.add.et-ok,[data-combo-add].et-ok{background:#2f9e5f!important;color:#fff!important;animation:etOk .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes etOk{0%{transform:scale(.88)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.cb-info{transform-origin:left center}
+.cb-info.et-catch{animation:etCatch .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes etCatch{40%{transform:scale(1.14)}}
+.et-ufo{display:inline-block}
+.done{overflow:hidden}.done-card{z-index:1}
+.et-sub{font:700 16px 'Oswald',sans-serif;color:var(--mustard);min-height:1.5em;margin:-2px 0 10px;letter-spacing:.4px}
+.et-streak{position:absolute;top:-25%;width:2px;height:90px;z-index:0;pointer-events:none;background:linear-gradient(transparent,rgba(190,255,255,.7));animation:etStr linear infinite}
+@keyframes etStr{to{transform:translateY(150vh)}}
+/* skeleton do cardápio */
+.et-sk{min-height:150px;border-radius:16px;border:2px solid rgba(26,20,16,.25);background:linear-gradient(100deg,rgba(26,20,16,.06) 30%,rgba(255,255,255,.5) 50%,rgba(26,20,16,.06) 70%) rgba(26,20,16,.06);background-size:220% 100%;animation:etSk 1.2s linear infinite}
+@keyframes etSk{to{background-position:-220% 0}}
+/* contagem regressiva estilo flip */
+.fd{display:inline-block;position:relative}
+.fd .o{position:absolute;left:0;top:0;animation:etFo .38s ease-in forwards}
+.fd.flip .n{display:inline-block;animation:etFn .38s cubic-bezier(.2,1.3,.4,1)}
+@keyframes etFo{to{transform:translateY(-70%);opacity:0}}
+@keyframes etFn{from{transform:translateY(70%);opacity:0}}
+/* radar do endereço */
+.v-grid .v-card:first-child{position:relative}
+.et-radar{position:absolute;top:18px;right:18px;width:14px;height:14px;display:none}
+.et-radar.on{display:block}
+.et-radar b{position:absolute;inset:3px;border-radius:50%;background:#8de8a1;box-shadow:0 0 10px #8de8a1}
+.et-radar i{position:absolute;inset:0;border-radius:50%;border:2px solid #8de8a1;animation:etRad 2.4s ease-out infinite}
+.et-radar i+i{animation-delay:1.2s}
+@keyframes etRad{from{transform:scale(.4);opacity:.9}to{transform:scale(3.4);opacity:0}}
+/* foguete: voltar ao topo */
+.et-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:240;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--mustard);box-shadow:3px 3px 0 var(--rust);cursor:pointer;display:grid;place-items:center;font-size:24px;opacity:0;transform:translateY(24px) scale(.6);pointer-events:none;transition:opacity .3s,transform .4s var(--ease),bottom .4s var(--ease)}
+.et-top.on{opacity:1;transform:none;pointer-events:auto}
+.cartbar.show ~ .et-top{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.et-top .rk{display:block;rotate:-45deg;transition:translate .3s}
+.et-top:hover .rk{translate:3px -3px}
+.et-top .fl{position:absolute;left:50%;bottom:-8px;width:10px;height:0;margin-left:-5px;border-radius:0 0 50% 50%;background:linear-gradient(#ffd978,#ff5b38,transparent);transition:height .2s}
+.et-top.go .fl{height:28px;animation:etFl .12s linear infinite alternate}
+.et-top.go .rk{animation:etRum .08s linear infinite}
+@keyframes etFl{to{height:20px;opacity:.8}}
+@keyframes etRum{50%{translate:1px 1px}}
+/* hover do card: burger "abre" as camadas (PC) */
+.card-art svg.burger .ly{transition:transform .45s var(--ease)}
+@media(hover:hover){.card:hover .card-art svg.burger .ly{transform:translateY(calc(var(--i,0)*-3px - 4px))}}
+.ly:nth-child(1){--i:0}.ly:nth-child(2){--i:1}.ly:nth-child(3){--i:2}.ly:nth-child(4){--i:3}.ly:nth-child(5){--i:4}.ly:nth-child(6){--i:5}.ly:nth-child(7){--i:6}.ly:nth-child(8){--i:7}.ly:nth-child(9){--i:8}.ly:nth-child(10){--i:9}.ly:nth-child(11){--i:10}.ly:nth-child(12){--i:11}.ly:nth-child(13){--i:12}.ly:nth-child(14){--i:13}.ly:nth-child(15){--i:14}.ly:nth-child(16){--i:15}
+/* toque no celular */
+@media(hover:none){.card:active{transform:scale(.975)}.add:active,[data-combo-add]:active{transform:scale(.94)}}
+/* selo de promoção balança de vez em quando */
+@media(prefers-reduced-motion:no-preference){
+  .pseal.on svg{animation:etShake 7s ease-in-out 3s infinite}
+}
+@keyframes etShake{0%,88%,100%{transform:none}90%{transform:rotate(-9deg) scale(1.06)}93%{transform:rotate(8deg) scale(1.06)}96%{transform:rotate(-5deg)}98%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.et-radar i,.et-sk,.et-streak{animation:none}.card-art svg.burger .ly{transition:none}}
+</style>
 </head>
 <body>
 
@@ -630,7 +662,7 @@ body.hasPbar{--pbh:0px!important}
 <header class="nav" id="nav">
   <a class="nav-logo" href="#hero" data-scroll="#hero" aria-label="ET BURGER 2077"><img src="./logo.png" alt="ET BURGER 2077"></a>
   <nav class="nav-links" aria-label="Seções">
-    <a href="#phases" data-scroll="#phases">Como é feito</a>
+    <a href="#anatomy" data-scroll="#anatomy">Como é feito</a>
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
     <a href="#visit" data-scroll="#visit">Onde estamos</a>
   </nav>
@@ -653,6 +685,7 @@ body.hasPbar{--pbh:0px!important}
         <span class="line"><span class="w">Sabor</span> <span class="w">de</span></span>
         <span class="line"><span class="w acc">outro</span> <span class="w">mundo</span></span>
       </h1>
+      <p class="hero-sub" id="heroSub">Blend de 120g, suculento do primeiro ao último pedaço. Direto na sua porta.</p>
       <div class="launch visible" id="launchPanel" aria-live="polite">
         <div class="l-k"><i class="l-dot"></i><span id="launchKicker">BASE ET</span></div>
         <div class="l-t" id="launchTitle">Calculando...</div>
@@ -692,6 +725,23 @@ body.hasPbar{--pbh:0px!important}
 <section class="mani" id="manifesto">
   <div class="orb a"></div><div class="orb b"></div>
   <p id="mani">Do outro lado da <em>galáxia</em>, direto pra sua mesa. Pão de brioche, <em>blend de 120g</em>, mussarela derretida e cebola caramelizada. Cada burger é uma missão, e a sua começa aqui.</p>
+</section>
+
+<section class="anat" id="anatomy">
+  <div class="anat-pin">
+    <div class="anat-head"><span class="kick">// dissecação alienígena</span><h2>Anatomia de um burger de outro mundo</h2></div>
+    <div class="anat-body">
+      <ol class="steps" id="steps">
+        <li class="st"><span class="n">01</span><div><b>Pão de brioche</b><p>A base macia que segura tudo.</p></div></li>
+        <li class="st"><span class="n">02</span><div><b>Blend de 120g</b><p>Suculento do primeiro ao último pedaço.</p></div></li>
+        <li class="st"><span class="n">03</span><div><b>Mussarela</b><p>Derretida por cima da carne.</p></div></li>
+        <li class="st"><span class="n">04</span><div><b>Mais camadas</b><p>Duplo ou triplo: 2x ou 3x blend com mais mussarela.</p></div></li>
+        <li class="st"><span class="n">05</span><div><b>Cebola, alface e tomate</b><p>Cebola caramelizada, alface, tomate e maionese.</p></div></li>
+        <li class="st"><span class="n">06</span><div><b>Tampa de brioche</b><p>E pronto: sabor de outro mundo.</p></div></li>
+      </ol>
+      <div class="anat-art"><div class="glow"></div><div id="anatBurger"></div><div class="anat-tag">3X BLEND</div></div>
+    </div>
+  </div>
 </section>
 
 <div class="mq-wrap rev" data-mq>
@@ -1752,7 +1802,6 @@ function updateStatus(){
   pill.classList.toggle("closed",!open);pill.classList.toggle("warn",closing&&!extra);
   if(open)$("#navPillT").textContent=mad?"ABERTO · MADRUGADA":(closing&&!extra?"FECHA EM "+left+" MIN":"ABERTO");
   else{const nt=new Date(nextOpening().getTime()+UTC*36e5),h=nt.getUTCHours(),m=nt.getUTCMinutes();$("#navPillT").textContent="ABRE "+pad2(h)+"H"+(m?pad2(m):"");}
-  {const d=$("#logoDot");if(d){d.className="logo-dot"+(open?"":" closed")+(closing&&!extra?" warn":"");d.parentNode.title=$("#navPillT").textContent;}}
   const lp=$("#launchPanel"),cnt=$("#launchCount"),msg=$("#launchMsg"),prm=$("#launchPromo");
   lp.classList.remove("soon","opened");
   if(open){
@@ -1994,7 +2043,6 @@ function renderDeals(){
   $("#dealsRow").innerHTML=cards.map((c,i)=>`<article class="deal" data-tone="${i%6}" data-go="${c.go}"><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}</div>${c.now?"":""}<span class="go">Ver no cardápio →</span></article>`).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
   sec.style.display=cards.length?"":"none";
   $("#heroDeals").style.display=cards.length?"":"none";
-  {const q=$("#qDeals");if(q){q.hidden=!cards.length;$("#qDealsN").textContent=cards.length||"";}}
 }
 function renderAll(quiet){
   try{renderMenu(quiet);renderDeals();renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
@@ -2061,7 +2109,6 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");
 
 /* ================== EASTER EGG: tema alternativo (3 toques na logo) ================== */
 const pal={a:"#E8A93A",b:"#EDE1C8"};
-function altFonts(){if(document.getElementById("altFonts"))return;const l=document.createElement("link");l.id="altFonts";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Permanent+Marker&display=swap";document.head.appendChild(l);}
 function setAlt(on,fx){
   document.body.classList.toggle("alt",on);
   pal.a=on?"#fcee09":"#E8A93A";pal.b=on?"#bff9ff":"#EDE1C8";
@@ -2170,6 +2217,20 @@ function setupScroll(){
   gsap.to(".mani .orb.a",{y:-160,rotation:40,ease:"none",scrollTrigger:{trigger:".mani",start:"top bottom",end:"bottom top",scrub:true}});
   gsap.to(".mani .orb.b",{y:-90,ease:"none",scrollTrigger:{trigger:".mani",start:"top bottom",end:"bottom top",scrub:true}});
 
+  /* anatomia: o burger se monta camada por camada */
+  const ly=$$("#anatBurger .ly"),steps=$$("#steps .st");
+  const groups=[[0],[1],[2],[3,4,5,6],[7,8,9],[10]];
+  gsap.set(ly,{opacity:0});gsap.set(steps,{opacity:.28,x:-20});gsap.set(".anat-tag",{opacity:0,scale:.6});
+  const a=gsap.timeline({scrollTrigger:{trigger:"#anatomy",start:"top top",end:"+=440%",pin:".anat-pin",scrub:.8,anticipatePin:1}});
+  groups.forEach((g,i)=>{
+    a.fromTo(g.map(k=>ly[k]).filter(Boolean),{y:-340,opacity:0},{y:0,opacity:1,duration:.85,stagger:.16,ease:"back.out(1.5)"},i)
+     .to(steps[i],{opacity:1,x:0,duration:.4},i);
+    if(i>0)a.to(steps[i-1],{opacity:.5,duration:.3},i);
+  });
+  a.to("#anatBurger",{scale:1.06,duration:6,ease:"none"},0)
+   .to(".anat-tag",{opacity:1,scale:1,duration:.5,ease:"back.out(2)"},5.3)
+   .to({},{duration:.7});
+
   /* fases: scroll horizontal */
   const track=$(".ph-track"),dist=()=>Math.max(0,track.scrollWidth-innerWidth);
   const tw=gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#phases",start:"top top",end:()=>"+="+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
@@ -2196,7 +2257,7 @@ function playIntro(){
 function injectArt(){
   $$("[data-ufo]").forEach(e=>e.innerHTML=UFO);
   $("#abductee").innerHTML=burgerSVG(2);
-  
+  $("#anatBurger").innerHTML=burgerSVG(3);
   $$(".ph-art").forEach(e=>e.innerHTML=burgerSVG(Number(e.dataset.art)));
 }
 function finishLoader(){
@@ -2266,115 +2327,204 @@ function finishLoader(){
   })();
 })();
 </script>
-<style>
-#cp,#hud{position:fixed;inset:0;pointer-events:none;display:none;font:700 13px/1.7 ui-monospace,Consolas,monospace}
-#cp{z-index:3100}#cp.on{display:block}
-#cp i{position:absolute;left:0;right:0;height:9%;backdrop-filter:hue-rotate(160deg) invert(.8);background:rgba(255,0,60,.25);animation:gl .18s steps(2) infinite}
-@keyframes gl{0%{transform:translateX(-7%)}50%{transform:translateX(9%);background:rgba(0,240,255,.3)}100%{transform:translateX(-3%)}}
-#cp pre{position:absolute;left:6%;right:6%;top:34%;background:#05050aee;color:#00f0ff;border:2px solid #fcee09;padding:16px;font:inherit;white-space:pre-wrap;min-height:128px}
-#cp.term i{display:none}#cp:not(.term) pre{display:none}
-#hud{z-index:900;color:#00f0ff;text-shadow:0 0 6px #00f0ff}body.alt #hud{display:block}
-#hud b{position:absolute;width:26px;height:26px;border:2px solid #fcee09}
-#hud b:nth-of-type(1){left:6px;top:74px;border-width:2px 0 0 2px}#hud b:nth-of-type(2){right:6px;top:74px;border-width:2px 2px 0 0}
-#hud b:nth-of-type(3){left:6px;bottom:6px;border-width:0 0 2px 2px}#hud b:nth-of-type(4){right:6px;bottom:6px;border-width:0 2px 2px 0}
-#hud span{position:absolute;left:12px;bottom:38%;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:2px}
-#hud em{position:absolute;right:10px;top:104px;font-style:normal;font-size:11px;background:#05050acc;padding:3px 7px}
-#hud em::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#ff003c 98%,#333 98%)}
-@media(prefers-reduced-motion:reduce){#cp{display:none!important}}
-</style>
-<div id="cp" aria-hidden="true"><i style="top:12%"></i><i style="top:38%;animation-delay:.05s"></i><i style="top:61%"></i><i style="top:83%;animation-delay:.09s"></i><pre></pre></div>
-<div id="hud" aria-hidden="true"><b></b><b></b><b></b><b></b><span>LAT -1.766 · LON -55.866 · ORIXIMINÁ</span><em>FOME: 98%</em></div>
-<script>(()=>{const c=document.getElementById("cp"),p=c.querySelector("pre"),B=document.body;let was=B.classList.contains("alt"),t=[];
-new MutationObserver(()=>{const on=B.classList.contains("alt");if(on===was)return;was=on;t.forEach(clearTimeout);t=[];c.className="";p.textContent="";if(!on)return;
-const at=(ms,f)=>t.push(setTimeout(f,ms));c.className="on";at(600,()=>c.className="on term");
-["> Invadindo a nave...","> Sinal alienígena detectado","> Implante ocular: ONLINE","> ACESSO LIBERADO 👽"].forEach((l,i)=>at(700+i*420,()=>p.textContent+=l+"\n"));
-at(2700,()=>c.className="on");at(3000,()=>c.className="")}).observe(B,{attributes:true,attributeFilter:["class"]})})();</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&display=swap">
-<style>
-/* ===== modo secreto redesenhado (só body.alt) ===== */
-body.alt{font-family:Rajdhani,sans-serif;background:#07070d}
-body.alt .nebula{background:linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px) 0 0/100% 38px,linear-gradient(90deg,rgba(0,240,255,.09) 1px,transparent 1px) 0 0/38px 100%,radial-gradient(circle at 80% 15%,rgba(255,0,60,.35),transparent 45%),#07070d}
-body.alt .hero-title,body.alt main h2,body.alt .menu-title,body.alt .drawer h3{font-family:Orbitron,sans-serif!important;font-weight:900!important;text-transform:uppercase;-webkit-text-stroke:0}
-body.alt .hero-title{font-size:clamp(30px,9vw,104px)!important;line-height:1.12}
-body.alt .hero-title .line{color:#fcee09!important;text-shadow:4px 0 0 #ff003c,-4px 0 0 #00f0ff!important;animation:tic 3.5s steps(1) infinite}
-@keyframes tic{0%,92%,100%{translate:0}94%{translate:-7px}96%{translate:6px}}
-body.alt main h2,body.alt .menu-title{color:#fcee09!important;text-shadow:3px 0 0 #ff003c,-3px 0 0 #00f0ff!important;font-size:clamp(28px,8vw,56px)!important}
-body.alt .menu-title,body.alt .tabs-wrap{filter:none}
-body.alt .menu{background:#0a0a12!important}
-body.alt .tabs-wrap{background:#fcee09!important}
-body.alt .card,body.alt .card.prem{background:#10101c!important;color:#e8faff!important;border:0!important;border-left:4px solid #fcee09!important;border-radius:0!important;box-shadow:inset 0 0 0 1px rgba(0,240,255,.55)!important;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,16px 100%,0 calc(100% - 16px))}
-body.alt .card h3,body.alt .card h4{font-family:Orbitron,sans-serif!important;color:#00f0ff!important;text-shadow:2px 0 0 rgba(255,0,60,.8)}
-body.alt .card p{color:#b9c6da!important}
-body.alt .card [class*=price]{color:#fcee09!important;font-family:Orbitron,sans-serif}
-body.alt .btn,body.alt .card button,body.alt .nav-cart,body.alt .cartbar{border-radius:0!important;font-family:Orbitron,sans-serif!important;text-transform:uppercase;box-shadow:none!important;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-body.alt .btn,body.alt .card button,body.alt .nav-cart{background:#fcee09!important;color:#05050a!important;border:0!important}
-body.alt .hero-ctas .btn+.btn{background:#00f0ff!important}
-body.alt .launch,body.alt .nav-pill{border-radius:0!important;border:1px solid #00f0ff!important;background:#05050add!important}
-body.alt .mq-wrap{background:repeating-linear-gradient(-45deg,#fcee09 0 18px,#05050a 18px 36px);padding:9px 0}
-body.alt .drawer{border-left:4px solid #fcee09}
-@media(prefers-reduced-motion:reduce){body.alt .hero-title .line{animation:none}}
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&family=Permanent+Marker&display=swap">
-<style>
-/* ===== modo secreto: camada street ===== */
-body.alt .nebula{background:radial-gradient(circle at 8% 22%,rgba(252,238,9,.45),transparent 9%),radial-gradient(circle at 92% 58%,rgba(255,0,200,.5),transparent 16%),radial-gradient(circle at 18% 82%,rgba(0,240,255,.4),transparent 18%),linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px) 0 0/100% 28px,linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px) 0 0/64px 100%,#0b0812!important}
-#rain{display:none}body.alt #rain{display:block;position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.28;background:repeating-linear-gradient(105deg,transparent 0 23px,#00f0ff 23px 24px,transparent 24px 61px);-webkit-mask:repeating-linear-gradient(#000 0 30px,transparent 30px 90px);mask:repeating-linear-gradient(#000 0 30px,transparent 30px 90px);animation:rn .6s linear infinite}
-@keyframes rn{to{-webkit-mask-position:0 90px;mask-position:0 90px}}
-body.alt .kick,body.alt .menu-eye{font-family:'Rubik Spray Paint',cursive!important;color:#ff2bd6!important;font-size:1.3rem!important;text-shadow:0 0 12px #ff2bd6;rotate:-3deg}
-body.alt .hero-copy::before{content:"NIGHT CITY ▮ DISTRITO ET-77";display:inline-block;font:900 12px Orbitron,sans-serif;letter-spacing:3px;color:#00f0ff;background:linear-gradient(90deg,#ff003c 0 8px,#05050aee 8px);border:1px solid #00f0ff;padding:7px 18px 7px 22px;margin-bottom:10px;text-shadow:2px 0 0 rgba(255,0,60,.8);box-shadow:0 0 14px rgba(0,240,255,.45);clip-path:polygon(0 0,100% 0,100% 55%,calc(100% - 12px) 100%,0 100%)}
-body.alt .hero-logo{filter:drop-shadow(5px 0 0 #ff003c) drop-shadow(-5px 0 0 #00f0ff) drop-shadow(0 0 24px #ff2bd6)!important}
-body.alt .card{overflow:hidden;padding-bottom:22px!important}
-body.alt .card{counter-increment:nc}
-body.alt .card::after{content:"NC-" counter(nc,decimal-leading-zero) " // ONLINE";position:absolute;inset:auto 0 0 auto;height:auto;font:700 9px Orbitron,sans-serif;letter-spacing:2px;color:#05050a;background:#00f0ff;padding:2px 10px 2px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%);pointer-events:none;opacity:.9}
-body.alt .card h3,body.alt .card h4{font-family:'Rubik Spray Paint',cursive!important;font-size:1.6rem}
-body.alt main h2,body.alt .menu-title{animation:neon 4s steps(1) infinite}
-@keyframes neon{0%,88%,92%,100%{opacity:1}90%,94%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){body.alt #rain,body.alt main h2,body.alt .menu-title{animation:none}}
-</style>
-<div id="rain" aria-hidden="true"></div>
-<style>
-/* ===== modo secreto: só letras futuristas, alto contraste ===== */
-body.alt,body.alt input,body.alt select,body.alt textarea{font-family:Rajdhani,sans-serif!important}
-body.alt .hero-title,body.alt main h2,body.alt .menu-title,body.alt .drawer h3,body.alt .card h3,body.alt .card h4,body.alt .btn,body.alt .kick,body.alt .menu-eye,body.alt .l-k,body.alt .hero-sub,body.alt .nav-links a,body.alt .tabs-wrap button,body.alt .card [class*=price],body.alt .mq-wrap,body.alt .mq-wrap *{font-family:Orbitron,sans-serif!important}
-body.alt .card h3,body.alt .card h4{font-size:1.2rem!important;font-weight:900!important;color:#fcee09!important;text-shadow:none!important}
-body.alt .card p{color:#fff!important;font-size:1rem;font-weight:500}
-body.alt .card [class*=price]{color:#00f0ff!important}
-body.alt .kick,body.alt .menu-eye,body.alt .l-k{color:#00f0ff!important;font-size:.85rem!important;letter-spacing:3px;rotate:0deg;text-shadow:none!important}
-body.alt .hero-sub{background:#05050a!important;color:#fff!important;font-size:.8rem!important;rotate:0deg;box-shadow:none}
-</style>
-<style>
-/* modo secreto: categorias legíveis */
-body.alt .menu{color:#fff!important}
-body.alt .cat-h,body.alt .tier-h .s{border-bottom:2px solid rgba(0,240,255,.6)!important}
-body.alt .cat-t,body.alt .tier-h .t{font-family:Orbitron,sans-serif!important;font-weight:900;color:#fcee09!important;text-shadow:2px 0 0 #ff003c}
-body.alt .cat-s,body.alt .tier-h .s{font-family:Rajdhani,sans-serif!important;font-weight:700;color:#00f0ff!important}
-body.alt .tier-h .k{font-family:Orbitron,sans-serif!important;color:#ff4d73!important}
-body.alt .tabs-wrap{background:#05050a!important;border-color:#fcee09!important;box-shadow:none!important}
-body.alt .tab{color:#fff!important;font-family:Orbitron,sans-serif!important;font-size:13px}
-body.alt .tab.on,body.alt .tab.on:hover{color:#05050a!important}
-body.alt .tab-ind{background:#fcee09!important;border-color:#00f0ff!important}
-body.alt .tab.on small{background:#05050a!important;color:#fcee09!important}
-</style>
-<style>
-/* modo secreto: ARQUIVO, etiquetas 2X/3X e avisos legíveis */
-body.alt .card .dos,body.alt .card .dos *{font:700 12px Orbitron,sans-serif!important;color:#00f0ff!important;opacity:1!important;filter:none!important;text-shadow:none!important;letter-spacing:1px;background:none!important}
-body.alt .card .dos b{color:#fcee09!important}
-body.alt .card .bdg{display:inline-block;background:#fcee09!important;color:#05050a!important;border:0!important;opacity:1!important;text-shadow:none!important;box-shadow:none!important;font:900 13px Orbitron,sans-serif!important;padding:3px 9px;margin-left:8px;vertical-align:middle}
-body.alt .card .ribbon{background:#ff003c!important;color:#fff!important;border:0!important;font:900 11px Orbitron,sans-serif!important;text-shadow:none!important}
-body.alt .card .tg2{color:#ff8fa6!important;font-style:normal;font-weight:700}
-body.alt .card::before{display:none}
-</style>
-<style>
-/* título em 2 linhas e botões em 1 linha */
-.hero-title .line{display:block!important;white-space:nowrap}
-.hero-ctas{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;gap:10px}
-@media (max-width:760px){
-.hero-title{font-size:min(10.2vw,8vh)!important}
-body.alt .hero-title{font-size:min(8.2vw,6.5vh)!important}
-.hero-title .line{padding-left:0!important;padding-right:0!important}
-.hero-ctas{width:100%;gap:8px}
-.hero-ctas .btn,body.alt .hero-ctas .btn{flex:1 1 0!important;width:auto!important;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.15;font-size:clamp(11px,3.2vw,15px)!important;letter-spacing:0!important;padding:12px 6px!important}
+<script id="et-anim-js">
+/* ===== ET BURGER · camada extra de animações (aditiva, independente do script principal) ===== */
+(function(){
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,FINE=matchMedia("(pointer:fine)").matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const safe=f=>{try{f()}catch(e){console.warn("[ET anim]",e)}};
+const num=t=>{const m=String(t).replace(/\./g,"").match(/(\d+),(\d{2})/);return m?+(m[1]+"."+m[2]):null};
+const R=Math.random,W=window;
+
+/* 1) contagem de valores (total da nave, drawer, promoções) */
+function run(el,from,to,fin){
+  cancelAnimationFrame(el._raf);const t0=performance.now(),d=Math.min(750,320+Math.abs(to-from)*6);
+  const step=now=>{const p=Math.min(1,(now-t0)/d),v=from+(to-from)*(1-Math.pow(1-p,3));el._disp=v;
+    el._mine=p<1?fin.replace(/\d[\d.]*,\d{2}/,v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})):fin;
+    if(el.textContent!==el._mine)el.textContent=el._mine;
+    if(p<1)el._raf=requestAnimationFrame(step);else el._disp=to;};
+  step(t0);
 }
-</style>
+function watchMoney(el){
+  if(!el)return;el._disp=num(el.textContent)||0;
+  new MutationObserver(()=>{const t=el.textContent;if(t===el._mine)return;const to=num(t);
+    if(to===null){el._disp=0;return;}
+    const from=el._disp;if(RM||Math.abs(to-from)<.005){el._disp=to;return;}run(el,from,to,t);
+  }).observe(el,{childList:true,characterData:true,subtree:true});
+}
+const roll=el=>{if(RM||!el||!el.animate)return;el.animate([{transform:"translateY(60%) scale(.8)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,1.4,.4,1)"});};
+function watchRoll(el,bump){
+  if(!el)return;let last=el.textContent;
+  new MutationObserver(()=>{const t=el.textContent;if(t===last)return;last=t;roll(el);if(bump)bump.animate&&bump.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:340,easing:"ease-out"});})
+    .observe(el,{childList:true,characterData:true,subtree:true});
+}
+safe(()=>{["#cbTotal","#dTotal","#dSub"].forEach(s=>watchMoney($(s)));watchRoll($("#cbCount"));watchRoll($("#navCartN"),$(".nav-cart"));});
+
+/* 2) partículas e voo do item até a barra do pedido */
+function burst(b,n=12){
+  if(RM||!document.body.animate)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,E=["🧀","⭐","✨","🍔","🌟"];
+  for(let i=0;i<n;i++){const p=document.createElement("i");p.className="et-p";p.textContent=E[i%E.length];
+    const a=Math.PI*2*i/n+R()*.5,d=40+R()*50,c=Math.cos(a),s=Math.sin(a);
+    p.animate([{transform:`translate(${cx}px,${cy}px) scale(.4)`,opacity:1},
+      {transform:`translate(${cx+c*d}px,${cy+s*d-20}px) scale(1.1) rotate(${R()*200-100}deg)`,opacity:1,offset:.6},
+      {transform:`translate(${cx+c*d*1.15}px,${cy+s*d+30}px) scale(.5)`,opacity:0}],
+      {duration:650+R()*250,easing:"ease-out"}).onfinish=()=>p.remove();
+    document.body.appendChild(p);}
+}
+function flyArt(b){
+  if(RM||!document.body.animate)return;
+  const card=b.closest(".card"),art=card&&$(".card-art svg",card),a=(art||b).getBoundingClientRect();if(!a.width)return;
+  const sx=a.left+a.width/2,sy=a.top+a.height/2,bar=$("#cartbar"),br=bar.getBoundingClientRect(),showing=bar.classList.contains("show")&&br.top<innerHeight;
+  const ex=showing?br.left+64:innerWidth/2-120,ey=showing?br.top+br.height/2:innerHeight-44;
+  const el=document.createElement("div");el.className="et-fly";
+  if(art){const c=art.cloneNode(true);c.removeAttribute("class");c.style.cssText="width:100%;height:auto;filter:none";el.appendChild(c);}else el.textContent="🍔";
+  document.body.appendChild(el);document.documentElement.classList.add("et-flying");setTimeout(()=>document.documentElement.classList.remove("et-flying"),950);
+  const mx=(sx+ex)/2,my=Math.min(sy,ey)-150,kf=[];
+  for(let i=0;i<=8;i++){const t=i/8,u=1-t,x=u*u*sx+2*u*t*mx+t*t*ex,y=u*u*sy+2*u*t*my+t*t*ey;
+    kf.push({transform:`translate(${x}px,${y}px) scale(${1-.72*t}) rotate(${t*340}deg)`,opacity:t>.9?.8:1});}
+  el.animate(kf,{duration:760,easing:"cubic-bezier(.45,.05,.55,.95)"}).onfinish=()=>{
+    el.remove();const ci=$(".cb-info");if(ci){ci.classList.remove("et-catch");void ci.offsetWidth;ci.classList.add("et-catch");}
+    const f=document.createElement("i");f.style.cssText=`position:fixed;left:${ex}px;top:${ey}px;width:1px;height:1px`;document.body.appendChild(f);
+    burst(f,6);setTimeout(()=>f.remove(),50);};
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#menuGrid .add[data-add],#menuGrid [data-combo-add]");if(!b||b.disabled)return;
+  safe(()=>{flyArt(b);burst(b);b.classList.add("et-ok");setTimeout(()=>b.classList.remove("et-ok"),1000);
+    if(!RM&&navigator.vibrate)navigator.vibrate(18);});
+},true);
+
+/* 3) drawer: itens "caem" na nave, pulso na quantidade, remoção suave */
+safe(()=>{
+  const dB=$("#dBody"),dr=$("#drawer");if(!dB||!dr)return;
+  const h3=$(".d-head h3",dr);if(h3&&h3.textContent.includes("🛸"))h3.innerHTML=h3.textContent.replace("🛸",'<span class="et-ufo">🛸</span>');
+  let prev={};
+  const key=it=>($(".nm",it)||{}).textContent||"",qty=it=>+(($(".qn",it)||{}).textContent)||0;
+  function sync(){
+    const items=$$(".d-item",dB),cur={};let k=0,added=false;
+    items.forEach(it=>{const n=key(it),q=qty(it);cur[n]=q;
+      if(RM||!it.animate)return;
+      if(!(n in prev)){added=true;it.animate([{opacity:0,transform:"translateY(-26px) scale(.96)"},{opacity:1,transform:"translateY(4px)",offset:.7},{opacity:1,transform:"none"}],{duration:480,delay:k++*70,easing:"ease-out",fill:"backwards"});}
+      else if(prev[n]!==q){const qn=$(".qn",it);qn&&qn.animate([{transform:"scale(1)"},{transform:"scale(1.6)",color:"#ffd978"},{transform:"scale(1)"}],{duration:320});}
+    });
+    const u=$(".et-ufo",dr);if(added&&u&&u.animate)u.animate([{transform:"rotate(0)"},{transform:"rotate(-20deg) translateY(-4px)"},{transform:"rotate(16deg)"},{transform:"rotate(-6deg)"},{transform:"none"}],{duration:650,delay:150});
+    prev=cur;
+  }
+  new MutationObserver(()=>{if(dr.classList.contains("open"))sync();else{prev={};$$(".d-item",dB).forEach(it=>prev[key(it)]=qty(it));}}).observe(dB,{childList:true});
+  new MutationObserver(()=>{if(dr.classList.contains("open")){prev={};sync();}}).observe(dr,{attributes:true,attributeFilter:["class"]});
+  dB.addEventListener("click",e=>{
+    const r=e.target.closest(".rm");if(!r||RM||r._go)return;const row=r.closest(".d-item");if(!row||!row.animate)return;
+    e.stopImmediatePropagation();e.preventDefault();const h=row.offsetHeight;row.style.overflow="hidden";
+    row.animate([{opacity:1,transform:"none",height:h+"px"},{opacity:0,transform:"translateX(60px)",height:h+"px",offset:.55},{opacity:0,transform:"translateX(60px)",height:"0px",paddingTop:"0px",paddingBottom:"0px"}],{duration:360,easing:"ease-in",fill:"forwards"})
+      .onfinish=()=>{r._go=1;r.click();};
+  },true);
+});
+
+/* 4) pedido enviado: nave decolando, estrelas e frase digitada */
+safe(()=>{
+  function done(o){
+    if(RM)return;const card=$(".done-card",o);if(!card)return;
+    card.animate([{transform:"scale(.6) translateY(60px)",opacity:0},{transform:"scale(1.04)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:650,easing:"cubic-bezier(.2,1,.3,1)"});
+    const h=$("h4",card),sub=document.createElement("div");sub.className="et-sub";if(h)h.after(sub);
+    const txt="🌍 Pedido a caminho da Terra!";let i=0;setTimeout(function t(){if(!sub.isConnected)return;sub.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(t,38);},600);
+    for(let n=0;n<16;n++){const s=document.createElement("i");s.className="et-streak";s.style.cssText=`left:${R()*100}%;animation-duration:${.7+R()*.8}s;animation-delay:${R()*1.2}s;opacity:${.3+R()*.5}`;o.insertBefore(s,o.firstChild);}
+    const u=$("svg",card);u&&u.animate&&u.animate([{translate:"0 0"},{translate:"0 14px",offset:.2},{translate:"0 -34px",offset:.55},{translate:"0 0"}],{duration:1000,delay:1400,easing:"ease-in-out"});
+    setTimeout(()=>{if(card.isConnected)burst(card,16);},350);
+  }
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("done"))done(n);}))).observe(document.body,{childList:true});
+});
+
+/* 5) troca de abas: cards atuais saem antes dos novos entrarem */
+safe(()=>{
+  const tabs=$("#tabs");if(!tabs)return;let busy=false;
+  tabs.addEventListener("click",e=>{
+    const b=e.target.closest(".tab");if(!b||RM||b._go||busy||b.classList.contains("on"))return;
+    const cards=$$("#menuGrid > *");if(!cards.length||!cards[0].animate)return;
+    e.stopImmediatePropagation();e.preventDefault();busy=true;
+    cards.forEach((c,i)=>c.animate([{opacity:1,transform:"none",filter:"blur(0)"},{opacity:0,transform:"translateY(-14px) scale(.97)",filter:"blur(4px)"}],{duration:220,delay:Math.min(i,16)*22,easing:"ease-in",fill:"forwards"}));
+    setTimeout(()=>{b._go=1;b.click();b._go=0;busy=false;},230+Math.min(cards.length,16)*22);
+  },true);
+});
+
+/* 6) skeleton enquanto o cardápio não chegou */
+safe(()=>{const g=$("#menuGrid");if(g&&!g.children.length&&!g.textContent.trim())g.innerHTML=Array(6).fill('<div class="et-sk" aria-hidden="true"></div>').join("");});
+
+/* 7) contagem regressiva em "flip" */
+safe(()=>{
+  const el=$("#launchCount");if(!el)return;let prev="";
+  new MutationObserver(()=>{
+    if(el.querySelector(".fd"))return;const t=el.textContent;if(!/\d/.test(t))return;
+    const old=prev;prev=t;let h="";
+    for(let i=0;i<t.length;i++){const c=t[i];
+      if(/\d/.test(c)){const oc=old[old.length-(t.length-i)],fl=!RM&&oc&&/\d/.test(oc)&&oc!==c;
+        h+=`<span class="fd${fl?" flip":""}"><b class="n" style="font-weight:inherit">${c}</b>${fl?`<b class="o" style="font-weight:inherit">${oc}</b>`:""}</span>`;}
+      else h+=c.replace("&","&amp;").replace("<","&lt;");}
+    el.innerHTML=h;
+  }).observe(el,{childList:true,characterData:true});
+});
+
+/* 8) botões "magnéticos" (somente mouse) */
+safe(()=>{
+  if(!FINE||RM)return;let cur=null;const sel=".btn-p,.nav-cart,.cartbar .btn,.send";
+  const rel=()=>{if(!cur)return;const b=cur,t=b.style.translate||"0 0";cur=null;b.style.translate="";b.animate([{translate:t},{translate:"0 0"}],{duration:320,easing:"cubic-bezier(.2,1.6,.4,1)"});};
+  addEventListener("pointermove",e=>{
+    const b=e.target.closest&&e.target.closest(sel);if(cur&&cur!==b)rel();if(!b||b.classList.contains("btn-deals"))return;cur=b;
+    const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*14}px ${((e.clientY-r.top)/r.height-.5)*10}px`;
+  },{passive:true});
+});
+
+/* 9) preço das promoções conta subindo ao aparecer */
+safe(()=>{
+  const row=$("#dealsRow");if(!row||RM)return;const seen=new Set();
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+    $$(".now",en.target).forEach(n=>{const k=(($("h4",en.target)||{}).textContent||"")+n.textContent;if(seen.has(k))return;seen.add(k);
+      const to=num(n.textContent);if(to===null||to<=0)return;n._disp=0;run(n,0,to,n.textContent);});}),{threshold:.4});
+  const watch=()=>$$(".deal",row).forEach(d=>{if(!d._w){d._w=1;io.observe(d);}});
+  new MutationObserver(watch).observe(row,{childList:true});watch();
+});
+
+/* 10) inclinação leve conforme a velocidade do scroll */
+safe(()=>{
+  if(RM)return;const T=[$("#menuGrid"),$(".v-grid")].filter(Boolean);let last=scrollY,sk=0,raf=0;
+  const loop=()=>{const y=scrollY,v=y-last;last=y;sk+=(Math.max(-1.2,Math.min(1.2,v*.06))-sk)*.18;const val=Math.abs(sk)<.02?0:sk;
+    T.forEach(t=>t.style.transform=val?`skewY(${val.toFixed(2)}deg)`:"");raf=(val||Math.abs(v)>.5)?requestAnimationFrame(loop):0;};
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
+});
+
+/* 11) foguete: voltar ao topo */
+safe(()=>{
+  const up=document.createElement("button");up.type="button";up.className="et-top";up.setAttribute("aria-label","Voltar ao topo");
+  up.innerHTML='<span class="rk">🚀</span><i class="fl"></i>';document.body.appendChild(up);let shown=false;
+  addEventListener("scroll",()=>{const s=scrollY>innerHeight*1.2;if(s!==shown){shown=s;up.classList.toggle("on",s);}},{passive:true});
+  up.onclick=()=>{
+    if(up._f)return;if(RM){scrollTo(0,0);return;}up._f=1;up.classList.add("go");
+    const y0=scrollY,d=Math.min(1600,500+y0*.12),t0=performance.now(),ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const step=t=>{const p=Math.min(1,(t-t0)/d);scrollTo(0,y0*(1-ez(p)));
+      if(p<1)requestAnimationFrame(step);
+      else up.animate([{transform:"none",opacity:1},{transform:"translateY(-90vh)",opacity:0}],{duration:450,easing:"ease-in"}).onfinish=()=>{up.classList.remove("go","on");shown=false;up._f=0;};};
+    requestAnimationFrame(step);
+  };
+});
+
+/* 12) radar no endereço quando a loja está aberta */
+safe(()=>{
+  const c=$(".v-grid .v-card"),pill=$("#navPill");if(!c||!pill)return;
+  const r=document.createElement("span");r.className="et-radar";r.setAttribute("aria-hidden","true");r.innerHTML="<i></i><i></i><b></b>";c.appendChild(r);
+  const sync=()=>r.classList.toggle("on",!pill.classList.contains("closed"));sync();
+  new MutationObserver(sync).observe(pill,{attributes:true,attributeFilter:["class"]});
+});
+
+/* 13) parallax suave com o mouse no topo (somente mouse) */
+safe(()=>{
+  if(!FINE||RM)return;const hero=$("#hero");if(!hero)return;
+  const L=[[".hero-logo",10],[".hero .orb",16],[".ufo",-14]].map(([s,k])=>[$$(s),k]);
+  let tx=0,ty=0,cx=0,cy=0,raf=0,vis=true;new IntersectionObserver(([en])=>{vis=en.isIntersecting;}).observe(hero);
+  const loop=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+    L.forEach(([els,k])=>els.forEach(el=>el.style.translate=`${(cx*k).toFixed(2)}px ${(cy*k).toFixed(2)}px`));
+    raf=(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)?requestAnimationFrame(loop):0;};
+  addEventListener("pointermove",e=>{if(!vis)return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
+});
+})();
+</script>
+
 </body>
 </html>
