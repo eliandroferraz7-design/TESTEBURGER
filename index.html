@@ -676,7 +676,7 @@ html.et-flying .fly{display:none!important}
 
 <div class="rail" aria-hidden="true"><svg class="rk" id="rk" viewBox="0 0 24 40"><path d="M12 1c5 6 6 14 5 24l-5 5-5-5C6 15 7 7 12 1z" fill="currentColor"/><path d="M7 24l-5 8 6-2zM17 24l5 8-6-2z" fill="currentColor"/></svg></div>
 <div class="hud" aria-hidden="true"><div class="hud-row"><span>TERRA</span><span>CARDÁPIO</span></div><div class="hud-bar"><i></i><em></em></div>DIST. DA TERRA<b id="hudKm">384.400 km</b></div>
-<div class="trip-m" aria-hidden="true"><i></i></div>
+<div class="trip-m" aria-hidden="true"><i></i><em>🚀</em></div>
 
 <main>
 
@@ -1952,14 +1952,14 @@ const mostOrdered=()=>featured&&featured!=="auto"?[featured]:["roswell","area51"
 function priceHtml(ep,item){return ep.pct?`<div class="price promo"><span class="o"><s>${fmt(ep.old)}</s><i class="off">-${ep.pct}%</i></span><span class="p">${fmt(ep.price)}</span></div>`:`<div class="price"><span class="p">${fmt(item.price)}</span></div>`;}
 function burgerCard(it,n,tier){
   const ep=effectivePrice(it),star=mostOrdered().includes(it.id);
-  const TC=["#5EC4B8","#E8A93A","#FF6A2B"][tier]||"#E8A93A";
+  const TC="#E8A93A";
   return`<article class="card${tier?" t"+tier:""}${(it.premium||it.seal)?" prem":""}${ep.pct?" promo":""}" style="--tc:${TC}"><i class="br tl"></i><i class="br tr"></i>
     ${(it.seal||it.premium)?`<span class="ribbon">${esc(it.seal||"★ PREMIUM")}</span>`:""}
     <div class="card-art">${burgerSVG(tier+1)}</div>
     <div class="card-body">
-      <div class="dos">ARQUIVO #${pad2(n)} // SCAN OK${star?" · <b>⭐ MAIS PEDIDO</b>":""}</div>
+      ${star?`<div class="dos"><b>⭐ MAIS PEDIDO</b></div>`:""}
       <h3>${esc(it.name)}</h3>
-      <div class="blend" aria-label="Nível de blend ${tier+1} de 3">${[0,1,2].map(k=>`<i${k<=tier?' class="on"':""}></i>`).join("")}<span>BLEND</span></div>
+      <div class="blend" aria-label="Nível de blend ${tier+1} de 3">${[0,1,2].map(k=>`<i${k<=tier?' class="on"':""}></i>`).join("")}<span>${tier+1}X BLEND</span></div>
       <p>${esc(it.desc)}</p>
       ${it.tag?`<div class="tg2">${esc(it.tag)}</div>`:""}
       <div class="card-foot">${priceHtml(ep,it)}<div class="card-btns">${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div></div>
@@ -2419,13 +2419,6 @@ document.addEventListener("click",e=>{
   if(svg){svg.classList.remove("et-up");void svg.getBoundingClientRect();svg.classList.add("et-up");setTimeout(()=>svg.classList.remove("et-up"),900);}
   setTimeout(()=>el.remove(),1000);
 },true);
-/* 7) varredura ao aparecer na tela (no celular não há hover) */
-const grid=$("#menuGrid");
-if(grid&&"IntersectionObserver"in window&&!RM){
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("et-scan");io.unobserve(x.target);}}),{threshold:.6});
-  const watch=()=>$$(".card",grid).forEach(c=>{if(!c._w){c._w=1;io.observe(c);}});
-  new MutationObserver(watch).observe(grid,{childList:true});watch();
-}
 /* 6) contagem 3-2-1 e decolagem quando a loja abre */
 let wasClosed=!isOpen(),lastN=-1;
 function cd(html,cls,ms){const o=document.createElement("div");o.className="et-cd"+(cls?" "+cls:"");o.innerHTML=html;document.body.appendChild(o);setTimeout(()=>o.remove(),ms);}
@@ -2689,9 +2682,6 @@ safe(()=>{
 @keyframes etShk{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 /* 7) varredura nos cartões */
 .card-art{position:relative;overflow:clip;overflow-clip-margin:10px}
-.card-art::after{content:"";position:absolute;left:0;right:0;top:-35%;height:35%;pointer-events:none;opacity:0;background:linear-gradient(transparent,rgba(110,255,190,.6),transparent)}
-.card:hover .card-art::after,.card.et-scan .card-art::after{animation:etScan 1s ease-in-out}
-@keyframes etScan{0%{opacity:0;top:-35%}15%{opacity:1}85%{opacity:1}100%{opacity:0;top:100%}}
 /* 8) neon do status */
 .nav-pill:not(.closed):not(.warn){animation:etNeon 2.2s ease-in-out infinite}
 .nav-pill:not(.closed):not(.warn) i{animation:etBlink 1.1s ease-in-out infinite}
@@ -2803,8 +2793,9 @@ body.alt .nb{display:none}
 .hud-bar em{position:absolute;top:50%;left:calc(var(--tp,0) * 100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 3px rgba(232,169,58,.25),0 0 14px rgba(232,169,58,.8)}
 .hud b{color:var(--mustard)}
 .hud.arrived b{color:#8de8a1}
-.trip-m{display:none;position:fixed;left:0;right:0;top:0;height:3px;z-index:320;pointer-events:none;background:rgba(237,225,200,.10)}
-.trip-m i{display:block;height:100%;transform-origin:left center;transform:scaleX(var(--tp,0));background:linear-gradient(90deg,#5EC4B8,var(--mustard))}
+.trip-m{display:none;position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:8px;z-index:260;pointer-events:none;background:rgba(237,225,200,.18)}
+.trip-m i{display:block;height:100%;transform-origin:left center;transform:scaleX(var(--tp,0));background:linear-gradient(90deg,#5EC4B8,#E8A93A);box-shadow:0 0 10px rgba(232,169,58,.7)}
+.trip-m em{position:absolute;bottom:5px;left:calc(var(--tp,0) * 100%);font-style:normal;font-size:20px;line-height:1;transform:translateX(-60%) rotate(45deg);filter:drop-shadow(0 0 6px rgba(232,169,58,.8))}
 @media (max-width:760px){.trip-m{display:block}}
 
 /* ===== A) planeta fechando a página ===== */
@@ -2825,6 +2816,14 @@ body.alt .foot-planet::after{filter:hue-rotate(150deg)}
 .v-card{background:rgba(4,7,13,.74)}
 .v-card b{text-shadow:0 1px 10px rgba(4,7,13,.6)}
 footer p,footer .fine{text-shadow:0 1px 10px rgba(4,7,13,.8)}
+/* cards: uma cor só (a dos duplos), sem vermelho nos triplos */
+body:not(.alt) .card.prem{border-color:rgba(232,169,58,.75);background:rgba(232,169,58,.10)}
+body:not(.alt) .ribbon{background:#E8A93A;color:#1A1410}
+body:not(.alt) .tier-h[data-tier="2"] .k{color:#F4C35E}
+body:not(.alt) .blend{gap:4px;margin-top:9px}
+body:not(.alt) .blend i{width:30px;height:8px;border-radius:3px}
+body:not(.alt) .blend i.on{background:linear-gradient(90deg,#F4C35E,var(--tc));box-shadow:0 0 9px color-mix(in srgb,var(--tc) 75%,transparent)}
+body:not(.alt) .blend span{font-size:13px;letter-spacing:2px;margin-left:8px;color:#F4C35E}
 </style>
 <script id="et-extras-js">
 (function(){
