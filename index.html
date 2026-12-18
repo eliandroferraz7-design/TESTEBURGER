@@ -806,10 +806,10 @@ html.et-flying .fly{display:none!important}
     <h2 class="menu-title rv">Cardápio</h2>
     <div class="tabs-wrap">
       <div class="tabs" id="tabs"><span class="tab-ind" id="tabInd" aria-hidden="true"></span>
-        <button class="tab on" type="button" data-tab="classica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M4.5 17.5h15l-.9 1.8a2 2 0 0 1-1.8 1.2H7.2a2 2 0 0 1-1.8-1.2z"/></svg><span>🛸 Tripulação</span><small id="nC1"></small></button>
-        <button class="tab" type="button" data-tab="combos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>🚀 Esquadrão</span><small id="nC2"></small></button>
-        <button class="tab" type="button" data-tab="fritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9 7.5 4M10.5 9V3M14 9V3.5M17.5 9l-1-5"/><path d="M5 9h14l-2 12H7z"/></svg><span>⚡ Reator</span><small id="nC3"></small></button>
-        <button class="tab" type="button" data-tab="drinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-1.5 16h-9z"/><path d="M12 5l2-3.5"/><path d="M7 10h10"/></svg><span>🧪 Combustível</span><small id="nC4"></small></button>
+        <button class="tab on" type="button" data-tab="classica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M4.5 17.5h15l-.9 1.8a2 2 0 0 1-1.8 1.2H7.2a2 2 0 0 1-1.8-1.2z"/></svg><span>Burgers</span><small id="nC1"></small></button>
+        <button class="tab" type="button" data-tab="combos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Combos</span><small id="nC2"></small></button>
+        <button class="tab" type="button" data-tab="fritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9 7.5 4M10.5 9V3M14 9V3.5M17.5 9l-1-5"/><path d="M5 9h14l-2 12H7z"/></svg><span>Fritas</span><small id="nC3"></small></button>
+        <button class="tab" type="button" data-tab="drinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-1.5 16h-9z"/><path d="M12 5l2-3.5"/><path d="M7 10h10"/></svg><span>Bebidas</span><small id="nC4"></small></button>
       </div>
     </div>
     <div class="cat-h" id="catHead"></div>
@@ -1110,7 +1110,7 @@ const allBurgers=()=>menu.classica;
 const ALL=()=>[...menu.classica,...menu.fritas,...drinks];
 const getItem=id=>ALL().find(i=>i.id===id);
 const tierOf=i=>/^3X/i.test(i.badge||"")?2:/^2X/i.test(i.badge||"")?1:0;
-const TIERS=[["MISSÃO 01","CLÁSSICOS · TRIPULAÇÃO","blend 120g · brioche, alface, tomate e maionese"],["MISSÃO 02","DUPLOS","2x blend 120g · mussarela em dobro"],["PROTOCOLO TRIPLO","TRIPLOS · COMANDO","3x blend 120g · mussarela em triplo"]];
+const TIERS=[["MISSÃO 01","CLÁSSICOS","blend 120g · brioche, alface, tomate e maionese"],["MISSÃO 02","DUPLOS","2x blend 120g · mussarela em dobro"],["PROTOCOLO TRIPLO","TRIPLOS","3x blend 120g · mussarela em triplo"]];
 
 const COMBOS={
   individual:{label:"COMBO SOLO",burgers:1},
@@ -1955,7 +1955,6 @@ function burgerCard(it,n,tier){
     <div class="card-body">
       <div class="dos">ARQUIVO #${pad2(n)} · BLEND ${"●".repeat(tier+1)}${star?" · <b>⭐ MAIS PEDIDO</b>":""}</div>
       <h3>${esc(it.name)}${it.badge?`<span class="bdg">${esc(it.badge)}</span>`:""}</h3>
-      <div class="patches">${star?`<span class="patch hot">🔥 Mais pedido</span>`:""}${!BUILTIN.has(it.id)?`<span class="patch new">👽 Novo</span>`:""}${(it.premium||it.seal)?`<span class="patch prem">⭐ Premium</span>`:""}</div>
       <p>${esc(it.desc)}</p>
       ${it.tag?`<div class="tg2">${esc(it.tag)}</div>`:""}
       <div class="card-foot">${priceHtml(ep,it)}<div class="card-btns">${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div></div>
@@ -2365,7 +2364,6 @@ updateCartUI=function(){_u();const q=cartQty(),nc=$("#navCart");
   const r=subtotal()>=PULSE_AT;$("#cbOpen").classList.toggle("ready",r);$("#dSend").classList.toggle("ready",r);};
 /* 6) frete + tempo na faixa do cardápio */
 $$(".eta-t").forEach(e=>e.textContent=ETA_TXT);
-const tabs=$("#tabs");if(tabs&&!$("#etaStrip")){const d=document.createElement("div");d.id="etaStrip";d.className="eta-strip";d.innerHTML='<span>🚀 Entrega <b data-fee>R$ 4,00</b></span><span>⏱️ '+ETA_TXT+'</span><span>🏠 Retirada grátis</span>';tabs.parentNode.insertBefore(d,tabs);$$("[data-fee]").forEach(e=>e.textContent=feeText());}
 /* 5) pedido em 3 passos */
 const dr=$("#drawer"),tag=(el,s)=>{if(el)el.dataset.s=s;};
 const fl=id=>{const e=$(id);return e&&e.closest(".fld");};
@@ -2631,14 +2629,6 @@ safe(()=>{
 .nav-eta{font:600 12px 'Oswald',sans-serif;letter-spacing:.5px;color:var(--cream-2);white-space:nowrap}.nav-eta b{color:var(--mustard)}
 @media (max-width:900px){.nav-eta{display:none}}
 @media (max-width:760px){.nav-order{display:none}}
-.eta-strip{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px;font:600 13px 'Oswald',sans-serif;letter-spacing:.6px;color:var(--ink)}
-.eta-strip span{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:4px 12px;box-shadow:2px 2px 0 var(--ink)}
-.tab[data-tab=classica]{--tc:var(--rust)}.tab[data-tab=combos]{--tc:#2f7d7d}.tab[data-tab=fritas]{--tc:var(--mustard-2)}.tab[data-tab=drinks]{--tc:#6b4fb3}
-.tab.on{border-bottom-color:var(--tc,var(--rust))!important;color:var(--tc,var(--rust))}
-.patches{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.patches:empty{display:none}
-.patch{font:700 11px 'Oswald',sans-serif;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:14px;border:2px dashed var(--ink);outline:2px solid var(--c,var(--rust));outline-offset:1px;background:var(--c,var(--rust));color:var(--cream);transform:rotate(-2deg);box-shadow:2px 2px 0 var(--ink)}
-.patch.hot{--c:var(--rust)}.patch.new{--c:#2f7d7d}.patch.prem{--c:var(--mustard-2);color:var(--ink)}
-.bdg,.ribbon{border-style:dashed!important;letter-spacing:.8px}
 @keyframes etShake{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.15)}40%{transform:rotate(12deg) scale(1.15)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
 .nav-cart.shake b,.nav-cart.shake{animation:etShake .5s}
 @keyframes etPulse{0%,100%{box-shadow:3px 3px 0 var(--ink),0 0 0 0 rgba(232,169,58,.7)}50%{box-shadow:3px 3px 0 var(--ink),0 0 0 12px rgba(232,169,58,0)}}
