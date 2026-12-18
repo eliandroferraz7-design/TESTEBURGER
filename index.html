@@ -627,6 +627,11 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .card:not(.combo) .card-art svg{width:min(150px,55%)}
   .card:not(.combo) .card-body{padding:14px 16px 16px}
 }
+
+/* ===== slogan "Sabor de / outro mundo" sempre em 2 linhas, em qualquer tela ===== */
+.hero-title .line{white-space:nowrap}
+.hero-title{font-size:min(calc((100vw - 40px)/8.8),158px)}
+@media (min-width:761px){.hero-title{font-size:min(calc((100vw - 40px)/8.8),17vh,158px)}}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.0"></script>
 <script>if(!(window.supabase&&window.supabase.createClient)){document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"><\/script>');}</script>
