@@ -628,6 +628,30 @@ body.navhid .tabs-wrap{top:var(--pbh,0px)}
   .card:not(.combo) .card-body{padding:14px 16px 16px}
 }
 
+
+/* ===== cards de transmissões no tema preto (alt2) ===== */
+body.alt2 .deal{background:rgba(255,255,255,.035);border:1px solid rgba(237,225,200,.16);box-shadow:none;--ac:var(--mustard)}
+body.alt2 .deal.rs{--ac:var(--rust)}
+body.alt2 .deal:hover{transform:translateY(-5px);background:rgba(232,169,58,.06);border-color:rgba(232,169,58,.55);box-shadow:0 0 32px rgba(232,169,58,.12)}
+body.alt2 .deal.prem{background:linear-gradient(180deg,rgba(232,169,58,.10),rgba(255,255,255,.02));border-color:rgba(232,169,58,.6)}
+body.alt2 .deal::after{display:none}
+body.alt2 .deal h4{color:var(--cream);text-shadow:none;text-transform:uppercase}
+body.alt2 .deal p{color:rgba(237,225,200,.68);opacity:1}
+body.alt2 .deal .old{color:rgba(237,225,200,.45);opacity:1}
+body.alt2 .deal .now{color:var(--mustard)}
+body.alt2 .deal .tg{border:0}
+.deal .stamp{position:absolute;top:14px;right:-8px;transform:rotate(8deg);font:400 16px 'Bangers',cursive;letter-spacing:1px;background:var(--mustard);color:#0a0a0a;padding:3px 14px;border-radius:6px;box-shadow:0 0 18px rgba(232,169,58,.45);z-index:2}
+.deal .live{display:flex;align-items:center;gap:8px;font:700 12px 'Oswald',sans-serif;letter-spacing:2px;color:var(--ac,var(--mustard));margin:-4px 0 10px}
+.deal .live i{width:9px;height:9px;border-radius:50%;background:var(--rust);animation:livep 1.4s infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(224,86,31,.7)}70%,100%{box-shadow:0 0 0 9px rgba(224,86,31,0)}}
+.deal .cd-l{font:600 11px 'Oswald',sans-serif;letter-spacing:2px;color:rgba(237,225,200,.62);margin-bottom:6px}
+.deal .cd{display:flex;gap:8px;margin-bottom:12px}
+.deal .cd div{background:rgba(0,0,0,.55);border:1px solid rgba(232,169,58,.35);border-radius:10px;padding:6px 10px;text-align:center;min-width:56px}
+.deal .cd b{display:block;font:400 24px 'Alfa Slab One',cursive;color:var(--mustard);font-variant-numeric:tabular-nums}
+.deal .cd span{font:600 10px 'Oswald',sans-serif;letter-spacing:2px;color:rgba(237,225,200,.62)}
+.deal .ticket{border:1px dashed rgba(232,169,58,.6);border-radius:12px;padding:10px 14px;margin:6px 0 4px;background:rgba(232,169,58,.05)}
+.deal .ticket .dp{justify-content:center}
+@media (prefers-reduced-motion:reduce){.deal .live i{animation:none}}
 /* ===== slogan "Sabor de / outro mundo" sempre em 2 linhas, em qualquer tela ===== */
 .hero-title .line{white-space:nowrap}
 .hero-title{font-size:min(calc((100vw - 40px)/8.8),158px)}
@@ -2039,19 +2063,36 @@ function renderTierFrom(){
 }
 function renderDeals(){
   const cards=[],t=todaySched();
-  if(vis.combo)t.combos.filter(k=>COMBOS[k]&&comboActive(k)&&comboPromoFor(k)>0).forEach(k=>{const p=comboPrice(k);cards.push({kick:"🔥 COMBO DO DIA",title:COMBOS[k].label,desc:comboDesc(k),old:p.subtotal,now:p.discounted,pct:p.pct,go:"combos"});});
-  if(vis.promos)promoBurgers().forEach(it=>{const ep=effectivePrice(it);cards.push({kick:"🍔 PROMOÇÃO DO DIA",title:it.name,desc:it.desc,old:ep.old,now:ep.price,pct:ep.pct,go:"classica"});});
-  bundlePromos.filter(bundleLive).forEach(b=>cards.push({kick:"🛍️ LEVE MAIS, PAGUE MENOS",title:b.name||bundleText(b),desc:bundleText(b),now:b.mode==="price"?Number(b.value):0,go:"classica"}));
-  giftPromos.filter(giftLive).forEach(g=>cards.push({kick:"🎁 LEVE E GANHE",title:g.name||"Brinde da casa",desc:giftText(g),go:"classica"}));
+  if(vis.combo)t.combos.filter(k=>COMBOS[k]&&comboActive(k)&&comboPromoFor(k)>0).forEach(k=>{const p=comboPrice(k);cards.push({kick:"🔥 COMBO DO DIA",title:COMBOS[k].label,desc:comboDesc(k),old:p.subtotal,now:p.discounted,pct:p.pct,go:"combos",today:1,prem:1});});
+  if(vis.promos)promoBurgers().forEach(it=>{const ep=effectivePrice(it);const cp=liveCampaign("burger",it.id);cards.push({kick:"🍔 PROMOÇÃO DO DIA",title:it.name,desc:it.desc,old:ep.old,now:ep.price,pct:ep.pct,go:"classica",end:cp&&cp.endAt?new Date(cp.endAt).getTime():0,today:cp&&cp.endAt?0:1});});
+  bundlePromos.filter(bundleLive).forEach(b=>cards.push({kick:"🛍️ LEVE MAIS, PAGUE MENOS",title:b.name||bundleText(b),desc:bundleText(b),now:b.mode==="price"?Number(b.value):0,go:"classica",tk:1,end:b.endAt?new Date(b.endAt).getTime():0}));
+  giftPromos.filter(giftLive).forEach(g=>cards.push({kick:"🎁 LEVE E GANHE",title:g.name||"Brinde da casa",desc:giftText(g),go:"classica",tk:1,rs:1,tag:"BRINDE GRÁTIS",end:g.endAt?new Date(g.endAt).getTime():0}));
   if(vis.best){
     const av=allBurgers().filter(i=>!isSoldOut(i.id)),best=(featured!=="auto"&&av.find(i=>i.id===featured))||av.find(i=>i.id==="roswell")||av[0];
-    if(best){const ep=effectivePrice(best);cards.push({kick:"⭐ O MAIS PEDIDO",title:best.name,desc:best.desc,old:ep.pct?ep.old:0,now:ep.price,pct:ep.pct,go:"classica"});}
+    if(best){const ep=effectivePrice(best);cards.push({kick:"⭐ O MAIS PEDIDO",title:best.name,desc:best.desc,old:ep.pct?ep.old:0,now:ep.price,pct:ep.pct,go:"classica",prem:1,star:1});}
   }
   const sec=$("#deals");
-  $("#dealsRow").innerHTML=cards.map((c,i)=>`<article class="deal" data-tone="${i%6}" data-go="${c.go}"><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}</div>${c.now?"":""}<span class="go">Ver no cardápio →</span></article>`).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
+  const now0=Date.now();
+  $("#dealsRow").innerHTML=cards.map((c,i)=>{
+    const live=c.end&&c.end>now0,stamp=c.star?'<div class="stamp">⭐ MAIS PEDIDO</div>':c.today?'<div class="stamp">SÓ HOJE</div>':(live&&c.end-now0<864e5?'<div class="stamp">ÚLTIMAS HORAS</div>':"");
+    const price=`<div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}${c.tag?`<span class="tg">${esc(c.tag)}</span>`:""}</div>`;
+    return `<article class="deal${c.prem?" prem":""}${c.rs?" rs":""}" data-tone="${i%6}" data-go="${c.go}">${stamp}${live?'<div class="live"><i></i>AO VIVO · SINAL FORTE</div>':""}<div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${live?`<div class="cd-l">A TRANSMISSÃO ENCERRA EM</div><div class="cd" data-end="${c.end}"></div>`:""}${c.tk?`<div class="ticket">${price}</div>`:price}<span class="go">Ver no cardápio →</span></article>`;
+  }).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
+  tickDeals();
   sec.style.display=cards.length?"":"none";
   $("#heroDeals").style.display=cards.length?"":"none";
 }
+function tickDeals(){
+  const els=document.querySelectorAll(".cd[data-end]");let over=false;
+  els.forEach(el=>{
+    const ms=Number(el.dataset.end)-Date.now();if(ms<=0){over=true;return;}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sc=Math.floor(ms%6e4/1e3),p=n=>String(n).padStart(2,"0");
+    const u=d>=1?[[d,"DIAS"],[h,"HORAS"],[m,"MIN"]]:[[h,"HORAS"],[m,"MIN"],[sc,"SEG"]];
+    el.innerHTML=u.map(x=>`<div><b>${p(x[0])}</b><span>${x[1]}</span></div>`).join("");
+  });
+  if(over)renderDeals();
+}
+setInterval(tickDeals,1000);
 function renderAll(quiet){
   try{renderMenu(quiet);renderDeals();renderPromo();renderTierFrom();$$("[data-fee]").forEach(e=>e.textContent=feeText());updateCartUI();}
   catch(e){console.error("Erro ao renderizar",e);}
