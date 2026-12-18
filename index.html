@@ -666,6 +666,26 @@ body.alt2 .price .o,body.alt2 .deal .old{color:var(--txt-3)}
 body.alt2 .cat-s,body.alt2 .tier-h .s{color:#b5ab97}
 body.alt2 .menu-title,body.alt2 .visit h2 span{text-shadow:none}
 body.alt2 .tabs-wrap{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ===== cor em movimento: borda aurora nas transmissões + fio nas cores da logo ===== */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes sp{to{--a:360deg}}
+@keyframes fl{to{background-position:-200% 0}}
+body.alt2 .deal{--card:#171512;border:2px solid transparent;box-shadow:none;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--c1),var(--c2),var(--c1)) border-box;animation:sp 6s linear infinite}
+body.alt2 .deal.prem{--card:#1c1913}
+body.alt2 .deal:hover,body.alt2 .deal.prem:hover{--card:#1d1b17;border-color:transparent;box-shadow:none}
+body.alt2 .deal[data-tone="0"]{--c1:#8b5cf6;--c2:#b9ff4b;--ac:#b9ff4b}
+body.alt2 .deal[data-tone="1"]{--c1:#d6336c;--c2:#5ef0ff;--ac:#5ef0ff}
+body.alt2 .deal[data-tone="2"]{--c1:#2f6fe0;--c2:#ffb347;--ac:#ffb347}
+body.alt2 .deal[data-tone="3"]{--c1:#2f9e5b;--c2:#f7e04a;--ac:#f7e04a}
+body.alt2 .deal[data-tone="4"]{--c1:#e0561f;--c2:#E8A93A;--ac:#E8A93A}
+body.alt2 .deal[data-tone="5"]{--c1:#2a8a8a;--c2:#ffd36b;--ac:#ffd36b}
+body.alt2 .deal .now{color:var(--ac)}
+body.alt2 .deal .ticket{border-color:var(--ac)}
+body.alt2 .card,body.alt2 .card:hover{box-shadow:none}
+body.alt2 .card::before,body.alt2 .card:hover::before{display:block;content:"";position:absolute;inset:auto;left:0;right:0;top:0;height:3px;transform:none;transition:none;mix-blend-mode:normal;z-index:3;pointer-events:none;background:linear-gradient(90deg,#2a8a8a,#E8A93A,#e0561f,#E8A93A,#2a8a8a);background-size:200% 100%;animation:fl 4s linear infinite}
+.fio{position:relative;z-index:3;height:2px;background:linear-gradient(90deg,transparent,#2a8a8a,#E8A93A,#e0561f,transparent);background-size:200% 100%;animation:fl 6s linear infinite}
+@media (prefers-reduced-motion:reduce){body.alt2 .deal,body.alt2 .card::before,.fio{animation:none}}
 /* ===== slogan "Sabor de / outro mundo" sempre em 2 linhas, em qualquer tela ===== */
 .hero-title .line{white-space:nowrap}
 .hero-title{font-size:min(calc((100vw - 40px)/8.8),158px)}
@@ -766,6 +786,7 @@ body.alt2 .tabs-wrap{background:var(--solid);-webkit-backdrop-filter:none;backdr
   <p id="mani">Do outro lado da <em>galáxia</em>, direto pra sua mesa. Pão de brioche, <em>blend de 120g</em>, mussarela derretida e cebola caramelizada. Cada burger é uma missão, e a sua começa aqui.</p>
 </section>
 
+<div class="fio" aria-hidden="true"></div>
 <section class="anat" id="anatomy">
   <div class="anat-pin">
     <div class="anat-head"><span class="kick">// dissecação alienígena</span><h2>Anatomia de um burger de outro mundo</h2></div>
@@ -829,6 +850,7 @@ body.alt2 .tabs-wrap{background:var(--solid);-webkit-backdrop-filter:none;backdr
   </div>
 </section>
 
+<div class="fio" aria-hidden="true"></div>
 <section class="deals" id="deals" style="display:none">
   <div class="sec-h rv"><span class="kick">// sinal interceptado</span><h2>Transmissões do dia</h2></div>
   <div class="deals-row" id="dealsRow"></div>
@@ -854,6 +876,7 @@ body.alt2 .tabs-wrap{background:var(--solid);-webkit-backdrop-filter:none;backdr
   </div>
 </section>
 
+<div class="fio" aria-hidden="true"></div>
 <section class="visit" id="visit">
   <div class="orb a" style="top:auto;bottom:14%;right:4%"></div>
   <h2 class="rv">Onde<span>pousar</span></h2>
@@ -869,6 +892,7 @@ body.alt2 .tabs-wrap{background:var(--solid);-webkit-backdrop-filter:none;backdr
 </section>
 </main>
 
+<div class="fio" aria-hidden="true"></div>
 <footer>
   <img src="./logo.png" alt="ET BURGER 2077">
   <p>📍 Rua 7 de Setembro, 2528, Centro</p>
@@ -2090,7 +2114,7 @@ function renderDeals(){
   $("#dealsRow").innerHTML=cards.map((c,i)=>{
     const live=c.end&&c.end>now0,stamp=c.star?'<div class="stamp">⭐ MAIS PEDIDO</div>':c.today?'<div class="stamp">SÓ HOJE</div>':(live&&c.end-now0<864e5?'<div class="stamp">ÚLTIMAS HORAS</div>':"");
     const price=`<div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}${c.tag?`<span class="tg">${esc(c.tag)}</span>`:""}</div>`;
-    return `<article class="deal${c.prem?" prem":""}${c.rs?" rs":""}" data-tone="${i%6}" data-go="${c.go}">${stamp}${live?'<div class="live"><i></i>AO VIVO · SINAL FORTE</div>':""}<div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${live?`<div class="cd-l">A TRANSMISSÃO ENCERRA EM</div><div class="cd" data-end="${c.end}"></div>`:""}${c.tk?`<div class="ticket">${price}</div>`:price}<span class="go">Ver no cardápio →</span></article>`;
+    return `<article class="deal${c.prem?" prem":""}" data-tone="${i%6}" data-go="${c.go}">${stamp}${live?'<div class="live"><i></i>AO VIVO · SINAL FORTE</div>':""}<div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${live?`<div class="cd-l">A TRANSMISSÃO ENCERRA EM</div><div class="cd" data-end="${c.end}"></div>`:""}${c.tk?`<div class="ticket">${price}</div>`:price}<span class="go">Ver no cardápio →</span></article>`;
   }).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
   tickDeals();
   sec.style.display=cards.length?"":"none";
