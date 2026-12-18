@@ -44,7 +44,7 @@
 /* ===== hero no PC: tudo cabe na tela (painel de próxima abertura visível) ===== */
 @media (min-width:761px){
   .hero-logo{width:clamp(90px,min(19vw,15vh),210px)}
-  .hero-title{font-size:clamp(40px,min(11.5vw,17vh),158px)}
+  .hero-title{font-size:clamp(30px,min(calc((100vw - 40px)/8.8),11.5vw,17vh),158px)}
   .hero-title .line{white-space:nowrap}
   .hero-copy{padding:clamp(64px,11vh,96px) 20px clamp(36px,7vh,104px)}
   .hero-sub{max-width:720px;margin:clamp(8px,1.6vh,18px) auto clamp(8px,1.6vh,20px)}
@@ -141,8 +141,8 @@ main{position:relative;z-index:1}
 .badge{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mustard);color:var(--mustard);font:600 11px 'Oswald',sans-serif;letter-spacing:3px;padding:6px 14px;border-radius:20px;margin-bottom:16px}
 .hero-logo{width:clamp(120px,19vw,210px);margin:0 auto 6px;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.35))}
 @media (max-width:760px){.hero-logo{width:clamp(170px,50vw,240px)}}
-.hero-title{font:400 clamp(46px,11.5vw,158px)/.92 'Alfa Slab One',cursive;color:var(--cream);text-shadow:5px 5px 0 var(--rust),-1px -1px 0 var(--ink);text-transform:uppercase}
-.hero-title .line{display:block;overflow:hidden;padding:.02em .12em .14em}
+.hero-title{font:400 clamp(30px,min(calc((100vw - 40px)/8.8),11.5vw),158px)/.92 'Alfa Slab One',cursive;color:var(--cream);text-shadow:5px 5px 0 var(--rust),-1px -1px 0 var(--ink);text-transform:uppercase}
+.hero-title .line{display:block;white-space:nowrap;overflow:hidden;padding:.02em .12em .14em}
 .hero-title .w{display:inline-block}
 .hero-title .acc{color:var(--mustard);text-shadow:5px 5px 0 var(--teal)}
 .hero-sub{font:500 clamp(15px,2vw,19px)/1.55 'Oswald',sans-serif;letter-spacing:.5px;color:var(--cream-2);max-width:520px;margin:18px auto 20px}
@@ -840,7 +840,6 @@ html.et-flying .fly{display:none!important}
   <div class="fine">EST. 2026 &bull; SABOR DE OUTRO MUNDO</div>
 </footer>
 
-<a class="order-fab" id="orderFab" href="#cardapio" data-scroll="#cardapio">🍔 Pedir agora</a>
 <div class="cartbar" id="cartbar">
   <div class="cb-info" id="cbInfo"><div class="c" id="cbCount">0 itens na nave</div><div class="t" id="cbTotal">R$ 0,00</div></div>
   <button class="btn" id="cbOpen" type="button">Finalizar abdução →</button>
@@ -2385,11 +2384,6 @@ $("#stBack").onclick=()=>go(Math.max(1,step-1));
 $$("#stepper [data-go]").forEach(b=>b.onclick=()=>{const n=+b.dataset.go;if(n<=step||okStep(n-1))go(n);});
 const _o=openDrawer;openDrawer=function(){_o();go(1);updateHours();};
 go(1);
-/* 8) botão fixo "Pedir agora" no celular: some quando o cardápio está na tela ou há itens */
-const fab=$("#orderFab"),cm=$("#cardapio");let inMenu=false;
-const fabUpd=()=>fab.classList.toggle("show",!inMenu&&cartQty()===0);
-if(cm&&"IntersectionObserver"in window){new IntersectionObserver(e=>{inMenu=e[0].isIntersecting;fabUpd();}).observe(cm);}
-setInterval(fabUpd,600);
 updateHours();
 })();
 })();
@@ -2598,9 +2592,6 @@ safe(()=>{
 .nav-eta{font:600 12px 'Oswald',sans-serif;letter-spacing:.5px;color:var(--cream-2);white-space:nowrap}.nav-eta b{color:var(--mustard)}
 @media (max-width:900px){.nav-eta{display:none}}
 @media (max-width:760px){.nav-order{display:none}}
-.order-fab{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:240;transform:translate(-50%,140%);transition:transform .4s var(--ease);background:var(--rust);color:var(--cream);border:3px solid var(--ink);border-radius:40px;padding:14px 28px;font:700 16px 'Oswald',sans-serif;letter-spacing:.5px;text-decoration:none;box-shadow:4px 4px 0 var(--mustard);display:none}
-@media (max-width:760px){.order-fab{display:block}}
-.order-fab.show{transform:translate(-50%,0)}
 .eta-strip{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px;font:600 13px 'Oswald',sans-serif;letter-spacing:.6px;color:var(--ink)}
 .eta-strip span{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:4px 12px;box-shadow:2px 2px 0 var(--ink)}
 .tab[data-tab=classica]{--tc:var(--rust)}.tab[data-tab=combos]{--tc:#2f7d7d}.tab[data-tab=fritas]{--tc:var(--mustard-2)}.tab[data-tab=drinks]{--tc:#6b4fb3}
