@@ -652,7 +652,7 @@ html.et-flying .fly{display:none!important}
   </div>
 </div>
 
-<div class="nebula"></div>
+<div class="nebula" data-z="o"><i class="nb nb-o"></i><i class="nb nb-t"></i><i class="nb nb-p"></i></div>
 <canvas id="space"></canvas>
 <div class="cur" id="cur"></div>
 <div class="alt-fx" id="altFx" aria-hidden="true"></div>
@@ -675,7 +675,8 @@ html.et-flying .fly{display:none!important}
 </header>
 
 <div class="rail" aria-hidden="true"><svg class="rk" id="rk" viewBox="0 0 24 40"><path d="M12 1c5 6 6 14 5 24l-5 5-5-5C6 15 7 7 12 1z" fill="currentColor"/><path d="M7 24l-5 8 6-2zM17 24l5 8-6-2z" fill="currentColor"/></svg></div>
-<div class="hud" aria-hidden="true">DIST. DA TERRA<b id="hudKm">384.400 km</b></div>
+<div class="hud" aria-hidden="true"><div class="hud-row"><span>TERRA</span><span>CARDÁPIO</span></div><div class="hud-bar"><i></i><em></em></div>DIST. DA TERRA<b id="hudKm">384.400 km</b></div>
+<div class="trip-m" aria-hidden="true"><i></i></div>
 
 <main>
 
@@ -835,6 +836,7 @@ html.et-flying .fly{display:none!important}
 </main>
 
 <footer>
+  <div class="foot-planet" aria-hidden="true"></div>
   <img src="./logo.png" alt="ET BURGER 2077">
   <p>📍 Rua 7 de Setembro, 2528, Centro</p>
   <p data-hrs="f">📲 (93) 99184-8394 &bull; ⏰ Todos os dias, das 19h30 às 00h</p>
@@ -2780,5 +2782,76 @@ body:not(.alt) .tier-h[data-tier="2"] .k{color:#FF6A2B}
 body:not(.alt) .card:not(.combo) .card-art{background:color-mix(in srgb,var(--tc) 9%,transparent)}
 }
 </style>
+
+<style id="et-extras-css">
+/* ===== B) nebulosa que muda por seção ===== */
+body:not(.alt) .nebula{background:none}
+.nb{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.nb-o{opacity:1;background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(240,130,40,.22),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(193,68,14,.14),transparent 60%)}
+.nb-t{background:radial-gradient(ellipse 60% 55% at 82% 16%,rgba(60,200,185,.20),transparent 60%),radial-gradient(ellipse 60% 60% at 14% 76%,rgba(27,110,110,.22),transparent 60%)}
+.nb-p{background:radial-gradient(ellipse 65% 50% at 20% 20%,rgba(130,80,220,.24),transparent 60%),radial-gradient(ellipse 60% 60% at 85% 75%,rgba(190,70,160,.15),transparent 60%)}
+.nebula[data-z="t"] .nb-o,.nebula[data-z="p"] .nb-o{opacity:0}
+.nebula[data-z="t"] .nb-t{opacity:1}
+.nebula[data-z="p"] .nb-p{opacity:1}
+body.alt .nb{display:none}
+
+/* ===== C) barra de viagem Terra → Cardápio ===== */
+.hud{mix-blend-mode:normal;color:var(--cream);background:rgba(4,7,13,.72);border:1px solid rgba(237,225,200,.16);border-radius:12px;padding:10px 14px 11px;min-width:clamp(190px,17vw,250px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.hud-row{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:2.5px;color:#9fb3b8}
+.hud-bar{position:relative;height:4px;border-radius:4px;background:rgba(237,225,200,.16);margin:8px 0 9px}
+.hud-bar i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#5EC4B8,var(--mustard));transform-origin:left center;transform:scaleX(var(--tp,0))}
+.hud-bar em{position:absolute;top:50%;left:calc(var(--tp,0) * 100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 3px rgba(232,169,58,.25),0 0 14px rgba(232,169,58,.8)}
+.hud b{color:var(--mustard)}
+.hud.done b{color:#8de8a1}
+.trip-m{display:none;position:fixed;left:0;right:0;top:0;height:3px;z-index:320;pointer-events:none;background:rgba(237,225,200,.10)}
+.trip-m i{display:block;height:100%;transform-origin:left center;transform:scaleX(var(--tp,0));background:linear-gradient(90deg,#5EC4B8,var(--mustard))}
+@media (max-width:760px){.trip-m{display:block}}
+
+/* ===== A) planeta fechando a página ===== */
+footer{overflow:hidden;isolation:isolate;padding-bottom:calc(clamp(110px,15vw,210px) + 56px);border-top:0}
+footer>*:not(.foot-planet){position:relative;z-index:2}
+.foot-planet{position:absolute;z-index:0;left:-25vw;width:150vw;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  top:calc(100% - clamp(110px,15vw,210px));
+  transform:translateY(calc((1 - var(--fp,1)) * 70px));
+  background:radial-gradient(circle at 50% 0%,#3fa08f 0,#1B4D4D 22%,#0f3033 50%,#07161c 80%);
+  box-shadow:0 -12px 70px rgba(232,169,58,.55),inset 0 28px 70px rgba(232,169,58,.28)}
+.foot-planet::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(2px 2px at 30% 3%,#ffe6a0,transparent),radial-gradient(2px 2px at 41% 5%,#ffe6a0,transparent),radial-gradient(3px 3px at 52% 2.5%,#ffd36b,transparent),radial-gradient(2px 2px at 63% 4%,#ffe6a0,transparent),radial-gradient(2px 2px at 70% 6%,#ffd36b,transparent),radial-gradient(2px 2px at 36% 8%,#ffe6a0,transparent),radial-gradient(2px 2px at 58% 9%,#ffe6a0,transparent)}
+body.alt .foot-planet{background:radial-gradient(circle at 50% 0%,#ff5c7c 0,#8a0f3a 24%,#2a0f3d 52%,#07070d 82%);box-shadow:0 -12px 70px rgba(0,240,255,.6),inset 0 28px 70px rgba(0,240,255,.25)}
+body.alt .foot-planet::after{filter:hue-rotate(150deg)}
+@media (prefers-reduced-motion:reduce){.nb{transition:none}.foot-planet{transform:none}}
+</style>
+<script id="et-extras-js">
+(function(){
+  var nb=document.querySelector('.nebula'),hud=document.querySelector('.hud'),
+      foot=document.querySelector('footer'),menu=document.getElementById('cardapio'),
+      visit=document.getElementById('visit'),root=document.documentElement,
+      zone='',queued=false;
+  if(!menu||!visit)return;
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+  function update(){
+    queued=false;
+    var y=window.scrollY||window.pageYOffset,vh=window.innerHeight,mid=y+vh*.5;
+    var mt=menu.getBoundingClientRect().top+y,vt=visit.getBoundingClientRect().top+y;
+    /* B) zona da nebulosa: o = início, t = cardápio, p = visita */
+    var z=mid>=vt?'p':(mid>=mt?'t':'o');
+    if(z!==zone){zone=z;if(nb)nb.setAttribute('data-z',z);}
+    /* C) progresso Terra → Cardápio (mesma conta do contador de km) */
+    var p=clamp(y/Math.max(1,mt-vh*.35),0,1);
+    root.style.setProperty('--tp',p.toFixed(4));
+    if(hud)hud.classList.toggle('done',p>=1);
+    /* A) planeta sobe quando o rodapé entra */
+    if(foot){
+      var r=foot.getBoundingClientRect();
+      foot.style.setProperty('--fp',clamp((vh-r.top)/(Math.min(r.height,vh)*.8),0,1).toFixed(3));
+    }
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  window.addEventListener('load',function(){queue();setTimeout(queue,800);});
+  queue();
+})();
+</script>
 </body>
 </html>
