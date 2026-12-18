@@ -2789,7 +2789,7 @@ body:not(.alt) .nebula{background:none}
 .nb{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .nb-o{opacity:1;background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(240,130,40,.22),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(193,68,14,.14),transparent 60%)}
 .nb-t{background:radial-gradient(ellipse 60% 55% at 82% 16%,rgba(60,200,185,.20),transparent 60%),radial-gradient(ellipse 60% 60% at 14% 76%,rgba(27,110,110,.22),transparent 60%)}
-.nb-p{background:radial-gradient(ellipse 65% 50% at 20% 20%,rgba(130,80,220,.24),transparent 60%),radial-gradient(ellipse 60% 60% at 85% 75%,rgba(190,70,160,.15),transparent 60%)}
+.nb-p{background:radial-gradient(ellipse 65% 50% at 20% 20%,rgba(112,92,235,.24),transparent 60%),radial-gradient(ellipse 60% 60% at 85% 75%,rgba(52,112,232,.18),transparent 60%)}
 .nebula[data-z="t"] .nb-o,.nebula[data-z="p"] .nb-o{opacity:0}
 .nebula[data-z="t"] .nb-t{opacity:1}
 .nebula[data-z="p"] .nb-p{opacity:1}
@@ -2802,7 +2802,7 @@ body.alt .nb{display:none}
 .hud-bar i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#5EC4B8,var(--mustard));transform-origin:left center;transform:scaleX(var(--tp,0))}
 .hud-bar em{position:absolute;top:50%;left:calc(var(--tp,0) * 100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 3px rgba(232,169,58,.25),0 0 14px rgba(232,169,58,.8)}
 .hud b{color:var(--mustard)}
-.hud.done b{color:#8de8a1}
+.hud.arrived b{color:#8de8a1}
 .trip-m{display:none;position:fixed;left:0;right:0;top:0;height:3px;z-index:320;pointer-events:none;background:rgba(237,225,200,.10)}
 .trip-m i{display:block;height:100%;transform-origin:left center;transform:scaleX(var(--tp,0));background:linear-gradient(90deg,#5EC4B8,var(--mustard))}
 @media (max-width:760px){.trip-m{display:block}}
@@ -2839,7 +2839,7 @@ body.alt .foot-planet::after{filter:hue-rotate(150deg)}
     /* C) progresso Terra → Cardápio (mesma conta do contador de km) */
     var p=clamp(y/Math.max(1,mt-vh*.35),0,1);
     root.style.setProperty('--tp',p.toFixed(4));
-    if(hud)hud.classList.toggle('done',p>=1);
+    if(hud)hud.classList.toggle('arrived',p>=1);
     /* A) planeta sobe quando o rodapé entra */
     if(foot){
       var r=foot.getBoundingClientRect();
