@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ET BURGER 2077 — Sabor de outro mundo</title>
-<meta name="theme-color" content="#0A1420">
+<meta name="theme-color" content="#04070D">
 <meta name="description" content="ET BURGER 2077 — Sabor de outro mundo. Peça pelo WhatsApp e confira nosso cardápio.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ET BURGER 2077 — Sabor de outro mundo">
@@ -46,7 +46,7 @@
   .hero-logo{width:clamp(90px,min(19vw,15vh),210px)}
   .hero-title{font-size:clamp(30px,min(calc((100vw - 40px)/8.8),11.5vw,17vh),158px)}
   .hero-title .line{white-space:nowrap}
-  .hero-copy{padding:clamp(64px,11vh,96px) 20px clamp(36px,7vh,104px)}
+  .hero-copy{padding:clamp(64px,11vh,96px) 20px clamp(36px,7vh,104px);max-width:min(100vw,1700px)}
   .hero-sub{max-width:720px;margin:clamp(8px,1.6vh,18px) auto clamp(8px,1.6vh,20px)}
   .hero-copy .launch{margin:clamp(8px,1.6vh,14px) auto clamp(10px,1.8vh,18px)}
 }
@@ -55,7 +55,7 @@
 :root{
   --cream:#EDE1C8;--cream-2:#E4D5B0;--paper:#F4EAD3;--ink:#1A1410;
   --rust:#C1440E;--rust-2:#A3390C;--teal:#1B4D4D;--teal-2:#143838;
-  --mustard:#E8A93A;--mustard-2:#D89424;--space:#0A1420;
+  --mustard:#E8A93A;--mustard-2:#D89424;--space:#04070D;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -87,7 +87,7 @@ a{color:inherit}
 /* ===== fundo espacial ===== */
 #space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(193,68,14,.30),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(27,77,77,.55),transparent 60%)}
+  background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(193,68,14,.10),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(27,77,77,.18),transparent 60%)}
 main{position:relative;z-index:1}
 
 /* ===== cursor ===== */
@@ -97,7 +97,7 @@ main{position:relative;z-index:1}
 
 /* ===== nav ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;gap:16px;padding:10px clamp(14px,3vw,36px);transition:transform .5s var(--ease),background .3s}
-.nav.solid{background:rgba(10,20,32,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(237,225,200,.12)}
+.nav.solid{background:rgba(4,7,13,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(237,225,200,.12)}
 .nav.hide{transform:translateY(-110%)}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
 .nav-logo img{height:48px;width:auto;border-radius:50%}
@@ -138,6 +138,7 @@ main{position:relative;z-index:1}
 .planet::after{content:"";position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(2px 2px at 30% 3%,#ffe6a0,transparent),radial-gradient(2px 2px at 41% 5%,#ffe6a0,transparent),radial-gradient(3px 3px at 52% 2.5%,#ffd36b,transparent),radial-gradient(2px 2px at 63% 4%,#ffe6a0,transparent),radial-gradient(2px 2px at 70% 6%,#ffd36b,transparent),radial-gradient(2px 2px at 36% 8%,#ffe6a0,transparent),radial-gradient(2px 2px at 58% 9%,#ffe6a0,transparent)}
 .hero-copy{position:relative;z-index:3;text-align:center;padding:96px 20px 104px;max-width:1180px}
+@media (min-width:761px){.hero-copy{max-width:min(100vw,1700px)}}
 .badge{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--mustard);color:var(--mustard);font:600 11px 'Oswald',sans-serif;letter-spacing:3px;padding:6px 14px;border-radius:20px;margin-bottom:16px}
 .hero-logo{width:clamp(130px,21vw,240px);margin:0 auto 6px;border-radius:50%;filter:drop-shadow(0 0 22px rgba(232,169,58,.35)) drop-shadow(0 8px 18px rgba(0,0,0,.55))}
 @media (max-width:760px){.hero-logo{width:clamp(190px,56vw,270px)}}
@@ -162,7 +163,7 @@ main{position:relative;z-index:1}
 html:not(.anim) .hero-final>div{pointer-events:auto}
 .phases{overflow:hidden}
 .hero-final h2{font:400 clamp(34px,7vw,84px)/1 'Alfa Slab One',cursive;text-shadow:4px 4px 0 var(--rust);margin:12px 0 20px;text-transform:uppercase}
-.launch{border:2px solid var(--mustard);border-radius:18px;background:rgba(10,20,32,.82);padding:14px 18px;margin:0 auto 22px;max-width:520px;box-shadow:0 0 28px rgba(232,169,58,.18)}
+.launch{border:2px solid var(--mustard);border-radius:18px;background:rgba(4,7,13,.82);padding:14px 18px;margin:0 auto 22px;max-width:520px;box-shadow:0 0 28px rgba(232,169,58,.18)}
 .launch.soon{border-color:#ff5b38;box-shadow:0 0 30px rgba(255,91,56,.35)}
 .launch.opened{border-color:#8de8a1}
 .launch.opened.soon{border-color:#ff5b38;box-shadow:0 0 30px rgba(255,91,56,.35)}
@@ -219,7 +220,7 @@ html:not(.anim) .planet{top:auto;bottom:-90vw}
 .anat-head h2{font:400 clamp(28px,5vw,64px)/1.02 'Alfa Slab One',cursive;text-transform:uppercase;text-shadow:4px 4px 0 var(--rust);margin-top:8px;max-width:900px}
 .anat-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;min-height:0;margin-top:10px}
 .steps{list-style:none;display:grid;gap:clamp(8px,1.6vh,18px)}
-.st{display:flex;gap:14px;align-items:flex-start;padding:10px 14px;border-left:4px solid var(--mustard);background:rgba(10,20,32,.55);border-radius:0 12px 12px 0}
+.st{display:flex;gap:14px;align-items:flex-start;padding:10px 14px;border-left:4px solid var(--mustard);background:rgba(4,7,13,.55);border-radius:0 12px 12px 0}
 .st .n{font:400 22px 'Alfa Slab One',cursive;color:var(--mustard);min-width:36px}
 .st b{display:block;font:700 clamp(16px,2.2vw,22px) 'Oswald',sans-serif;letter-spacing:.5px;text-transform:uppercase}
 .st p{font-size:clamp(12.5px,1.4vw,14.5px);color:var(--cream-2);line-height:1.5;margin-top:2px}
@@ -352,7 +353,7 @@ body.navhid .tabs-wrap{top:0}
 .visit h2{font:400 clamp(48px,12vw,170px)/.9 'Alfa Slab One',cursive;text-transform:uppercase;text-shadow:6px 6px 0 var(--rust);max-width:1240px;margin:0 auto 34px}
 .visit h2 span{color:var(--mustard);text-shadow:6px 6px 0 var(--teal);display:block}
 .v-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.v-card{border:2px solid rgba(237,225,200,.25);border-radius:18px;padding:22px;background:rgba(10,20,32,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s,transform .3s var(--ease)}
+.v-card{border:2px solid rgba(237,225,200,.25);border-radius:18px;padding:22px;background:rgba(4,7,13,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s,transform .3s var(--ease)}
 .v-card:hover{border-color:var(--mustard);transform:translateY(-5px)}
 .v-card .kick{display:block;margin-bottom:8px}
 .v-card b{display:block;font:700 22px/1.25 'Oswald',sans-serif}
@@ -2133,7 +2134,7 @@ const pal={a:"#E8A93A",b:"#EDE1C8"};
 function setAlt(on,fx){
   document.body.classList.toggle("alt",on);
   pal.a=on?"#fcee09":"#E8A93A";pal.b=on?"#bff9ff":"#EDE1C8";
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",on?"#07070d":"#0A1420");
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",on?"#07070d":"#04070D");
   try{localStorage.setItem("et_alt",on?"1":"0");}catch(e){}
   if(fx&&!RM){const f=$("#altFx");f.classList.remove("run");void f.offsetWidth;f.classList.add("run");}
   if(fx){toast(on?"⚡ NIGHT CITY: modo neon ligado":"🛸 De volta à órbita");try{navigator.vibrate&&navigator.vibrate(on?[30,40,60]:40);}catch(e){}}
