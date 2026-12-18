@@ -652,6 +652,20 @@ body.alt2 .deal .tg{border:0}
 .deal .ticket{border:1px dashed rgba(232,169,58,.6);border-radius:12px;padding:10px 14px;margin:6px 0 4px;background:rgba(232,169,58,.05)}
 .deal .ticket .dp{justify-content:center}
 @media (prefers-reduced-motion:reduce){.deal .live i{animation:none}}
+
+/* ===== tema carvão premium: hero animado, resto do site em fundo sólido ===== */
+body.alt2{--solid:#0b0a09;--card:#171512;--card-b:#2a2620;--txt-2:#c2b8a3;--txt-3:#857c6b}
+body.alt2 main>section:not(.hero),body.alt2 main>.horizon,body.alt2 footer{position:relative;z-index:2;background-color:var(--solid)}
+body.alt2 .mani{background-image:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(232,169,58,.10),transparent 70%)}
+body.alt2 .card,body.alt2 .deal{background:var(--card);border-color:var(--card-b);box-shadow:inset 0 2px 0 var(--mustard)}
+body.alt2 .card.prem,body.alt2 .deal.prem{background:#1c1913;border-color:rgba(232,169,58,.45)}
+body.alt2 .card:hover,body.alt2 .deal:hover{background:#1d1b17;border-color:rgba(232,169,58,.6);box-shadow:inset 0 2px 0 var(--mustard)}
+body.alt2 .card::before,body.alt2 .card::after{display:none}
+body.alt2 .card p,body.alt2 .dos,body.alt2 .deal p{color:var(--txt-2)}
+body.alt2 .price .o,body.alt2 .deal .old{color:var(--txt-3)}
+body.alt2 .cat-s,body.alt2 .tier-h .s{color:#b5ab97}
+body.alt2 .menu-title,body.alt2 .visit h2 span{text-shadow:none}
+body.alt2 .tabs-wrap{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* ===== slogan "Sabor de / outro mundo" sempre em 2 linhas, em qualquer tela ===== */
 .hero-title .line{white-space:nowrap}
 .hero-title{font-size:min(calc((100vw - 40px)/8.8),158px)}
