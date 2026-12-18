@@ -1955,7 +1955,7 @@ function burgerCard(it,n,tier){
     <div class="card-art">${burgerSVG(tier+1)}</div>
     <div class="card-body">
       <div class="dos">ARQUIVO #${pad2(n)} · BLEND ${"●".repeat(tier+1)}${star?" · <b>⭐ MAIS PEDIDO</b>":""}</div>
-      <h3>${esc(it.name)}${it.badge?`<span class="bdg">${esc(it.badge)}</span>`:""}</h3>
+      <h3>${esc(it.name)}</h3>
       <p>${esc(it.desc)}</p>
       ${it.tag?`<div class="tg2">${esc(it.tag)}</div>`:""}
       <div class="card-foot">${priceHtml(ep,it)}<div class="card-btns">${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div></div>
@@ -2194,7 +2194,7 @@ function measure(){
 }
 function loop(t){
   const y=scrollY,d=y-lastY;lastY=y;vel+=(d-vel)*.12;
-  if(!RM&&!(y>menuTop&&y<visitTop-innerHeight))drawStars(d,t);
+  if(!RM)drawStars(d,t);
   navEl.classList.toggle("solid",y>40);
   if(twEl)twEl.classList.toggle("stuck",y>menuTop&&twEl.getBoundingClientRect().top<100);
   if(y>240&&d>2&&!drawerOpen)navEl.classList.add("hide");else if(d<-2||y<240)navEl.classList.remove("hide");
@@ -2698,6 +2698,59 @@ safe(()=>{
 /* 9) sirene nos selos de promoção */
 .pr-seal,.dsc{animation:etSiren 1.6s ease-in-out infinite}
 @keyframes etSiren{0%,100%{rotate:-4deg;box-shadow:2px 3px 0 var(--ink),0 0 0 0 rgba(255,60,40,.0)}50%{rotate:4deg;box-shadow:2px 3px 0 var(--ink),0 0 16px 4px rgba(255,60,40,.75)}}
+}
+
+/* ===== cardápio: vidro escuro sobre o espaço ===== */
+body:not(.alt) .horizon{height:clamp(50px,8vw,110px);background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(232,169,58,.22),transparent 70%)}
+body:not(.alt) .horizon::before{display:none}
+body:not(.alt) .menu{background:transparent;background-image:none;color:var(--cream)}
+body:not(.alt) .menu-eye{color:var(--mustard)}
+body:not(.alt) .menu-title{color:var(--cream);text-shadow:5px 5px 0 var(--rust)}
+body:not(.alt) .tabs-wrap{background:rgba(4,7,13,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(237,225,200,.14);border-bottom:1px solid rgba(237,225,200,.14)}
+body:not(.alt) .tabs-wrap.stuck{box-shadow:0 10px 26px rgba(0,0,0,.55)}
+body:not(.alt) .tab{color:var(--cream)}
+body:not(.alt) .tab:hover{color:var(--mustard)}
+body:not(.alt) .tab.on,body:not(.alt) .tab.on:hover{color:var(--ink)}
+body:not(.alt) .tab-ind{border:0;box-shadow:none}
+body:not(.alt) .tab small{background:rgba(237,225,200,.16);color:var(--cream)}
+body:not(.alt) .tab.on small{background:var(--ink);color:var(--mustard)}
+body:not(.alt) .tab.hot::after{border-color:#04070D}
+body:not(.alt) .cat-h{border-bottom:1px dashed rgba(237,225,200,.22)}
+body:not(.alt) .cat-t{color:var(--cream)}
+body:not(.alt) .cat-s{color:#7fd6c9}
+body:not(.alt) .tier-h .k{color:var(--mustard)}
+body:not(.alt) .tier-h .t{color:var(--cream)}
+body:not(.alt) .tier-h .s{color:#7fd6c9;border-bottom:1px dashed rgba(237,225,200,.22)}
+body:not(.alt) .pill{background:rgba(232,169,58,.14);color:var(--mustard);border:1px solid rgba(232,169,58,.5);box-shadow:none}
+body:not(.alt) .pill b{background:var(--mustard);color:var(--ink)}
+body:not(.alt) .card{background:rgba(8,13,20,.66);border:1px solid rgba(237,225,200,.16);box-shadow:none;color:var(--cream)}
+body:not(.alt) .card:hover{border-color:rgba(232,169,58,.6);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px rgba(232,169,58,.25)}
+body:not(.alt) .card::after{background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(232,169,58,.20),transparent 50%)}
+body:not(.alt) .card.prem{border-color:rgba(193,68,14,.75);background:rgba(193,68,14,.12)}
+body:not(.alt) .card.promo{border-color:rgba(232,169,58,.55)}
+body:not(.alt) .card.t1,body:not(.alt) .card.t2{border-left-color:rgba(237,225,200,.16)}
+body:not(.alt) .card-art svg{filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+body:not(.alt) .dos{color:#9fb3b8}
+body:not(.alt) .dos b{color:var(--mustard)}
+body:not(.alt) .card h3{color:var(--cream)}
+body:not(.alt) .card p{color:#b9c3c6}
+body:not(.alt) .card .tg2{color:var(--mustard)}
+body:not(.alt) .price .p{color:var(--mustard)}
+body:not(.alt) .price .o{color:#7d8a8f}
+body:not(.alt) .off{background:var(--rust);color:var(--cream)}
+body:not(.alt) .add{background:var(--mustard);color:var(--ink);border:0;box-shadow:none}
+body:not(.alt) .add:hover{background:#f4c35e}
+body:not(.alt) .add:active{transform:scale(.96);box-shadow:none}
+body:not(.alt) .add.alt{background:transparent;color:var(--mustard);border:1.5px solid rgba(232,169,58,.6);box-shadow:none}
+body:not(.alt) .add.alt:hover{background:rgba(232,169,58,.16)}
+body:not(.alt) .ribbon{border:0;color:var(--cream)}
+body:not(.alt) .dsc{border-color:#04070D}
+body:not(.alt) .cf label{color:var(--cream)}
+body:not(.alt) .cf select{background:#0b121a;color:var(--cream);border:1px solid rgba(237,225,200,.28)}
+body:not(.alt) .cnote{background:rgba(232,169,58,.10);border:1px dashed rgba(232,169,58,.5);color:#f1d9a3}
+body:not(.alt) .empty{color:#9fb3b8}
+@media (min-width:761px){
+body:not(.alt) .card:not(.combo) .card-art{background:rgba(232,169,58,.09);border-bottom:1px solid rgba(237,225,200,.12)}
 }
 </style>
 </body>
