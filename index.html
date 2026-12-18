@@ -2787,9 +2787,9 @@ body:not(.alt) .card:not(.combo) .card-art{background:color-mix(in srgb,var(--tc
 /* ===== B) nebulosa que muda por seção ===== */
 body:not(.alt) .nebula{background:none}
 .nb{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
-.nb-o{opacity:1;background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(240,130,40,.22),transparent 60%),radial-gradient(ellipse 60% 60% at 86% 72%,rgba(193,68,14,.14),transparent 60%)}
-.nb-t{background:radial-gradient(ellipse 60% 55% at 82% 16%,rgba(60,200,185,.20),transparent 60%),radial-gradient(ellipse 60% 60% at 14% 76%,rgba(27,110,110,.22),transparent 60%)}
-.nb-p{background:radial-gradient(ellipse 65% 50% at 20% 20%,rgba(112,92,235,.24),transparent 60%),radial-gradient(ellipse 60% 60% at 85% 75%,rgba(52,112,232,.18),transparent 60%)}
+.nb-o{opacity:1;background:radial-gradient(ellipse 60% 50% at 16% 16%,rgba(240,130,40,.20),transparent 60%),radial-gradient(ellipse 60% 60% at 88% 78%,rgba(193,68,14,.13),transparent 60%)}
+.nb-t{background:radial-gradient(ellipse 60% 55% at 84% 14%,rgba(60,200,185,.17),transparent 60%),radial-gradient(ellipse 60% 60% at 12% 80%,rgba(30,100,150,.22),transparent 60%)}
+.nb-p{background:radial-gradient(ellipse 70% 55% at 14% 18%,rgba(40,60,170,.30),transparent 62%),radial-gradient(ellipse 60% 55% at 88% 88%,rgba(232,169,58,.16),transparent 60%)}
 .nebula[data-z="t"] .nb-o,.nebula[data-z="p"] .nb-o{opacity:0}
 .nebula[data-z="t"] .nb-t{opacity:1}
 .nebula[data-z="p"] .nb-p{opacity:1}
@@ -2820,6 +2820,11 @@ footer>*:not(.foot-planet){position:relative;z-index:2}
 body.alt .foot-planet{background:radial-gradient(circle at 50% 0%,#ff5c7c 0,#8a0f3a 24%,#2a0f3d 52%,#07070d 82%);box-shadow:0 -12px 70px rgba(0,240,255,.6),inset 0 28px 70px rgba(0,240,255,.25)}
 body.alt .foot-planet::after{filter:hue-rotate(150deg)}
 @media (prefers-reduced-motion:reduce){.nb{transition:none}.foot-planet{transform:none}}
+/* legibilidade */
+.visit h2{text-shadow:6px 6px 0 var(--rust),0 4px 28px rgba(4,7,13,.7)}
+.v-card{background:rgba(4,7,13,.74)}
+.v-card b{text-shadow:0 1px 10px rgba(4,7,13,.6)}
+footer p,footer .fine{text-shadow:0 1px 10px rgba(4,7,13,.8)}
 </style>
 <script id="et-extras-js">
 (function(){
