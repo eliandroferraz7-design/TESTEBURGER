@@ -1950,12 +1950,14 @@ const mostOrdered=()=>featured&&featured!=="auto"?[featured]:["roswell","area51"
 function priceHtml(ep,item){return ep.pct?`<div class="price promo"><span class="o"><s>${fmt(ep.old)}</s><i class="off">-${ep.pct}%</i></span><span class="p">${fmt(ep.price)}</span></div>`:`<div class="price"><span class="p">${fmt(item.price)}</span></div>`;}
 function burgerCard(it,n,tier){
   const ep=effectivePrice(it),star=mostOrdered().includes(it.id);
-  return`<article class="card${tier?" t"+tier:""}${(it.premium||it.seal)?" prem":""}${ep.pct?" promo":""}">
+  const TC=["#5EC4B8","#E8A93A","#FF6A2B"][tier]||"#E8A93A";
+  return`<article class="card${tier?" t"+tier:""}${(it.premium||it.seal)?" prem":""}${ep.pct?" promo":""}" style="--tc:${TC}"><i class="br tl"></i><i class="br tr"></i>
     ${(it.seal||it.premium)?`<span class="ribbon">${esc(it.seal||"★ PREMIUM")}</span>`:""}
     <div class="card-art">${burgerSVG(tier+1)}</div>
     <div class="card-body">
-      <div class="dos">ARQUIVO #${pad2(n)} · BLEND ${"●".repeat(tier+1)}${star?" · <b>⭐ MAIS PEDIDO</b>":""}</div>
+      <div class="dos">ARQUIVO #${pad2(n)} // SCAN OK${star?" · <b>⭐ MAIS PEDIDO</b>":""}</div>
       <h3>${esc(it.name)}</h3>
+      <div class="blend" aria-label="Nível de blend ${tier+1} de 3">${[0,1,2].map(k=>`<i${k<=tier?' class="on"':""}></i>`).join("")}<span>BLEND</span></div>
       <p>${esc(it.desc)}</p>
       ${it.tag?`<div class="tg2">${esc(it.tag)}</div>`:""}
       <div class="card-foot">${priceHtml(ep,it)}<div class="card-btns">${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div></div>
@@ -2751,6 +2753,31 @@ body:not(.alt) .cnote{background:rgba(232,169,58,.10);border:1px dashed rgba(232
 body:not(.alt) .empty{color:#9fb3b8}
 @media (min-width:761px){
 body:not(.alt) .card:not(.combo) .card-art{background:rgba(232,169,58,.09);border-bottom:1px solid rgba(237,225,200,.12)}
+}
+
+/* ===== cards: modo scanner + cor por nível de blend ===== */
+body:not(.alt) .card{--tc:#E8A93A}
+body:not(.alt) .card:not(.combo){border-color:color-mix(in srgb,var(--tc) 30%,transparent)}
+body:not(.alt) .card:not(.combo):hover{border-color:var(--tc);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--tc) 35%,transparent)}
+body:not(.alt) .card .br{position:absolute;z-index:3;width:12px;height:12px;pointer-events:none;border:0 solid var(--tc);opacity:.9}
+body:not(.alt) .card .br.tl{top:6px;left:6px;border-top-width:2px;border-left-width:2px}
+body:not(.alt) .card .br.tr{top:6px;right:6px;border-top-width:2px;border-right-width:2px}
+body:not(.alt) .card.t1,body:not(.alt) .card.t2{border-left-color:var(--tc)}
+body:not(.alt) .dos{color:var(--tc)}
+body:not(.alt) .dos b{color:var(--mustard)}
+body:not(.alt) .blend{display:flex;align-items:center;gap:3px;margin-top:6px}
+body:not(.alt) .blend i{display:block;width:22px;height:5px;border-radius:2px;background:rgba(237,225,200,.18)}
+body:not(.alt) .blend i.on{background:var(--tc)}
+body:not(.alt) .blend span{font:700 10px 'Oswald',sans-serif;letter-spacing:1.5px;color:var(--tc);margin-left:6px;line-height:1}
+body:not(.alt) .price .p{color:var(--tc)}
+body:not(.alt) .card:not(.combo) .add:not(.alt),body:not(.alt) .card:not(.combo) .add:not(.alt):hover{background:var(--tc)}
+body:not(.alt) .card:not(.combo) .add:not(.alt):hover{filter:brightness(1.15)}
+body:not(.alt) .card:not(.combo) .add.alt{color:var(--tc);border-color:color-mix(in srgb,var(--tc) 60%,transparent)}
+body:not(.alt) .tier-h[data-tier="0"] .k{color:#5EC4B8}
+body:not(.alt) .tier-h[data-tier="1"] .k{color:#E8A93A}
+body:not(.alt) .tier-h[data-tier="2"] .k{color:#FF6A2B}
+@media (min-width:761px){
+body:not(.alt) .card:not(.combo) .card-art{background:color-mix(in srgb,var(--tc) 9%,transparent)}
 }
 </style>
 </body>
