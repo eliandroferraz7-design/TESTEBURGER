@@ -667,6 +667,8 @@ html.et-flying .fly{display:none!important}
     <a href="#cardapio" data-scroll="#cardapio">Cardápio</a>
     <a href="#visit" data-scroll="#visit">Onde estamos</a>
   </nav>
+  <a class="nav-order" href="#cardapio" data-scroll="#cardapio">🍔 Pedir agora</a>
+  <span class="nav-eta" id="navEta">🚀 <b data-fee>R$ 4,00</b> · <span class="eta-t">35 a 50 min</span></span>
   <span class="nav-pill" id="navPill"><i></i><span id="navPillT">ABERTO</span></span>
   <button class="nav-cart" id="navCart" type="button" aria-label="Abrir pedido">🛸 <span>Pedido</span> <b id="navCartN">0</b></button>
 </header>
@@ -804,10 +806,10 @@ html.et-flying .fly{display:none!important}
     <h2 class="menu-title rv">Cardápio</h2>
     <div class="tabs-wrap">
       <div class="tabs" id="tabs"><span class="tab-ind" id="tabInd" aria-hidden="true"></span>
-        <button class="tab on" type="button" data-tab="classica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M4.5 17.5h15l-.9 1.8a2 2 0 0 1-1.8 1.2H7.2a2 2 0 0 1-1.8-1.2z"/></svg><span>Burgers</span><small id="nC1"></small></button>
-        <button class="tab" type="button" data-tab="combos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Combos</span><small id="nC2"></small></button>
-        <button class="tab" type="button" data-tab="fritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9 7.5 4M10.5 9V3M14 9V3.5M17.5 9l-1-5"/><path d="M5 9h14l-2 12H7z"/></svg><span>Fritas</span><small id="nC3"></small></button>
-        <button class="tab" type="button" data-tab="drinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-1.5 16h-9z"/><path d="M12 5l2-3.5"/><path d="M7 10h10"/></svg><span>Bebidas</span><small id="nC4"></small></button>
+        <button class="tab on" type="button" data-tab="classica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M4.5 17.5h15l-.9 1.8a2 2 0 0 1-1.8 1.2H7.2a2 2 0 0 1-1.8-1.2z"/></svg><span>🛸 Tripulação</span><small id="nC1"></small></button>
+        <button class="tab" type="button" data-tab="combos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>🚀 Esquadrão</span><small id="nC2"></small></button>
+        <button class="tab" type="button" data-tab="fritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9 7.5 4M10.5 9V3M14 9V3.5M17.5 9l-1-5"/><path d="M5 9h14l-2 12H7z"/></svg><span>⚡ Reator</span><small id="nC3"></small></button>
+        <button class="tab" type="button" data-tab="drinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12l-1.5 16h-9z"/><path d="M12 5l2-3.5"/><path d="M7 10h10"/></svg><span>🧪 Combustível</span><small id="nC4"></small></button>
       </div>
     </div>
     <div class="cat-h" id="catHead"></div>
@@ -838,6 +840,7 @@ html.et-flying .fly{display:none!important}
   <div class="fine">EST. 2026 &bull; SABOR DE OUTRO MUNDO</div>
 </footer>
 
+<a class="order-fab" id="orderFab" href="#cardapio" data-scroll="#cardapio">🍔 Pedir agora</a>
 <div class="cartbar" id="cartbar">
   <div class="cb-info" id="cbInfo"><div class="c" id="cbCount">0 itens na nave</div><div class="t" id="cbTotal">R$ 0,00</div></div>
   <button class="btn" id="cbOpen" type="button">Finalizar abdução →</button>
@@ -848,6 +851,7 @@ html.et-flying .fly{display:none!important}
   <div class="d-head"><h3>Carga da nave 🛸</h3><button class="d-close" id="dClose" type="button" aria-label="Fechar">&times;</button></div>
   <div class="d-body" id="dBody"></div>
   <div class="d-foot">
+    <div class="stepper" id="stepper"><div class="st-bar"><i id="stFill"></i></div><div class="st-lbl"><button type="button" data-go="1">1 · Escolha</button><button type="button" data-go="2">2 · Seus dados</button><button type="button" data-go="3">3 · Pagamento</button></div></div>
     <div class="fld">
       <label for="deliveryType">Tipo de entrega</label>
       <select id="deliveryType"><option value="delivery">🚀 Delivery</option><option value="retirada">🏠 Retirar no local</option></select>
@@ -906,6 +910,7 @@ html.et-flying .fly{display:none!important}
     <div id="dFeeNote" style="display:none;font-size:.78rem;opacity:.8;margin:-2px 0 6px"></div>
     <div class="tr gr"><span>Total</span><b id="dTotal">R$ 0,00</b></div>
     <div class="saved" id="dSave" style="display:none"></div>
+    <div class="stnav" id="stNav"><button type="button" id="stBack" class="stb">← Voltar</button><button type="button" id="stNext" class="stn">Continuar →</button></div>
     <button class="send" id="dSend" type="button">Enviar para a nave-mãe no WhatsApp →</button>
   </div>
 </aside>
@@ -924,6 +929,7 @@ html.et-flying .fly{display:none!important}
 "use strict";
 
 /* ================== CONFIG ================== */
+const ETA_TXT="35 a 50 min",PULSE_AT=20; /* tempo estimado e valor a partir do qual o botão pulsa */
 const WHATSAPP="5593991848394",STORE_ADDRESS="Rua 7 de Setembro, 2528, Centro",OPEN_HOUR=19.5,CLOSE_HOUR=24,UTC=-3;
 const SUPABASE_URL="https://axwkxlbsiudvtwdzgizl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_quPbICC0FuYkOKMcLXLXgQ_ZKua9Hms";
@@ -1105,7 +1111,7 @@ const allBurgers=()=>menu.classica;
 const ALL=()=>[...menu.classica,...menu.fritas,...drinks];
 const getItem=id=>ALL().find(i=>i.id===id);
 const tierOf=i=>/^3X/i.test(i.badge||"")?2:/^2X/i.test(i.badge||"")?1:0;
-const TIERS=[["MISSÃO 01","CLÁSSICOS","blend 120g · brioche, alface, tomate e maionese"],["MISSÃO 02","DUPLOS","2x blend 120g · mussarela em dobro"],["PROTOCOLO TRIPLO","TRIPLOS","3x blend 120g · mussarela em triplo"]];
+const TIERS=[["MISSÃO 01","CLÁSSICOS · TRIPULAÇÃO","blend 120g · brioche, alface, tomate e maionese"],["MISSÃO 02","DUPLOS","2x blend 120g · mussarela em dobro"],["PROTOCOLO TRIPLO","TRIPLOS · COMANDO","3x blend 120g · mussarela em triplo"]];
 
 const COMBOS={
   individual:{label:"COMBO SOLO",burgers:1},
@@ -1695,6 +1701,7 @@ function itemLabel(item){
 function buildMessage(){
   const items=cartItems(),name=$("#customerName").value.trim(),address=$("#customerAddress").value.trim(),notes=$("#customerNotes").value.trim(),type=$("#deliveryType").value,t=orderTotals(),phone=$("#customerPhone").value.trim();
   const L=["*PEDIDO — ETBURGER2K77 🇧🇷* 🍔",""];
+  if(!isOpen())L.push("📅 *PEDIDO AGENDADO* para quando a loja abrir ("+openLbl()+")","");
   items.forEach(i=>{
     L.push(`▶ ${i.qty}x ${i.comboKey?i.name.split(":")[0]:itemLabel(i)} — ${fmt(i.price*i.qty)}`);
     if(i.addons&&i.addons.length)i.addons.forEach(a=>L.push(`   + ${a.qty}x ${a.name} (${fmt(a.price*a.qty)})`));
@@ -1733,7 +1740,7 @@ async function logOrder(order,legacy){
   catch(e){console.error("Erro ao registrar pedido:",e);}
 }
 function sendOrder(){
-  if(!isOpen()){updateStatus();updateHours();toast("Estamos fechados. Os pedidos serão liberados quando a loja abrir.");return;}
+  const sched=!isOpen();
   if(!cartQty()){toast("Carga vazia! Adicione ao menos um item 🛸");return;}
   if(cartUnavailable().length){toast("Há itens fora de órbita. Remova-os para enviar");return;}
   const nameEl=$("#customerName"),addrEl=$("#customerAddress"),name=nameEl.value.trim(),address=addrEl.value.trim(),type=$("#deliveryType").value;
@@ -1747,19 +1754,22 @@ function sendOrder(){
   const phoneDigits=($("#customerPhone").value||"").replace(/\D/g,"");
   const base={customer_name:name,customer_address:type==="delivery"?address:null,delivery_type:type,
     items:cartItems().map(i=>Object.assign({name:i.name,qty:i.qty,price:i.price},(!i.comboKey&&i.parts&&i.parts.length===1)?{id:i.parts[0]}:{},i.comboKey?{combo:i.comboKey}:{},i.addons&&i.addons.length?{base_price:Math.round((i.price-i.addonSum)*100)/100,addons:i.addons.map(a=>({id:a.id,name:a.name,qty:a.qty,price:a.price,cost:a.cost}))}:{})).concat(giftLines().map(g=>({name:"🎁 Brinde: "+g.name+" ("+g.promo+")",qty:g.qty,price:0}))),
-    subtotal:t.sub,delivery_fee:type==="delivery"?t.del:0,total:t.total,notes:("[Pagamento: "+paySummary()+"] "+(t.bundle>0?"[Promo: "+bundleNames()+" -"+fmt(t.bundle)+"] ":"")+$("#customerNotes").value.trim()).trim()};
+    subtotal:t.sub,delivery_fee:type==="delivery"?t.del:0,total:t.total,notes:((sched?"[AGENDADO para a abertura: "+openLbl()+"] ":"")+"[Pagamento: "+paySummary()+"] "+(t.bundle>0?"[Promo: "+bundleNames()+" -"+fmt(t.bundle)+"] ":"")+$("#customerNotes").value.trim()).trim()};
   const full=Object.assign({},base,{coupon_code:t.coupon?t.coupon.code:null,discount:t.discount,customer_phone:phoneDigits||null});
   const legacy=Object.assign({},base,{notes:((t.coupon?"[Cupom "+t.coupon.code+": -"+fmt(t.discount)+"] ":"")+base.notes).trim()});
   logOrder(full,legacy);
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(buildMessage())}`,"_blank","noopener");
-  showDone();
+  const waUrl=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(buildMessage())}`;
+  window.open(waUrl,"_blank","noopener");
+  showDone(waUrl,sched,t);
 }
-function showDone(){
+function showDone(waUrl,sched,t){
   const o=document.createElement("div");o.className="done";
-  o.innerHTML=`<div class="done-card" role="dialog" aria-live="polite"><i class="dbeam"></i>${UFO}<h4>Abdução confirmada!</h4><div class="trk">CÓDIGO DE RASTREIO <b>ET-${String(Date.now()%10000).padStart(4,"0")}</b></div><p>Seu pedido foi enviado para a nave-mãe. Continue a conversa no WhatsApp para acompanhar.</p><button type="button">Voltar ao cardápio</button></div>`;
+  const items=cartItems().map(i=>`<li><span>${i.qty}x ${esc(i.comboKey?i.name.split(":")[0]:itemLabel(i))}</span><b>${fmt(i.price*i.qty)}</b></li>`).join("");
+  const code="ET-"+String(Date.now()%10000).padStart(4,"0");
+  o.innerHTML=`<div class="done-card" role="dialog" aria-live="polite"><i class="dbeam"></i>${UFO}<h4>${sched?"Pedido agendado! 📅":"Pedido recebido! 🛸"}</h4><div class="trk">CÓDIGO DE RASTREIO <b>${code}</b></div><p>${sched?"Decolamos às "+openLbl()+". Seu pedido entra na fila de abertura.":"A nave está decolando! Estimativa: "+ETA_TXT+"."}</p><ul class="dn-sum">${items}<li class="dn-t"><span>Total</span><b>${fmt(t.total)}</b></li></ul><div class="dn-steps"><span class="on">✓ Enviado</span><span>Preparo</span><span>A caminho</span><span>Entregue</span></div><p class="dn-hint">Finalize e acompanhe a conversa no WhatsApp.</p><a class="dn-wa" href="${waUrl}" target="_blank" rel="noopener">💬 Abrir WhatsApp de novo</a><button type="button">Voltar ao cardápio</button></div>`;
   const close=()=>{o.remove();closeDrawer();};
   o.onclick=e=>{if(e.target===o||e.target.tagName==="BUTTON")close();};
-  document.body.appendChild(o);setTimeout(()=>{if(o.isConnected)close();},9000);
+  document.body.appendChild(o);
 }
 $("#dSend").onclick=sendOrder;
 
@@ -1946,7 +1956,7 @@ function burgerCard(it,n,tier){
     <div class="card-body">
       <div class="dos">ARQUIVO #${pad2(n)} · BLEND ${"●".repeat(tier+1)}${star?" · <b>⭐ MAIS PEDIDO</b>":""}</div>
       <h3>${esc(it.name)}${it.badge?`<span class="bdg">${esc(it.badge)}</span>`:""}</h3>
-      
+      <div class="patches">${star?`<span class="patch hot">🔥 Mais pedido</span>`:""}${!BUILTIN.has(it.id)?`<span class="patch new">👽 Novo</span>`:""}${(it.premium||it.seal)?`<span class="patch prem">⭐ Premium</span>`:""}</div>
       <p>${esc(it.desc)}</p>
       ${it.tag?`<div class="tg2">${esc(it.tag)}</div>`:""}
       <div class="card-foot">${priceHtml(ep,it)}<div class="card-btns">${addonList().length?`<button class="add alt" type="button" data-custom="${it.id}">Personalizar</button>`:""}<button class="add" type="button" data-add="${it.id}">+ Adicionar</button></div></div>
@@ -2339,6 +2349,49 @@ function finishLoader(){
       setTimeout(star,25000+Math.random()*20000);};setTimeout(star,12000);
       addEventListener("pointerdown",e=>{add("ping","",650,"left:"+e.clientX+"px;top:"+e.clientY+"px");});}
   })();
+function openLbl(){const nt=new Date(nextOpening().getTime()+UTC*36e5);return pad2(nt.getUTCHours())+"h"+pad2(nt.getUTCMinutes());}
+(function(){
+/* 1) estado fechado temático + agendamento */
+updateHours=function(){
+  const h=$("#hoursNote"),open=isOpen();h.style.display=open?"none":"block";h.classList.add("closed-theme");
+  if(!open){const rem=Math.max(0,Math.floor((nextOpening().getTime()-Date.now())/1000));h.innerHTML="🛠️ <b>Base em manutenção</b>, decolamos às "+openLbl()+" (em "+hms(rem)+").<br>Você pode <b>agendar seu pedido</b>: ele entra na fila de abertura.";}
+  $("#dSend").textContent=open?"Enviar para a nave-mãe no WhatsApp →":"📅 Agendar pedido para "+openLbl()+" →";
+  $("#cbOpen").textContent=open?"Finalizar abdução →":"Agendar pedido →";
+};
+setInterval(()=>{if(!isOpen())updateHours();},1000);
+/* 2) microinterações: contador vibra, botão pulsa */
+const _u=updateCartUI;let pq=0;
+updateCartUI=function(){_u();const q=cartQty(),nc=$("#navCart");
+  if(q>pq&&nc){nc.classList.remove("shake");void nc.offsetWidth;nc.classList.add("shake");}pq=q;
+  const r=subtotal()>=PULSE_AT;$("#cbOpen").classList.toggle("ready",r);$("#dSend").classList.toggle("ready",r);};
+/* 6) frete + tempo na faixa do cardápio */
+$$(".eta-t").forEach(e=>e.textContent=ETA_TXT);
+const tabs=$("#tabs");if(tabs&&!$("#etaStrip")){const d=document.createElement("div");d.id="etaStrip";d.className="eta-strip";d.innerHTML='<span>🚀 Entrega <b data-fee>R$ 4,00</b></span><span>⏱️ '+ETA_TXT+'</span><span>🏠 Retirada grátis</span>';tabs.parentNode.insertBefore(d,tabs);$$("[data-fee]").forEach(e=>e.textContent=feeText());}
+/* 5) pedido em 3 passos */
+const dr=$("#drawer"),tag=(el,s)=>{if(el)el.dataset.s=s;};
+const fl=id=>{const e=$(id);return e&&e.closest(".fld");};
+tag($("#dBody"),"1");[fl("#deliveryType"),$("#addressField"),fl("#customerName"),fl("#customerPhone"),fl("#customerNotes")].forEach(e=>tag(e,"2"));
+[fl("#paymentMethod"),$("#pixBox"),$("#changeField"),$("#couponField")].forEach(e=>tag(e,"3"));
+let step=1;
+function go(n){step=n;dr.dataset.st=n;$("#stFill").style.width=(n*33.4)+"%";$$("#stepper [data-go]").forEach(b=>b.classList.toggle("on",+b.dataset.go===n));$("#stNext").textContent=n===2?"Ir para o pagamento →":"Continuar →";dr.scrollTo({top:0,behavior:"smooth"});}
+function okStep(n){
+  if(n>=1&&!cartQty()){toast("Carga vazia! Adicione ao menos um item 🛸");return false;}
+  if(n>=2){const nm=$("#customerName"),ad=$("#customerAddress");
+    if(!nm.value.trim()){go(2);toast("Identifique-se, terráqueo: informe seu nome");nm.focus();return false;}
+    if($("#deliveryType").value==="delivery"&&!ad.value.trim()){go(2);toast("Informe as coordenadas de pouso (endereço)");ad.focus();return false;}}
+  return true;}
+$("#stNext").onclick=()=>{if(okStep(step))go(step+1);};
+$("#stBack").onclick=()=>go(Math.max(1,step-1));
+$$("#stepper [data-go]").forEach(b=>b.onclick=()=>{const n=+b.dataset.go;if(n<=step||okStep(n-1))go(n);});
+const _o=openDrawer;openDrawer=function(){_o();go(1);updateHours();};
+go(1);
+/* 8) botão fixo "Pedir agora" no celular: some quando o cardápio está na tela ou há itens */
+const fab=$("#orderFab"),cm=$("#cardapio");let inMenu=false;
+const fabUpd=()=>fab.classList.toggle("show",!inMenu&&cartQty()===0);
+if(cm&&"IntersectionObserver"in window){new IntersectionObserver(e=>{inMenu=e[0].isIntersecting;fabUpd();}).observe(cm);}
+setInterval(fabUpd,600);
+updateHours();
+})();
 })();
 </script>
 <script id="et-anim-js">
@@ -2539,6 +2592,39 @@ safe(()=>{
 });
 })();
 </script>
+
+<style id="et-ux-css">
+.nav-order{background:var(--rust);color:var(--cream);border:2px solid var(--ink);border-radius:30px;padding:8px 14px;font:700 13px 'Oswald',sans-serif;letter-spacing:.5px;text-decoration:none;box-shadow:3px 3px 0 var(--mustard);white-space:nowrap}
+.nav-eta{font:600 12px 'Oswald',sans-serif;letter-spacing:.5px;color:var(--cream-2);white-space:nowrap}.nav-eta b{color:var(--mustard)}
+@media (max-width:900px){.nav-eta{display:none}}
+@media (max-width:760px){.nav-order{display:none}}
+.order-fab{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:240;transform:translate(-50%,140%);transition:transform .4s var(--ease);background:var(--rust);color:var(--cream);border:3px solid var(--ink);border-radius:40px;padding:14px 28px;font:700 16px 'Oswald',sans-serif;letter-spacing:.5px;text-decoration:none;box-shadow:4px 4px 0 var(--mustard);display:none}
+@media (max-width:760px){.order-fab{display:block}}
+.order-fab.show{transform:translate(-50%,0)}
+.eta-strip{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px;font:600 13px 'Oswald',sans-serif;letter-spacing:.6px;color:var(--ink)}
+.eta-strip span{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:4px 12px;box-shadow:2px 2px 0 var(--ink)}
+.tab[data-tab=classica]{--tc:var(--rust)}.tab[data-tab=combos]{--tc:#2f7d7d}.tab[data-tab=fritas]{--tc:var(--mustard-2)}.tab[data-tab=drinks]{--tc:#6b4fb3}
+.tab.on{border-bottom-color:var(--tc,var(--rust))!important;color:var(--tc,var(--rust))}
+.patches{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.patches:empty{display:none}
+.patch{font:700 11px 'Oswald',sans-serif;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:14px;border:2px dashed var(--ink);outline:2px solid var(--c,var(--rust));outline-offset:1px;background:var(--c,var(--rust));color:var(--cream);transform:rotate(-2deg);box-shadow:2px 2px 0 var(--ink)}
+.patch.hot{--c:var(--rust)}.patch.new{--c:#2f7d7d}.patch.prem{--c:var(--mustard-2);color:var(--ink)}
+.bdg,.ribbon{border-style:dashed!important;letter-spacing:.8px}
+@keyframes etShake{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.15)}40%{transform:rotate(12deg) scale(1.15)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+.nav-cart.shake b,.nav-cart.shake{animation:etShake .5s}
+@keyframes etPulse{0%,100%{box-shadow:3px 3px 0 var(--ink),0 0 0 0 rgba(232,169,58,.7)}50%{box-shadow:3px 3px 0 var(--ink),0 0 0 12px rgba(232,169,58,0)}}
+.cartbar .btn.ready,.send.ready{animation:etPulse 1.4s infinite}
+.stepper{padding:10px 0 14px}.st-bar{height:6px;border-radius:6px;background:rgba(237,225,200,.18);overflow:hidden}.st-bar i{display:block;height:100%;width:33%;background:var(--mustard);transition:width .35s}
+.st-lbl{display:flex;justify-content:space-between;margin-top:8px}.st-lbl button{background:none;border:0;color:var(--cream-2);font:600 12px 'Oswald',sans-serif;letter-spacing:.5px;cursor:pointer;padding:4px 2px}.st-lbl button.on{color:var(--mustard)}
+.drawer[data-st="1"] [data-s]:not([data-s~="1"]),.drawer[data-st="2"] [data-s]:not([data-s~="2"]),.drawer[data-st="3"] [data-s]:not([data-s~="3"]){display:none!important}
+.drawer[data-st="1"] #dBody{display:block}.drawer:not([data-st="1"]) #dBody{display:none}
+.stnav{display:flex;gap:10px;margin-top:14px}.stb,.stn{flex:1;font:700 15px 'Oswald',sans-serif;padding:14px;border-radius:30px;border:2px solid var(--ink);cursor:pointer}.stb{background:transparent;color:var(--cream);border-color:var(--cream);flex:0 0 38%}.stn{background:var(--mustard);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.drawer:not([data-st="3"]) #dSend{display:none}.drawer[data-st="1"] #stBack{display:none}.drawer[data-st="3"] #stNext{display:none}
+.hours.closed-theme{color:var(--cream);background:rgba(27,77,77,.5);border-color:var(--mustard)}
+.dn-sum{list-style:none;text-align:left;margin:0 0 12px;padding:10px 12px;background:rgba(0,0,0,.25);border-radius:10px;font:500 14px 'Oswald',sans-serif;max-height:150px;overflow:auto}.dn-sum li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.dn-sum .dn-t{border-top:1px dashed var(--cream-2);margin-top:6px;padding-top:6px;font-size:16px}
+.dn-steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}.dn-steps span{font:600 11px 'Oswald',sans-serif;padding:3px 9px;border-radius:12px;border:1.5px solid var(--cream-2);opacity:.6}.dn-steps .on{background:var(--mustard);color:var(--ink);border-color:var(--ink);opacity:1}
+.dn-hint{font-size:13px!important;margin-bottom:12px!important}.dn-wa{display:block;margin:0 auto 10px;max-width:260px;background:#25d366;color:#06240f;border:2px solid var(--ink);border-radius:30px;padding:12px;font:700 15px 'Oswald',sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.nav-cart.shake,.cartbar .btn.ready,.send.ready{animation:none}}
+</style>
 
 </body>
 </html>
