@@ -686,6 +686,57 @@ body.alt2 .card,body.alt2 .card:hover{box-shadow:none}
 body.alt2 .card::before,body.alt2 .card:hover::before{display:block;content:"";position:absolute;inset:auto;left:0;right:0;top:0;height:3px;transform:none;transition:none;mix-blend-mode:normal;z-index:3;pointer-events:none;background:linear-gradient(90deg,#2a8a8a,#E8A93A,#e0561f,#E8A93A,#2a8a8a);background-size:200% 100%;animation:fl 4s linear infinite}
 .fio{position:relative;z-index:3;height:2px;background:linear-gradient(90deg,transparent,#2a8a8a,#E8A93A,#e0561f,transparent);background-size:200% 100%;animation:fl 6s linear infinite}
 @media (prefers-reduced-motion:reduce){body.alt2 .deal,body.alt2 .card::before,.fio{animation:none}}
+
+/* ===== paleta mista premium: linhas na cor da marca, aurora neon nas promoções ===== */
+body.alt2{--g:linear-gradient(90deg,#2a8a8a,#E8A93A,#e0561f,#E8A93A,#2a8a8a)}
+.spb{position:fixed;left:0;right:0;top:0;z-index:3400;pointer-events:none;padding-top:env(safe-area-inset-top,0px)}
+.spb i{display:block;height:3px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#2a8a8a,#E8A93A,#e0561f,#E8A93A,#2a8a8a);background-size:200% 100%;animation:fl 3s linear infinite}
+.tu::after{content:"";display:block;height:4px;width:min(240px,60%);margin-top:14px;border-radius:4px;background:linear-gradient(90deg,#2a8a8a,#E8A93A,#e0561f,#E8A93A,#2a8a8a);background-size:200% 100%;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.tu.in::after{transform:scaleX(1);animation:fl 4s linear infinite}
+.menu-title.tu::after{margin-left:auto;margin-right:auto;transform-origin:center}
+body.alt2 .card{--lc:#E8A93A}
+body.alt2 .card.t1{--lc:#e0561f}
+body.alt2 .card.t2{--lc:#36b3a8}
+body.alt2 .card.combo{--lc:#b9ff4b}
+body.alt2 .card.t1,body.alt2 .card.t2{border-left-color:var(--lc)}
+body.alt2 .card::before,body.alt2 .card:hover::before{background:linear-gradient(90deg,var(--lc),#fff3d6,var(--lc));background-size:200% 100%}
+body.alt2 .price .p{color:var(--lc)}
+body.alt2 .add,body.alt2 .add:hover{background:var(--lc);box-shadow:none}
+body.alt2 .add:hover{filter:brightness(1.12)}
+body.alt2 .deal,body.alt2 .deal:hover,body.alt2 .deal.prem:hover{box-shadow:0 22px 40px -26px var(--c2)}
+body.alt2 .cartbar{background:linear-gradient(#171512,#171512) padding-box,conic-gradient(from var(--a),#8b5cf6,#b9ff4b,#d6336c,#5ef0ff,#8b5cf6) border-box;border:2px solid transparent;color:var(--cream);animation:sp 5s linear infinite}
+body.alt2 .cartbar.pop{animation:sp 5s linear infinite,pop .45s}
+@media (prefers-reduced-motion:reduce){.spb i,.tu.in::after,body.alt2 .cartbar{animation:none}.tu::after{transition:none}}
+
+/* ===== cards de promoção: sólidos coloridos como o original + borda aurora em cada um ===== */
+body.alt2 .deal{border:3px solid transparent;background:linear-gradient(160deg,var(--b1),var(--b2)) padding-box,conic-gradient(from var(--a),var(--c1),var(--c2),var(--c1)) border-box;box-shadow:6px 6px 0 var(--ac);animation:sp 6s linear infinite}
+body.alt2 .deal.prem,body.alt2 .deal:hover,body.alt2 .deal.prem:hover{background:linear-gradient(160deg,var(--b1),var(--b2)) padding-box,conic-gradient(from var(--a),var(--c1),var(--c2),var(--c1)) border-box;border-color:transparent;box-shadow:6px 6px 0 var(--ac)}
+body.alt2 .deal:hover{transform:translateY(-6px) rotate(-.6deg)}
+body.alt2 .deal::after{display:block}
+body.alt2 .deal h4{color:var(--cream);text-shadow:3px 3px 0 var(--ink)}
+body.alt2 .deal p{color:inherit;opacity:.92}
+body.alt2 .deal .old{color:inherit;opacity:.7}
+body.alt2 .deal .tg{border:2px solid var(--ink)}
+body.alt2 .deal[data-tone="0"]{--c1:#2a8a8a;--c2:#E8A93A;--ac:#E8A93A}
+body.alt2 .deal[data-tone="1"]{--c1:#8b5cf6;--c2:#b9ff4b;--ac:#b9ff4b}
+body.alt2 .deal[data-tone="2"]{--c1:#e0561f;--c2:#ffd36b;--ac:#ffd36b}
+body.alt2 .deal[data-tone="3"]{--c1:#d6336c;--c2:#5ef0ff;--ac:#5ef0ff}
+body.alt2 .deal[data-tone="4"]{--c1:#2f6fe0;--c2:#ffb347;--ac:#ffb347}
+body.alt2 .deal[data-tone="5"]{--c1:#2f9e5b;--c2:#f7e04a;--ac:#f7e04a}
+
+/* ===== cards de promoção: interior transparente, só a borda colorida animada ===== */
+body.alt2 .deal,body.alt2 .deal.prem,body.alt2 .deal:hover,body.alt2 .deal.prem:hover{border:0;background:rgba(255,255,255,.035);box-shadow:none;animation:none}
+body.alt2 .deal:hover,body.alt2 .deal.prem:hover{background:rgba(255,255,255,.06);transform:translateY(-5px)}
+body.alt2 .deal::after{display:none}
+body.alt2 .deal::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),var(--c1),var(--c2),var(--c1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:sp 6s linear infinite}
+body.alt2 .deal .dk{color:var(--mustard)}
+body.alt2 .deal h4{color:var(--cream);text-shadow:none}
+body.alt2 .deal p{color:rgba(237,225,200,.7);opacity:1}
+body.alt2 .deal .old{color:rgba(237,225,200,.45);opacity:1}
+body.alt2 .deal .now{color:var(--mustard)}
+body.alt2 .deal .tg{background:var(--mustard);color:#0a0a0a;border:0}
+body.alt2 .deal .go{color:var(--mustard)}
+@media (prefers-reduced-motion:reduce){body.alt2 .deal::before{animation:none}}
 /* ===== slogan "Sabor de / outro mundo" sempre em 2 linhas, em qualquer tela ===== */
 .hero-title .line{white-space:nowrap}
 .hero-title{font-size:min(calc((100vw - 40px)/8.8),158px)}
@@ -698,6 +749,7 @@ body.alt2 .card::before,body.alt2 .card:hover::before{display:block;content:"";p
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
 <body class="alt2">
+<div class="spb" aria-hidden="true"><i id="spbI"></i></div>
 <script>try{var _t=localStorage.getItem("et_theme");if(_t==="base")document.body.className="";}catch(e){}</script>
 
 <div id="loader" aria-hidden="true">
@@ -2110,13 +2162,7 @@ function renderDeals(){
     if(best){const ep=effectivePrice(best);cards.push({kick:"⭐ O MAIS PEDIDO",title:best.name,desc:best.desc,old:ep.pct?ep.old:0,now:ep.price,pct:ep.pct,go:"classica",prem:1,star:1});}
   }
   const sec=$("#deals");
-  const now0=Date.now();
-  $("#dealsRow").innerHTML=cards.map((c,i)=>{
-    const live=c.end&&c.end>now0,stamp=c.star?'<div class="stamp">⭐ MAIS PEDIDO</div>':c.today?'<div class="stamp">SÓ HOJE</div>':(live&&c.end-now0<864e5?'<div class="stamp">ÚLTIMAS HORAS</div>':"");
-    const price=`<div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}${c.tag?`<span class="tg">${esc(c.tag)}</span>`:""}</div>`;
-    return `<article class="deal${c.prem?" prem":""}" data-tone="${i%6}" data-go="${c.go}">${stamp}${live?'<div class="live"><i></i>AO VIVO · SINAL FORTE</div>':""}<div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${live?`<div class="cd-l">A TRANSMISSÃO ENCERRA EM</div><div class="cd" data-end="${c.end}"></div>`:""}${c.tk?`<div class="ticket">${price}</div>`:price}<span class="go">Ver no cardápio →</span></article>`;
-  }).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
-  tickDeals();
+  $("#dealsRow").innerHTML=cards.map((c,i)=>`<article class="deal" data-tone="${i%6}" data-go="${c.go}"><div class="dk">${c.kick}</div><h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p><div class="dp">${c.old?`<span class="old">${fmt(c.old)}</span>`:""}<span class="now">${fmt(c.now||0)}</span>${c.pct?`<span class="tg">${c.pct}% OFF · economize ${fmt(c.old-c.now)}</span>`:""}</div><span class="go">Ver no cardápio →</span></article>`).join("").replace(/<span class="now">R\$ 0,00<\/span>/g,"");
   sec.style.display=cards.length?"":"none";
   $("#heroDeals").style.display=cards.length?"":"none";
 }
@@ -2428,6 +2474,17 @@ function finishLoader(){
       setTimeout(star,25000+Math.random()*20000);};setTimeout(star,12000);
       addEventListener("pointerdown",e=>{add("ping","",650,"left:"+e.clientX+"px;top:"+e.clientY+"px");});}
   })();
+})();
+</script>
+<script>
+(function(){
+var bar=document.getElementById("spbI");
+function sc(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+")";}
+addEventListener("scroll",sc,{passive:true});addEventListener("resize",sc);sc();
+var t=document.querySelectorAll(".sec-h h2,.menu-title,.anat-head h2");
+t.forEach(function(e){e.classList.add("tu");});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.4});t.forEach(function(e){io.observe(e);});}
+else t.forEach(function(e){e.classList.add("in");});
 })();
 </script>
 </body>
