@@ -676,7 +676,8 @@ html.et-flying .fly{display:none!important}
 
 <div class="rail" aria-hidden="true"><svg class="rk" id="rk" viewBox="0 0 24 40"><path d="M12 1c5 6 6 14 5 24l-5 5-5-5C6 15 7 7 12 1z" fill="currentColor"/><path d="M7 24l-5 8 6-2zM17 24l5 8-6-2z" fill="currentColor"/></svg></div>
 <div class="hud" aria-hidden="true"><div class="hud-row"><span>TERRA</span><span>CARDÁPIO</span></div><div class="hud-bar"><i></i><em></em></div>DIST. DA TERRA<b id="hudKm">384.400 km</b></div>
-<div class="trip-m" aria-hidden="true"><i></i><em>🚀</em></div>
+<div class="trip-m" aria-hidden="true"><i></i></div>
+<div class="trip-km" aria-hidden="true"><small>DIST. DA TERRA</small><b id="tripKm">384.400 km</b></div>
 
 <main>
 
@@ -2795,8 +2796,11 @@ body.alt .nb{display:none}
 .hud.arrived b{color:#8de8a1}
 .trip-m{display:none;position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:8px;z-index:260;pointer-events:none;background:rgba(237,225,200,.18)}
 .trip-m i{display:block;height:100%;transform-origin:left center;transform:scaleX(var(--tp,0));background:linear-gradient(90deg,#5EC4B8,#E8A93A);box-shadow:0 0 10px rgba(232,169,58,.7)}
-.trip-m em{position:absolute;bottom:5px;left:calc(var(--tp,0) * 100%);font-style:normal;font-size:20px;line-height:1;transform:translateX(-60%) rotate(45deg);filter:drop-shadow(0 0 6px rgba(232,169,58,.8))}
-@media (max-width:760px){.trip-m{display:block}}
+.trip-km{display:none;position:fixed;left:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:260;pointer-events:none;padding:6px 10px 7px;border-radius:10px;background:rgba(4,7,13,.78);border:1px solid rgba(237,225,200,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 9px 'Oswald',sans-serif;letter-spacing:2px;color:#9fb3b8;line-height:1.3}
+.trip-km b{display:block;font-size:13px;letter-spacing:1.2px;color:var(--mustard);font-variant-numeric:tabular-nums}
+.trip-km.arrived b{color:#8de8a1}
+body:has(.cartbar.show) .trip-km{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){.trip-m,.trip-km{display:block}}
 
 /* ===== A) planeta fechando a página ===== */
 footer{overflow:hidden;isolation:isolate;padding-bottom:calc(clamp(110px,15vw,210px) + 56px);border-top:0}
@@ -2827,7 +2831,7 @@ body:not(.alt) .blend span{font-size:13px;letter-spacing:2px;margin-left:8px;col
 </style>
 <script id="et-extras-js">
 (function(){
-  var nb=document.querySelector('.nebula'),hud=document.querySelector('.hud'),
+  var nb=document.querySelector('.nebula'),hud=document.querySelector('.hud'),tkm=document.getElementById('tripKm'),
       foot=document.querySelector('footer'),menu=document.getElementById('cardapio'),
       visit=document.getElementById('visit'),root=document.documentElement,
       zone='',queued=false;
@@ -2844,6 +2848,7 @@ body:not(.alt) .blend span{font-size:13px;letter-spacing:2px;margin-left:8px;col
     var p=clamp(y/Math.max(1,mt-vh*.35),0,1);
     root.style.setProperty('--tp',p.toFixed(4));
     if(hud)hud.classList.toggle('arrived',p>=1);
+    if(tkm){var d=1-p;tkm.textContent=d<=0?'POUSO CONFIRMADO':Math.round(d*384400).toLocaleString('pt-BR')+' km';tkm.parentNode.classList.toggle('arrived',d<=0);}
     /* A) planeta sobe quando o rodapé entra */
     if(foot){
       var r=foot.getBoundingClientRect();
